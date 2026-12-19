@@ -1,9 +1,8 @@
-import AVFoundation
 import SwiftUI
 
 struct LessonView: View {
     let day: DailyLesson
-    @State private var speaker = AVSpeechSynthesizer()
+    @State private var speech = ReadingSpeech()
     @State private var noVoice = false
 
     var body: some View {
@@ -15,33 +14,47 @@ struct LessonView: View {
                 StrokePlayer(character: day.lesson.character)
                 HStack {
                     Text(day.lesson.pinyin).font(.system(.largeTitle, design: .serif))
-                    Button("Listen in Mandarin", systemImage: "speaker.wave.2.fill") {
-                        guard let voice = AVSpeechSynthesisVoice(language: "zh-CN") else {
-                            noVoice = true
-                            return
-                        }
-                        speaker.stopSpeaking(at: .immediate)
-                        let utterance = AVSpeechUtterance(string: day.lesson.character)
-                        utterance.voice = voice
-                        utterance.rate = 0.42
-                        speaker.speak(utterance)
+                    if let primary = day.lesson.readings.first {
+                        listenButton(for: primary)
                     }
-                    .labelStyle(.iconOnly)
-                    .frame(width: 44, height: 44)
-                    .background(Color.vermilion.opacity(0.1), in: Circle())
                 }
                 Text(day.lesson.gloss).font(.title2).foregroundStyle(.secondary)
+                if day.lesson.readings.count > 1 {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Other readings").font(.headline)
+                        ForEach(Array(day.lesson.readings.dropFirst()), id: \.pinyin) { reading in
+                            HStack {
+                                VStack(alignment: .leading) {
+                                    Text(reading.pinyin).font(.system(.title2, design: .serif))
+                                    Text(reading.meanings.joined(separator: "; ")).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                listenButton(for: reading)
+                            }
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
             .frame(maxWidth: .infinity)
             .padding()
         }
         .background(Color(uiColor: .systemGroupedBackground))
-        .onDisappear { speaker.stopSpeaking(at: .immediate) }
+        .onDisappear { speech.stop() }
         .alert("Mandarin voice unavailable", isPresented: $noVoice) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Download a Mandarin Chinese voice in Accessibility settings, then try again.")
+            Text("In Settings, open Accessibility > Spoken Content > Voices > Chinese (China mainland) and download a voice. Then try again.")
         }
+    }
+
+    private func listenButton(for reading: Lesson.Reading) -> some View {
+        Button("Listen to \(reading.pinyin)", systemImage: "speaker.wave.2.fill") {
+            noVoice = !speech.play(reading, of: day.lesson.character)
+        }
+        .labelStyle(.iconOnly)
+        .frame(width: 44, height: 44)
+        .background(Color.vermilion.opacity(0.1), in: Circle())
     }
 }
 

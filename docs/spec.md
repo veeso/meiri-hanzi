@@ -75,7 +75,9 @@ from frequency or silently switch exam editions.
 Use a stable character identifier independent of collection position.
 Each lesson has one primary reading and any useful alternatives. Each
 reading carries tone-marked pinyin, one or two short English meanings and
-an optional `audioOverride` string reserved for [per-reading speech][11].
+an optional `audioOverride`: Hanzi text the voice speaks instead of the
+character, such as 航 for 行 háng. Every alternative reading needs one, as
+[per-reading speech][11] speaks the bare character with its primary reading.
 For example, 行 can show xíng for “go” or “okay” and háng for “row” or
 “profession”. Avoid padding a single clear meaning with a synonym, as in
 “winter” and “wintertime”. Each reading meaning can be at most 24 characters
@@ -205,8 +207,9 @@ xuéxiào  school
 
 Use iOS text to speech with a Mandarin zh-CN voice. Each reading gets a
 separate play control. Compare the sound with its pinyin on iPhone.
-For misread characters, use a verified pronunciation override or a
-licensed bundled recording. Stop any previous utterance first. Explain
+For a misread or alternative reading, store a same-sounding character in
+`audioOverride` and verify it by ear on iPhone. The app bundles no
+recordings. Stop any previous utterance first. Explain
 how to obtain a missing voice. Check pronunciation in airplane mode.
 
 ### Stroke animation

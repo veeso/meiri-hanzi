@@ -3,7 +3,7 @@ import Foundation
 import Testing
 
 private let xing = Lesson.Reading(pinyin: "xíng", meanings: ["go", "okay"])
-private let hang = Lesson.Reading(pinyin: "háng", meanings: ["row", "profession"])
+private let hang = Lesson.Reading(pinyin: "háng", meanings: ["row", "profession"], audioOverride: "航")
 private let bank = Lesson.Example(chinese: "银行", pinyin: "yínháng", english: "bank")
 private let okay = Lesson.Example(chinese: "行吗？", pinyin: "Xíng ma?", english: "Okay?")
 
@@ -21,7 +21,7 @@ struct LessonTests {
     func decodesReadingsWordsAndSentence(reversed: Bool) throws {
         let readings = [
             #"{ "pinyin": "xíng", "meanings": ["go", "okay"] }"#,
-            #"{ "pinyin": "háng", "meanings": ["row", "profession"] }"#,
+            #"{ "pinyin": "háng", "meanings": ["row", "profession"], "audioOverride": "航" }"#,
         ]
         let words = [
             #"{ "chinese": "银行", "pinyin": "yínháng", "english": "bank" }"#,
@@ -101,6 +101,7 @@ struct LessonTests {
     @Test(arguments: [
         walk(),
         walk(words: [], sentence: nil),
+        walk(readings: [Lesson.Reading(pinyin: "xíng", meanings: ["go"], audioOverride: "形"), hang]),
         walk(words: [Lesson.Example(chinese: "银行", pinyin: "yínháng", english: String(repeating: "a", count: 48))]),
         walk(words: [Lesson.Example(chinese: "银行", pinyin: "yínháng", english: "\t\(String(repeating: "a", count: 48)) ")]),
         walk(sentence: Lesson.Example(chinese: "在西安，行吗？", pinyin: "Zài Xī’ān, xi\u{301}ng ma?", english: String(repeating: "a", count: 49))),
@@ -206,10 +207,13 @@ struct LessonTests {
         (walk(readings: [Lesson.Reading(pinyin: "??", meanings: ["go"])]), ["行: reading 1 has invalid pinyin notation"]),
         (walk(readings: [Lesson.Reading(pinyin: " \n", meanings: ["go"])]), ["行: reading 1 has invalid pinyin notation"]),
         (walk(readings: [Lesson.Reading(pinyin: "xí-ng-", meanings: ["go"])]), ["行: reading 1 has invalid pinyin notation"]),
-        (walk(readings: [xing, Lesson.Reading(pinyin: "háng", meanings: ["row", "line", "trade"])]), ["行: reading 2 needs one or two distinct short meanings"]),
-        (walk(readings: [xing, Lesson.Reading(pinyin: "háng", meanings: ["row", " Row "])]), ["行: reading 2 needs one or two distinct short meanings"]),
-        (walk(readings: [xing, Lesson.Reading(pinyin: "háng", meanings: ["row", "ro\u{00AD}w"])]), ["行: reading 2 needs one or two distinct short meanings"]),
-        (walk(readings: [xing, Lesson.Reading(pinyin: "háng", meanings: ["row", "\u{2060} ROW "])]), ["行: reading 2 needs one or two distinct short meanings"]),
+        (walk(readings: [xing, Lesson.Reading(pinyin: "háng", meanings: ["row", "line", "trade"], audioOverride: "航")]), ["行: reading 2 needs one or two distinct short meanings"]),
+        (walk(readings: [xing, Lesson.Reading(pinyin: "háng", meanings: ["row", " Row "], audioOverride: "航")]), ["行: reading 2 needs one or two distinct short meanings"]),
+        (walk(readings: [xing, Lesson.Reading(pinyin: "háng", meanings: ["row", "ro\u{00AD}w"], audioOverride: "航")]), ["行: reading 2 needs one or two distinct short meanings"]),
+        (walk(readings: [xing, Lesson.Reading(pinyin: "háng", meanings: ["row", "\u{2060} ROW "], audioOverride: "航")]), ["行: reading 2 needs one or two distinct short meanings"]),
+        (walk(readings: [xing, Lesson.Reading(pinyin: "háng", meanings: ["row"])]), ["行: reading 2 needs an audio override"]),
+        (walk(readings: [Lesson.Reading(pinyin: "xíng", meanings: ["go"], audioOverride: "xing.m4a"), hang]), ["行: reading 1 audio override must contain only Hanzi"]),
+        (walk(readings: [xing, Lesson.Reading(pinyin: "háng", meanings: ["row"], audioOverride: " ")]), ["行: reading 2 audio override must contain only Hanzi"]),
         (walk(readings: [Lesson.Reading(pinyin: "xíng", meanings: [])]), ["行: reading 1 needs one or two distinct short meanings"]),
         (walk(readings: [Lesson.Reading(pinyin: "xíng", meanings: ["go", " "])]), ["行: reading 1 needs one or two distinct short meanings"]),
         (walk(words: [bank, Lesson.Example(chinese: "行人", pinyin: "", english: "pedestrian")]), ["行: word 2 is incomplete"]),
