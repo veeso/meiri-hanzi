@@ -87,11 +87,13 @@ remain under the [Arphic Public License][apl]. Use `just strokes` to rebuild
 them and the website samples from the pinned graphics file.
 
 Each entry in `ios/Shared/lessons.json` lists its readings, primary first,
-each with pinyin, one or two English meanings and an optional `audioOverride`
-string. The ordered `words` list is required; a missing key fails decoding,
-but an empty list is allowed. Each word has `chinese`, `pinyin` and `english`,
-as does the optional `sentence`. `just test` flags duplicate characters,
-missing or incomplete readings, invalid word entries and broken stroke data.
+each with pinyin, one or two English meanings and optional `audioOverride`
+Hanzi text that the voice speaks in place of the character. Every alternative
+reading needs one. The ordered `words` list is required; a missing key fails
+decoding, but an empty list is allowed. Each word has `chinese`, `pinyin` and
+`english`, as does the optional `sentence`. `just test` flags duplicate
+characters, missing or incomplete readings, missing or non-Hanzi audio
+overrides, invalid word entries and broken stroke data.
 It checks the sentence only when present. Keep reading meanings to 24
 characters or fewer, including surrounding whitespace, and word meanings to
 48 characters or fewer after trimming. To test website sample generation

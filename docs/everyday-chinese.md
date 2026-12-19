@@ -72,8 +72,10 @@ serves only the latest release, so the release is not archived here.
 - The candidate words are unreviewed. Choosing final words and example
   sentences is [#10][10]. 96 characters have no candidate word and carry a
   recorded gap instead.
-- Each lesson has one primary reading. Alternative readings of polyphonic
-  characters belong to [#1][1] and [#10][10].
+- Each lesson has one primary reading. 行 also teaches háng, the first
+  alternative reading, as the sample for [per-reading speech][11]. Other
+  alternative readings of polyphonic characters belong to [#1][1] and
+  [#10][10].
 
 ## Regenerate
 
@@ -92,3 +94,4 @@ stroke coverage and candidate words.
 [26]: https://github.com/veeso-dev/meiri-hanzi/issues/26
 [8]: https://github.com/veeso-dev/meiri-hanzi/issues/8
 [10]: https://github.com/veeso-dev/meiri-hanzi/issues/10
+[11]: https://github.com/veeso-dev/meiri-hanzi/issues/11

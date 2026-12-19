@@ -58,6 +58,13 @@ enum LessonCheck {
                 if !hasValidMeanings(reading.meanings) {
                     found.append("\(c): reading \(n) needs one or two distinct short meanings")
                 }
+                if let override = reading.audioOverride {
+                    if override.range(of: #"\A\p{Unified_Ideograph}+\z"#, options: .regularExpression) == nil {
+                        found.append("\(c): reading \(n) audio override must contain only Hanzi")
+                    }
+                } else if index > 0 {
+                    found.append("\(c): reading \(n) needs an audio override")
+                }
             }
             for (index, word) in lesson.words.enumerated() {
                 let n = index + 1
