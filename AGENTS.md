@@ -17,5 +17,26 @@ Start with [the lesson format][first] for the data work.
 - Keep the spec and README in sync with shipped behavior. Record remaining
   device checks or dependencies at handoff.
 
+## Pull request screenshots
+
+Every pull request that changes how the app or a widget looks or behaves on
+screen must include screenshots of the affected screens. Skip them for changes
+with no visible effect, such as docs, tooling or refactors.
+
+- Show before and after when changing an existing screen. Include light and
+  dark mode when colors or layout change.
+- Build and run the branch on an iPhone simulator. If `simctl` is missing,
+  set `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` for the
+  command. Leave simulators that were already booted alone.
+- Capture launch screens with `xcrun simctl io <udid> screenshot <file>`.
+- For screens that need taps, save an `XCTAttachment` with the `.keepAlways`
+  lifetime from a UI test. Export it with
+  `xcrun xcresulttool export attachments`. Do not commit a test that exists
+  only to take screenshots.
+- Open each image and check that it shows the change before uploading it.
+- Upload with `gh pr create --attach '<file>#<alt text>'`, or `gh pr edit`
+  for an open pull request. Do not commit the images.
+- If a screen cannot be captured, say which one and why in the pull request.
+
 [issues]: https://github.com/veeso-dev/meiri-hanzi/issues
 [first]: https://github.com/veeso-dev/meiri-hanzi/issues/7
