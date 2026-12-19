@@ -13,7 +13,8 @@ out of this release.
 
 ## Current build and release target
 
-The starter build ships 120 characters, one reading with up to two English
+The current build rotates 3,000 Everyday Chinese characters and bundles the
+HSK lessons for the later picker. It ships one reading with up to two English
 meanings per character, directional stroke playback, a History list and a
 rectangular Lock Screen widget. Today and History share the lesson view.
 The site already uses the supplied artwork and has an interactive preview.
@@ -118,9 +119,7 @@ one missing its tone mark. Editorial review must check where syllables divide
 and which tones to mark, as well as natural language and pronunciation.
 Track corrections by character. Keep the website samples in sync.
 
-The starter migration preserves the character order and primary readings
-and glosses from `5a5d32c`, except that 冬 keeps only “winter”. Later
-editorial corrections can update wording without changing the schedule.
+Editorial corrections can update wording without changing the schedule.
 
 ## Daily selection
 
@@ -132,11 +131,17 @@ from calendar dates and does not track which lessons the user opened.
 
 `ios/Shared/schedules.json` maps each collection ID to its versions, oldest
 first. Each version has a `start` date written `YYYY-MM-DD` and an `order`
-of characters. Everyday Chinese version 1 starts on January 1, 2026 with 想
-and keeps the starter order. Expanding the catalog adds a version with a
-future start date. The tests flag invalid or out-of-order start dates,
-duplicates, characters without a lesson and neighbors with the same toneless
-primary syllable. Visual similarity remains an editorial review.
+of characters. Every collection (`everyday`, `hsk1` to `hsk6` and `hsk7-9`) has one version
+starting on January 1, 2026. Everyday Chinese covers all 3,000 characters,
+and the 120-character starter order was retired before release.
+`data/schedule/seeds.json` records each seed, and `just schedule build`
+never rewrites a version that has started. Expanding a catalog adds a
+version with a future start date. Neighbors, including the wrap from the
+last entry to the first, may not share a toneless syllable, a `kRSUnicode`
+radical or a curated look-alike group. `just schedule check` checks radicals
+and groups. The tests flag invalid or out-of-order start dates, duplicates,
+characters without a lesson and neighbors with the same toneless primary
+syllable, and check that each collection ships its whole set.
 
 For each collection, bundle a fixed shuffled order of unique character
 identifiers and an effective local date per schedule version. Review the
@@ -303,10 +308,12 @@ with PRC stroke order. The [upstream terms][terms] separate two datasets.
 
 ### Regeneration
 
-1. Edit the UTF-8 lesson catalog. The current importer rejects duplicate
-   JSON fields and reads the first three entries for the website. The
-   samples are independent of any schedule and must keep matching fallback
-   text.
+1. Edit lessons in `data/everyday/catalog.json` or
+   `data/hsk/hsk-catalog.json`, then run `just schedule build`. It rebuilds
+   `ios/Shared/lessons.json` with 想, 山 and 写 first. The importer rejects
+   duplicate JSON fields and reads those first three entries for the
+   website. The samples are independent of any schedule and must keep
+   matching fallback text.
 2. Run `just strokes`. The current importer verifies SHA-256 against a
    pinned revision before selecting characters. It keeps the medians for the
    app and leaves them out of the website samples. For offline regeneration

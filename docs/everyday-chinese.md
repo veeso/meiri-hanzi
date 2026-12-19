@@ -4,8 +4,8 @@ Everyday Chinese is the default collection of 3,000 common simplified
 characters ([#8][8]). This page records how the characters were chosen, where
 the data comes from, who may reuse it and what still needs review.
 
-The app still rotates the 120 starter lessons. Connecting this catalog to a
-versioned schedule and bundling its outlines is [#3][3].
+The app rotates all 3,000 characters in a shuffled order ([#26][26]). The
+catalog and its outlines ship with the app.
 
 ## Selection criteria
 
@@ -65,7 +65,7 @@ serves only the latest release, so the release is not archived here.
 
 ## Review status
 
-- The 120 starter lessons keep their wording from `lessons.json`.
+- The 120 starter lessons keep the wording they had before this catalog.
 - The other 2,880 readings and meanings were drafted with AI from Unihan,
   the frequency data and the candidate words. They await language review in
   [#1][1].
@@ -89,5 +89,6 @@ stroke coverage and candidate words.
 
 [1]: https://github.com/veeso-dev/meiri-hanzi/issues/1
 [3]: https://github.com/veeso-dev/meiri-hanzi/issues/3
+[26]: https://github.com/veeso-dev/meiri-hanzi/issues/26
 [8]: https://github.com/veeso-dev/meiri-hanzi/issues/8
 [10]: https://github.com/veeso-dev/meiri-hanzi/issues/10

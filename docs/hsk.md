@@ -5,8 +5,8 @@ combined 7–9 ([#9][9]). This page records which edition they follow, how
 levels were assigned, where the data comes from, who may reuse it and what
 still needs review.
 
-The app does not show these collections yet. Shuffled schedules are [#26][26],
-bundling the lessons and outlines is [#3][3] and the picker is [#14][14].
+The app bundles these lessons and outlines and ships a shuffled order for each
+collection ([#26][26]). It does not show them yet: the picker is [#14][14].
 
 ## Edition
 
@@ -28,7 +28,7 @@ The collections use the syllabus's official recognition character list
 - If a character were ever listed at two levels, it would keep its earliest
   level. The tool enforces this and the check fails on any duplicate.
 - Each level is stored in code-point order. The syllabus's own arrangement
-  is not kept. [#26][26] sets the daily order.
+  is not kept. The daily order comes from `data/schedule/seeds.json`.
 
 | Level | Characters | Also in Everyday Chinese | Own lesson |
 | ----- | ---------- | ------------------------ | ---------- |

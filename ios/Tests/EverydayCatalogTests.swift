@@ -26,14 +26,6 @@ struct EverydayCatalogTests {
         #expect(LessonCheck.problems(in: lessons, strokes: nil) == [])
     }
 
-    @Test func starterLessonsKeepTheirWording() throws {
-        let lessons = try everydayLessons()
-        let byCharacter = Dictionary(uniqueKeysWithValues: lessons.map { ($0.character, $0) })
-        for starter in Schedule.shared.lessons {
-            #expect(byCharacter[starter.character] == starter)
-        }
-    }
-
     @Test func everyTopicAnchorIsSelected() throws {
         let selected = try Set(everydayLessons().map(\.character))
         let curation = try JSONDecoder().decode(Curation.self, from: resource("curation"))

@@ -14,6 +14,11 @@ private func stub(_ character: String) -> Lesson {
 
 private let checkCatalog = [spoken("山", "shān"), spoken("买", "mǎi"), spoken("卖", "mài"), spoken("明", "míng"), spoken("名", "míng"), spoken("命", " mìng "), spoken("想", "xiǎng")]
 
+private func testResource(_ name: String) throws -> Data {
+    let url = try #require(Bundle(for: TestBundleMarker.self).url(forResource: name, withExtension: "json"))
+    return try Data(contentsOf: url)
+}
+
 private let first = Schedule.Version(start: "2026-01-01", order: ["山", "水", "火"])
 private let update = Schedule.Version(start: "2026-03-01", order: ["木", "火", "山", "土"])
 private let fixture = Schedule(
@@ -28,7 +33,7 @@ struct ScheduleTests {
     @Test func completeDeck() throws {
         let catalog = try #require(Bundle.main.url(forResource: "lessons", withExtension: "json"))
         let lessons = try LessonCheck.decodeCatalog(Data(contentsOf: catalog))
-        #expect(lessons.count == 120)
+        #expect(lessons.count == 3269)
         #expect(schedule.lessons == lessons)
         let book = try #require(StrokeBook.shared)
         #expect(Set(book.strokes.keys) == Set(lessons.map(\.character)))
@@ -42,25 +47,39 @@ struct ScheduleTests {
         #expect(Bundle.main.url(forResource: "ARPHICPL", withExtension: "TXT") != nil)
     }
 
-    @Test func starterOrderIsPreserved() {
-        let order = "想山写月走茶明心雨看家水吃天书爱早风笑人学花口火听年高梦木问白友上星坐鱼大路读夜金开南字小飞云好气说门红春手买安生光回新日进马晚海找忙长文下声东饭来冷力草知点黄出牛正北带秋才狗立真衣空给快车见名雪西做黑村足美到外热地动低鸟行城男道女远本玩冬"
-        #expect(schedule.collections[Schedule.defaultCollection] == [
-            Schedule.Version(start: "2026-01-01", order: order.map(String.init)),
-        ])
-    }
-
     @Test func archiveAndRollover() throws {
         let epoch = try Date("2026-01-01T00:00:00Z", strategy: .iso8601)
+        let order = try #require(schedule.collections[Schedule.defaultCollection]?.first?.order)
         let days = schedule.recent(at: epoch, zone: utc)
         #expect(days.count == 30)
         #expect(Set(days.map { $0.lesson.character }).count == 30)
-        #expect(days.first?.lesson.character == "想")
-        let order = try #require(schedule.collections[Schedule.defaultCollection]?.first?.order)
+        #expect(days.first?.lesson.character == order.first)
         #expect(days[1].lesson.character == order.last)
         #expect(days.last?.date == epoch.addingTimeInterval(-29 * 86400))
         let cycles = schedule.days(from: epoch, offsets: Array(0 ..< 2 * order.count), zone: utc).map(\.lesson.character)
         #expect(Array(cycles.prefix(order.count)) == order)
         #expect(Array(cycles.suffix(order.count)) == order)
+    }
+
+    @Test func bundledLessonsMatchTheDataCatalogs() throws {
+        let data = try LessonCheck.decodeCatalog(testResource("catalog")) + LessonCheck.decodeCatalog(testResource("hsk-catalog"))
+        #expect(Dictionary(uniqueKeysWithValues: schedule.lessons.map { ($0.character, $0) })
+            == Dictionary(uniqueKeysWithValues: data.map { ($0.character, $0) }))
+        #expect(schedule.lessons.prefix(3).map(\.character) == ["想", "山", "写"])
+    }
+
+    @Test func everyCollectionShipsItsWholeSet() throws {
+        struct Levels: Decodable { let levels: [String: String] }
+        let levels = try JSONDecoder().decode(Levels.self, from: testResource("levels")).levels
+        var expected = try ["everyday": LessonCheck.decodeCatalog(testResource("catalog")).map(\.character)]
+        for (level, characters) in levels { expected["hsk\(level)"] = characters.map(String.init) }
+        #expect(Set(schedule.collections.keys) == Set(expected.keys))
+        for (id, characters) in expected {
+            let versions = try #require(schedule.collections[id])
+            #expect(versions.map(\.start) == ["2026-01-01"])
+            #expect(versions[0].order.count == characters.count)
+            #expect(Set(versions[0].order) == Set(characters))
+        }
     }
 
     @Test func updateStartsOnItsDateAndKeepsEarlierDates() throws {
@@ -151,7 +170,7 @@ struct ScheduleTests {
         let west = try #require(TimeZone(identifier: "America/New_York"))
         let east = try #require(TimeZone(identifier: "Asia/Shanghai"))
         #expect(schedule.recent(at: instant, zone: west).first?.lesson.character == schedule.collections[Schedule.defaultCollection]?.first?.order.last)
-        #expect(schedule.recent(at: instant, zone: east).first?.lesson.character == "想")
+        #expect(schedule.recent(at: instant, zone: east).first?.lesson.character == schedule.collections[Schedule.defaultCollection]?.first?.order.first)
     }
 
     @Test func missingCatalogUsesFallback() throws {

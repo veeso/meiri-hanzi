@@ -1,9 +1,9 @@
 import XCTest
 
 final class StrokeControlsTests: XCTestCase {
-    // The starter schedule assigns 行 to April 22 and 想 to January 1, 2026.
-    private static let directionalLesson = DateComponents(year: 2026, month: 4, day: 22, hour: 12)
-    private static let autoplayLesson = DateComponents(year: 2026, month: 1, day: 1, hour: 12)
+    // The bundled Everyday order assigns 行 to March 14, 2027 and 想 to October 31, 2027.
+    private static let directionalLesson = DateComponents(year: 2027, month: 3, day: 14, hour: 12)
+    private static let autoplayLesson = DateComponents(year: 2027, month: 10, day: 31, hour: 12)
     private static let drawingClockStep = 0.96
     private static let speedClockStep = 1.9
 

@@ -37,6 +37,11 @@ everyday *args:
 hsk *args:
   python3 -m tools.hsk {{ args }}
 
+# Build or check the daily orders and the bundled catalog (build or check).
+[group('build')]
+schedule *args:
+  python3 -m tools.schedule {{ args }}
+
 [group('build')]
 build: build_ios
 
