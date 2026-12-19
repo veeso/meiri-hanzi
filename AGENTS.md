@@ -20,8 +20,10 @@ Start with [the lesson format][first] for the data work.
 ## Pull request screenshots
 
 Every pull request that changes how the app or a widget looks or behaves on
-screen must include screenshots of the affected screens. Skip them for changes
-with no visible effect, such as docs, tooling or refactors.
+screen must include screenshots of the affected screens. Put them under
+**Screenshots** in the [pull request template][pr-template]. For changes with
+no visible effect, such as docs, tooling or refactors, write "No visible
+changes" there.
 
 - Show before and after when changing an existing screen. Include light and
   dark mode when colors or layout change.
@@ -40,3 +42,4 @@ with no visible effect, such as docs, tooling or refactors.
 
 [issues]: https://github.com/veeso-dev/meiri-hanzi/issues
 [first]: https://github.com/veeso-dev/meiri-hanzi/issues/7
+[pr-template]: PULL_REQUEST_TEMPLATE.md
