@@ -38,9 +38,8 @@ Readings:
   reading, as 银行 needs háng for 行, the lesson gets that alternative
   reading. The first reading and its meanings never change.
 - Each alternative reading carries an `audioOverride`, a same-sounding Hanzi
-  that the voice speaks, as 航 does for 行 háng. The overrides for the 35
-  readings added here are unverified by ear and need a check on iPhone
-  during the review in [#1][1].
+  that the voice speaks, as 航 does for 行 háng. The owner checked the
+  overrides for the 35 readings added here by ear on iPhone.
 - `just examples check` enforces this by aligning each pinyin syllable to
   its Hanzi.
 
@@ -50,26 +49,29 @@ The lessons are prepared in 11 batches. Batches 1 to 10 hold 300 Everyday
 characters each, in frequency order. Batch 11 holds the 269 HSK-only
 characters.
 
-| Batch | Set      | Characters | Status  | Gaps | Written | Proper | Readings |
-| ----- | -------- | ---------- | ------- | ---- | ------- | ------ | -------- |
-| 1     | Everyday | 300        | drafted | 0    | 0       | 0      | 2        |
-| 2     | Everyday | 300        | drafted | 2    | 0       | 6      | 6        |
-| 3     | Everyday | 300        | drafted | 0    | 1       | 4      | 6        |
-| 4     | Everyday | 300        | drafted | 3    | 0       | 0      | 3        |
-| 5     | Everyday | 300        | drafted | 0    | 0       | 3      | 1        |
-| 6     | Everyday | 300        | drafted | 0    | 0       | 11     | 8        |
-| 7     | Everyday | 300        | drafted | 1    | 2       | 5      | 4        |
-| 8     | Everyday | 300        | drafted | 0    | 0       | 7      | 1        |
-| 9     | Everyday | 300        | drafted | 1    | 0       | 8      | 2        |
-| 10    | Everyday | 300        | drafted | 0    | 0       | 2      | 1        |
-| 11    | HSK-only | 269        | drafted | 2    | 6       | 0      | 1        |
+| Batch | Set      | Characters | Status   | Gaps | Written | Proper | Readings | Open |
+| ----- | -------- | ---------- | -------- | ---- | ------- | ------ | -------- | ---- |
+| 1     | Everyday | 300        | reviewed | 0    | 0       | 0      | 2        | 7    |
+| 2     | Everyday | 300        | reviewed | 2    | 0       | 9      | 6        | 6    |
+| 3     | Everyday | 300        | reviewed | 0    | 1       | 7      | 6        | 6    |
+| 4     | Everyday | 300        | reviewed | 3    | 0       | 4      | 3        | 8    |
+| 5     | Everyday | 300        | reviewed | 0    | 0       | 7      | 1        | 8    |
+| 6     | Everyday | 300        | reviewed | 0    | 0       | 11     | 8        | 4    |
+| 7     | Everyday | 300        | reviewed | 1    | 2       | 5      | 4        | 2    |
+| 8     | Everyday | 300        | reviewed | 0    | 0       | 7      | 1        | 7    |
+| 9     | Everyday | 300        | reviewed | 1    | 0       | 8      | 2        | 1    |
+| 10    | Everyday | 300        | reviewed | 0    | 0       | 2      | 1        | 5    |
+| 11    | HSK-only | 269        | reviewed | 2    | 4       | 0      | 1        | 4    |
 
 **Written** counts words written without CC-CEDICT, **Proper** counts proper
-nouns and **Readings** counts lessons that gained an alternative reading. In
+nouns, **Readings** counts lessons that gained an alternative reading and
+**Open** counts the remaining corrections of the review. In
 total, 9 lessons record a gap, so the other 3,260 list one to three words.
 
 Each record in `data/examples/batches.json` lists the characters, the status,
-the sources, the credits, the reuse terms, the changes made and the gaps.
+the sources, the credits, the reuse terms, the changes made and the gaps. It
+also lists `corrections`: the characters whose lessons still need a
+correction the review could not make, each with a note.
 
 ## Sources
 
@@ -109,12 +111,15 @@ The candidates are not bundled in the app.
 
 ## Review status
 
-- All 11 batches are drafted. The words and sentences were written with AI
-  from the CC-CEDICT candidates and wordfreq, then checked by
-  `just examples check`. They await language review in [#1][1], batch by
-  batch. The check cannot judge naturalness, tone choice or meaning.
-- Review the proper nouns, the words written without CC-CEDICT and the
-  alternative readings first. Each batch record names them under `changes`.
+- All 11 batches were reviewed by AI for [#1][1] on 2026-12-19, batch by
+  batch. No native speaker reviewed them. The review checked readings,
+  meanings, words and sentences, and each batch record names the lessons it
+  corrected under `changes`. `just examples check` cannot judge naturalness,
+  tone choice or meaning.
+- `corrections` in each batch record lists the 58 characters whose lessons
+  still need a correction the review could not make, such as an alternative
+  reading that needs a check by ear. A native speaker should review those
+  and the AI corrections.
 - Sentences for characters tied to sensitive themes, such as 肛, 尸, 淫, 妓
   and 毙, are deliberately plain. Reviewers may prefer to replace them.
 - Words follow CC-CEDICT's neutral tones, with one exception: 想法 is

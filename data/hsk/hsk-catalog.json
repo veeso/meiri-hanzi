@@ -145,7 +145,7 @@
     ],
     "sentence": {
       "chinese": "那个小村子很偏僻，坐车要三个小时。",
-      "pinyin": "Nàge xiǎo cūnzi hěn piānpì, zuò chē yào sān ge xiǎoshí.",
+      "pinyin": "Nàge xiǎo cūnzi hěn piānpì, zuòchē yào sān ge xiǎoshí.",
       "english": "That little village is remote, and it takes three hours by car."
     }
   },
@@ -174,7 +174,7 @@
     ],
     "sentence": {
       "chinese": "田野里有一座突兀的高楼。",
-      "pinyin": "Tiányě lǐ yǒu yī zuò tūwù de gāolóu.",
+      "pinyin": "Tiányě li yǒu yī zuò tūwù de gāolóu.",
       "english": "There is an oddly out-of-place tall building in the fields."
     }
   },
@@ -213,8 +213,8 @@
       {
         "pinyin": "zī",
         "meanings": [
-          "hereby",
-          "now"
+          "used in foreign words",
+          "hereby"
         ]
       }
     ],
@@ -291,11 +291,6 @@
         "chinese": "凋零",
         "pinyin": "diāolíng",
         "english": "to wither and fall"
-      },
-      {
-        "chinese": "凋落",
-        "pinyin": "diāoluò",
-        "english": "to fall off withered"
       }
     ],
     "sentence": {
@@ -363,7 +358,7 @@
     ],
     "sentence": {
       "chinese": "小狗在院子里刨土。",
-      "pinyin": "Xiǎogǒu zài yuànzi lǐ páo tǔ.",
+      "pinyin": "Xiǎogǒu zài yuànzi li páo tǔ.",
       "english": "The puppy is digging at the soil in the yard."
     }
   },
@@ -420,7 +415,7 @@
     ],
     "sentence": {
       "chinese": "公园里种了很多花卉。",
-      "pinyin": "Gōngyuán lǐ zhòng le hěn duō huāhuì.",
+      "pinyin": "Gōngyuán li zhòng le hěn duō huāhuì.",
       "english": "The park is planted with many flowers."
     }
   },
@@ -483,7 +478,7 @@
       {
         "chinese": "厄尔尼诺",
         "pinyin": "è'ěrnínuò",
-        "english": "a warm-ocean climate event"
+        "english": "the El Niño effect"
       }
     ],
     "sentence": {
@@ -503,11 +498,6 @@
       }
     ],
     "words": [
-      {
-        "chinese": "叼盘",
-        "pinyin": "diāopán",
-        "english": "to hold a frisbee in the mouth"
-      },
       {
         "chinese": "叼走",
         "pinyin": "diāozǒu",
@@ -607,11 +597,6 @@
         "chinese": "一声不吭",
         "pinyin": "yīshēngbùkēng",
         "english": "to not say a word"
-      },
-      {
-        "chinese": "吭气",
-        "pinyin": "kēngqì",
-        "english": "to utter a sound"
       }
     ],
     "sentence": {
@@ -636,11 +621,6 @@
         "chinese": "咀嚼",
         "pinyin": "jǔjué",
         "english": "to chew"
-      },
-      {
-        "chinese": "咀嚼肌",
-        "pinyin": "jǔjuéjī",
-        "english": "chewing muscle"
       }
     ],
     "sentence": {
@@ -771,7 +751,7 @@
     "sentence": {
       "chinese": "他咽了一口唾沫。",
       "pinyin": "Tā yàn le yī kǒu tuòmo.",
-      "english": "He swallowed."
+      "english": "He swallowed a mouthful of saliva."
     }
   },
   {
@@ -794,11 +774,6 @@
         "chinese": "啃老",
         "pinyin": "kěnlǎo",
         "english": "to live off one's parents"
-      },
-      {
-        "chinese": "啃老族",
-        "pinyin": "kěnlǎozú",
-        "english": "adults who live off their parents"
       }
     ],
     "sentence": {
@@ -851,11 +826,6 @@
         "chinese": "哆嗦",
         "pinyin": "duōsuo",
         "english": "to tremble"
-      },
-      {
-        "chinese": "打哆嗦",
-        "pinyin": "dǎduōsuo",
-        "english": "to shiver"
       },
       {
         "chinese": "啰嗦",
@@ -912,7 +882,7 @@
     ],
     "sentence": {
       "chinese": "同学们在教室里小声嘀咕。",
-      "pinyin": "Tóngxuémen zài jiàoshì lǐ xiǎoshēng dígu.",
+      "pinyin": "Tóngxuémen zài jiàoshì li xiǎoshēng dígu.",
       "english": "The classmates are muttering quietly in the classroom."
     }
   },
@@ -940,7 +910,7 @@
     ],
     "sentence": {
       "chinese": "街上太嘈杂了，我听不清。",
-      "pinyin": "Jiē shàng tài cáozá le, wǒ tīng bù qīng.",
+      "pinyin": "Jiēshang tài cáozá le, wǒ tīng bù qīng.",
       "english": "The street is so noisy that I can't hear clearly."
     }
   },
@@ -959,11 +929,6 @@
         "chinese": "打喷嚏",
         "pinyin": "dǎpēntì",
         "english": "to sneeze"
-      },
-      {
-        "chinese": "喷嚏",
-        "pinyin": "pēntì",
-        "english": "sneeze"
       }
     ],
     "sentence": {
@@ -1020,7 +985,7 @@
     ],
     "sentence": {
       "chinese": "烟囱里冒出了白烟。",
-      "pinyin": "Yāncōng lǐ màochū le bái yān.",
+      "pinyin": "Yāncōng li màochū le bái yān.",
       "english": "White smoke is coming out of the chimney."
     }
   },
@@ -1039,11 +1004,6 @@
         "chinese": "坎坷",
         "pinyin": "kǎnkě",
         "english": "bumpy"
-      },
-      {
-        "chinese": "坎坷不平",
-        "pinyin": "kǎnkěbùpíng",
-        "english": "bumpy and uneven"
       }
     ],
     "sentence": {
@@ -1241,11 +1201,6 @@
         "english": "very few"
       },
       {
-        "chinese": "寥寥",
-        "pinyin": "liáoliáo",
-        "english": "very few"
-      },
-      {
         "chinese": "寥寥可数",
         "pinyin": "liáoliáokěshǔ",
         "english": "few enough to count"
@@ -1282,7 +1237,7 @@
     ],
     "sentence": {
       "chinese": "钥匙在书桌的抽屉里。",
-      "pinyin": "Yàoshi zài shūzhuō de chōuti lǐ.",
+      "pinyin": "Yàoshi zài shūzhuō de chōuti li.",
       "english": "The key is in the desk drawer."
     }
   },
@@ -1301,16 +1256,11 @@
         "chinese": "屹立",
         "pinyin": "yìlì",
         "english": "to stand tall"
-      },
-      {
-        "chinese": "巍然屹立",
-        "pinyin": "wēirányìlì",
-        "english": "to stand tall and firm"
       }
     ],
     "sentence": {
       "chinese": "山顶上屹立着一座古塔。",
-      "pinyin": "Shāndǐng shàng yìlìzhe yī zuò gǔtǎ.",
+      "pinyin": "Shāndǐng shang yìlìzhe yī zuò gǔtǎ.",
       "english": "An ancient tower stands tall on the mountaintop."
     }
   },
@@ -1401,7 +1351,7 @@
     ],
     "sentence": {
       "chinese": "山路崎岖，走起来很累。",
-      "pinyin": "Shānlù qíqū, zǒu qǐlái hěn lèi.",
+      "pinyin": "Shānlù qíqū, zǒu qǐlai hěn lèi.",
       "english": "The mountain path is rugged and tiring to walk."
     }
   },
@@ -1514,7 +1464,7 @@
     ],
     "sentence": {
       "chinese": "舞台上的帷幕慢慢拉开了。",
-      "pinyin": "Wǔtái shàng de wéimù mànmàn lākāi le.",
+      "pinyin": "Wǔtái shang de wéimù mànmàn lākāi le.",
       "english": "The curtain on the stage slowly opened."
     }
   },
@@ -1561,7 +1511,7 @@
       {
         "chinese": "博弈",
         "pinyin": "bóyì",
-        "english": "game"
+        "english": "contest"
       },
       {
         "chinese": "博弈论",
@@ -1571,7 +1521,7 @@
     ],
     "sentence": {
       "chinese": "周末，叔叔在公园里和朋友对弈。",
-      "pinyin": "Zhōumò, shūshu zài gōngyuán lǐ hé péngyou duìyì.",
+      "pinyin": "Zhōumò, shūshu zài gōngyuán li hé péngyou duìyì.",
       "english": "On the weekend, my uncle plays chess with friends in the park."
     }
   },
@@ -1605,7 +1555,7 @@
     ],
     "sentence": {
       "chinese": "听着轻音乐，我的身体慢慢松弛下来。",
-      "pinyin": "Tīngzhe qīng yīnyuè, wǒ de shēntǐ mànmàn sōngchí xiàlái.",
+      "pinyin": "Tīngzhe qīng yīnyuè, wǒ de shēntǐ mànmàn sōngchí xiàlai.",
       "english": "Listening to soft music, my body slowly relaxes."
     }
   },
@@ -1630,11 +1580,6 @@
         "chinese": "文质彬彬",
         "pinyin": "wénzhìbīnbīn",
         "english": "gentle and refined"
-      },
-      {
-        "chinese": "彬彬",
-        "pinyin": "bīnbīn",
-        "english": "refined and gentle"
       }
     ],
     "sentence": {
@@ -1682,7 +1627,7 @@
       {
         "chinese": "怠慢",
         "pinyin": "dàimàn",
-        "english": "to treat coldly"
+        "english": "to neglect; to slight"
       },
       {
         "chinese": "懈怠",
@@ -1829,7 +1774,7 @@
     ],
     "sentence": {
       "chinese": "没看到那场球赛，我觉得很惋惜。",
-      "pinyin": "Méi kàn dào nà chǎng qiúsài, wǒ juéde hěn wǎnxī.",
+      "pinyin": "Méi kàndào nà chǎng qiúsài, wǒ juéde hěn wǎnxī.",
       "english": "I feel sorry that I missed that ball game."
     }
   },
@@ -1882,7 +1827,7 @@
     ],
     "sentence": {
       "chinese": "周末躺在沙发上看书，真惬意！",
-      "pinyin": "Zhōumò tǎng zài shāfā shàng kàn shū, zhēn qièyì!",
+      "pinyin": "Zhōumò tǎng zài shāfā shang kànshū, zhēn qièyì!",
       "english": "Lying on the sofa reading on the weekend is so pleasant!"
     }
   },
@@ -2000,7 +1945,7 @@
     ],
     "sentence": {
       "chinese": "几天没睡好，他看起来很憔悴。",
-      "pinyin": "Jǐ tiān méi shuì hǎo, tā kàn qǐlái hěn qiáocuì.",
+      "pinyin": "Jǐ tiān méi shuì hǎo, tā kàn qǐlai hěn qiáocuì.",
       "english": "After several nights of poor sleep, he looks haggard."
     }
   },
@@ -2067,6 +2012,7 @@
       {
         "pinyin": "jǐng",
         "meanings": [
+          "used in 憧憬",
           "awaken"
         ]
       }
@@ -2125,11 +2071,6 @@
         "english": "stingy"
       },
       {
-        "chinese": "抠门儿",
-        "pinyin": "kōuménr",
-        "english": "stingy"
-      },
-      {
         "chinese": "抠字眼",
         "pinyin": "kōuzìyǎn",
         "english": "to nitpick over wording"
@@ -2166,8 +2107,8 @@
     ],
     "sentence": {
       "chinese": "他抡起锤子，用力敲了下去。",
-      "pinyin": "Tā lūnqǐ chuízi, yònglì qiāo le xiàqù.",
-      "english": "He swung up the hammer and struck down hard."
+      "pinyin": "Tā lūnqǐ chuízi, yònglì qiāo le xiàqu.",
+      "english": "He swung the hammer up and brought it down hard."
     }
   },
   {
@@ -2189,7 +2130,7 @@
     ],
     "sentence": {
       "chinese": "他在文章里抨击了乱扔垃圾的做法。",
-      "pinyin": "Tā zài wénzhāng lǐ pēngjī le luàn rēng lājī de zuòfǎ.",
+      "pinyin": "Tā zài wénzhāng li pēngjī le luàn rēng lājī de zuòfǎ.",
       "english": "In his article he criticized the practice of littering."
     }
   },
@@ -2228,11 +2169,6 @@
     ],
     "words": [
       {
-        "chinese": "拎包",
-        "pinyin": "līnbāo",
-        "english": "handbag"
-      },
-      {
         "chinese": "拎起",
         "pinyin": "līnqǐ",
         "english": "to pick up by hand"
@@ -2240,7 +2176,7 @@
     ],
     "sentence": {
       "chinese": "她拎着一大袋蔬菜回家。",
-      "pinyin": "Tā līnzhe yī dà dài shūcài huí jiā.",
+      "pinyin": "Tā līnzhe yī dà dài shūcài huíjiā.",
       "english": "She carries a big bag of vegetables home."
     }
   },
@@ -2318,7 +2254,7 @@
         "pinyin": "níng",
         "meanings": [
           "wring",
-          "twist"
+          "pinch"
         ]
       }
     ],
@@ -2327,11 +2263,6 @@
         "chinese": "拧干",
         "pinyin": "nínggān",
         "english": "to wring dry"
-      },
-      {
-        "chinese": "拧毛巾",
-        "pinyin": "níngmáojīn",
-        "english": "to wring out a towel"
       }
     ],
     "sentence": {
@@ -2359,7 +2290,7 @@
     ],
     "sentence": {
       "chinese": "请把小狗拴在树上。",
-      "pinyin": "Qǐng bǎ xiǎogǒu shuān zài shù shàng.",
+      "pinyin": "Qǐng bǎ xiǎogǒu shuān zài shù shang.",
       "english": "Please tie the puppy to the tree."
     }
   },
@@ -2387,7 +2318,7 @@
     ],
     "sentence": {
       "chinese": "她肩上挎着一个小包。",
-      "pinyin": "Tā jiānshàng kuàzhe yī ge xiǎobāo.",
+      "pinyin": "Tā jiānshang kuàzhe yī ge xiǎobāo.",
       "english": "She carries a small bag over her shoulder."
     }
   },
@@ -2472,7 +2403,7 @@
     "sentence": {
       "chinese": "周末我给爷爷捶背，他很高兴。",
       "pinyin": "Zhōumò wǒ gěi yéye chuíbèi, tā hěn gāoxìng.",
-      "english": "On weekends I rub my grandpa's back, and he is very happy."
+      "english": "On weekends I massage Grandpa's back, and he is very happy."
     }
   },
   {
@@ -2505,7 +2436,7 @@
     ],
     "sentence": {
       "chinese": "姐姐轻轻掐了一下我的脸。",
-      "pinyin": "Jiějie qīngqīng qiā le yī xià wǒ de liǎn.",
+      "pinyin": "Jiějie qīngqīng qiā le yīxià wǒ de liǎn.",
       "english": "My older sister gently pinched my cheek."
     }
   },
@@ -2528,7 +2459,7 @@
     ],
     "sentence": {
       "chinese": "学习不能揠苗助长，要慢慢来。",
-      "pinyin": "Xuéxí bù néng yàmiáozhùzhǎng, yào màn màn lái.",
+      "pinyin": "Xuéxí bù néng yàmiáozhùzhǎng, yào mànmàn lái.",
       "english": "Learning can't be rushed, so take it slowly."
     }
   },
@@ -2569,7 +2500,7 @@
     ],
     "sentence": {
       "chinese": "他把手揣在口袋里。",
-      "pinyin": "Tā bǎ shǒu chuāi zài kǒudài lǐ.",
+      "pinyin": "Tā bǎ shǒu chuāi zài kǒudài li.",
       "english": "He tucks his hands in his pockets."
     }
   },
@@ -2593,11 +2524,6 @@
         "chinese": "搀杂",
         "pinyin": "chānzá",
         "english": "to mix in"
-      },
-      {
-        "chinese": "搀和",
-        "pinyin": "chānhuo",
-        "english": "to mix"
       }
     ],
     "sentence": {
@@ -2724,7 +2650,7 @@
     ],
     "sentence": {
       "chinese": "他把院子里的小狗撵走了。",
-      "pinyin": "Tā bǎ yuànzi lǐ de xiǎogǒu niǎnzǒu le.",
+      "pinyin": "Tā bǎ yuànzi li de xiǎogǒu niǎnzǒu le.",
       "english": "He chased the puppy out of the yard."
     }
   },
@@ -2752,7 +2678,7 @@
     ],
     "sentence": {
       "chinese": "我在攒钱，想买一部新手机。",
-      "pinyin": "Wǒ zài zǎn qián, xiǎng mǎi yī bù xīn shǒujī.",
+      "pinyin": "Wǒ zài zǎnqián, xiǎng mǎi yī bù xīn shǒujī.",
       "english": "I am saving up to buy a new phone."
     }
   },
@@ -2773,11 +2699,6 @@
         "english": "bustling with people"
       },
       {
-        "chinese": "熙攘",
-        "pinyin": "xīrǎng",
-        "english": "bustling"
-      },
-      {
         "chinese": "扰攘",
         "pinyin": "rǎorǎng",
         "english": "bustling and noisy"
@@ -2785,7 +2706,7 @@
     ],
     "sentence": {
       "chinese": "周末的市场里人来人往，熙熙攘攘。",
-      "pinyin": "Zhōumò de shìchǎng lǐ rén lái rén wǎng, xīxīrǎngrǎng.",
+      "pinyin": "Zhōumò de shìchǎng li rén lái rén wǎng, xīxīrǎngrǎng.",
       "english": "The market is crowded and bustling on weekends."
     }
   },
@@ -2943,7 +2864,7 @@
     ],
     "sentence": {
       "chinese": "衣服洗好了，快把它晾在阳台上。",
-      "pinyin": "Yīfu xǐ hǎo le, kuài bǎ tā liàng zài yángtái shàng.",
+      "pinyin": "Yīfu xǐ hǎo le, kuài bǎ tā liàng zài yángtái shang.",
       "english": "The clothes are washed, so hurry and hang them out on the balcony."
     }
   },
@@ -3070,16 +2991,11 @@
         "chinese": "朦胧",
         "pinyin": "ménglóng",
         "english": "hazy"
-      },
-      {
-        "chinese": "朦胧诗",
-        "pinyin": "ménglóngshī",
-        "english": "misty poetry"
       }
     ],
     "sentence": {
       "chinese": "清晨的湖面上有一层朦胧的雾。",
-      "pinyin": "Qīngchén de húmiàn shàng yǒu yī céng ménglóng de wù.",
+      "pinyin": "Qīngchén de húmiàn shang yǒu yī céng ménglóng de wù.",
       "english": "A hazy layer of mist lay over the lake in the early morning."
     }
   },
@@ -3146,7 +3062,7 @@
     ],
     "sentence": {
       "chinese": "一只小鸟站在高高的树梢上。",
-      "pinyin": "Yī zhī xiǎoniǎo zhàn zài gāogāo de shùshāo shàng.",
+      "pinyin": "Yī zhī xiǎoniǎo zhàn zài gāogāo de shùshāo shang.",
       "english": "A little bird is perched on the top of the tall tree."
     }
   },
@@ -3247,7 +3163,7 @@
     ],
     "sentence": {
       "chinese": "院子里有一棵老槐树。",
-      "pinyin": "Yuànzi lǐ yǒu yī kē lǎo huáishù.",
+      "pinyin": "Yuànzi li yǒu yī kē lǎo huáishù.",
       "english": "There is an old locust tree in the yard."
     }
   },
@@ -3315,7 +3231,7 @@
     ],
     "sentence": {
       "chinese": "大风一来，院子里的花都遭殃了。",
-      "pinyin": "Dà fēng yī lái, yuànzi lǐ de huā dōu zāoyāng le.",
+      "pinyin": "Dà fēng yī lái, yuànzi li de huā dōu zāoyāng le.",
       "english": "When the strong wind came, all the flowers in the yard suffered."
     }
   },
@@ -3456,7 +3372,7 @@
     ],
     "sentence": {
       "chinese": "下了一夜的雨，路上全是泥泞。",
-      "pinyin": "Xià le yī yè de yǔ, lù shàng quán shì nínìng.",
+      "pinyin": "Xià le yī yè de yǔ, lùshang quán shì nínìng.",
       "english": "It rained all night, and the road is full of mud."
     }
   },
@@ -3481,16 +3397,11 @@
         "chinese": "污浊",
         "pinyin": "wūzhuó",
         "english": "dirty"
-      },
-      {
-        "chinese": "混浊",
-        "pinyin": "hùnzhuó",
-        "english": "cloudy"
       }
     ],
     "sentence": {
       "chinese": "下雨以后，河水变得很浑浊。",
-      "pinyin": "Xià yǔ yǐhòu, héshuǐ biàn de hěn húnzhuó.",
+      "pinyin": "Xiàyǔ yǐhòu, héshuǐ biàn de hěn húnzhuó.",
       "english": "After the rain, the river water turned muddy."
     }
   },
@@ -3616,11 +3527,6 @@
         "chinese": "涮涮锅",
         "pinyin": "shuànshuànguō",
         "english": "shabu-shabu"
-      },
-      {
-        "chinese": "涮锅子",
-        "pinyin": "shuànguōzi",
-        "english": "to eat hot pot"
       }
     ],
     "sentence": {
@@ -3693,7 +3599,7 @@
     ],
     "sentence": {
       "chinese": "他摔了一跤，腿上有一块淤青。",
-      "pinyin": "Tā shuāi le yī jiāo, tuǐ shàng yǒu yī kuài yūqīng.",
+      "pinyin": "Tā shuāi le yī jiāo, tuǐ shang yǒu yī kuài yūqīng.",
       "english": "He fell down and has a bruise on his leg."
     }
   },
@@ -3721,7 +3627,7 @@
     ],
     "sentence": {
       "chinese": "这个小村子里的人都很淳朴。",
-      "pinyin": "Zhège xiǎo cūnzi lǐ de rén dōu hěn chúnpǔ.",
+      "pinyin": "Zhège xiǎo cūnzi li de rén dōu hěn chúnpǔ.",
       "english": "The people in this little village are all simple and honest."
     }
   },
@@ -3911,7 +3817,7 @@
     ],
     "sentence": {
       "chinese": "每天早上我先洗漱，再吃早饭。",
-      "pinyin": "Měi tiān zǎoshang wǒ xiān xǐshù, zài chī zǎofàn.",
+      "pinyin": "Měitiān zǎoshang wǒ xiān xǐshù, zài chī zǎofàn.",
       "english": "Every morning I wash up first and then eat breakfast."
     }
   },
@@ -3997,7 +3903,7 @@
     ],
     "sentence": {
       "chinese": "山里的河水很清澈，能看见小鱼。",
-      "pinyin": "Shān lǐ de héshuǐ hěn qīngchè, néng kànjiàn xiǎo yú.",
+      "pinyin": "Shān li de héshuǐ hěn qīngchè, néng kànjiàn xiǎo yú.",
       "english": "The mountain stream is so clear that you can see little fish."
     }
   },
@@ -4073,16 +3979,11 @@
         "chinese": "灶台",
         "pinyin": "zàotái",
         "english": "stovetop"
-      },
-      {
-        "chinese": "灶具",
-        "pinyin": "zàojù",
-        "english": "cooking stove"
       }
     ],
     "sentence": {
       "chinese": "妈妈在灶台上煮着一锅汤。",
-      "pinyin": "Māma zài zàotái shàng zhǔzhe yī guō tāng.",
+      "pinyin": "Māma zài zàotái shang zhǔzhe yī guō tāng.",
       "english": "Mom is cooking a pot of soup on the stove."
     }
   },
@@ -4129,17 +4030,12 @@
       {
         "chinese": "灼伤",
         "pinyin": "zhuóshāng",
-        "english": "a burn"
+        "english": "to scald; a burn"
       },
       {
         "chinese": "灼热",
         "pinyin": "zhuórè",
         "english": "scorching hot"
-      },
-      {
-        "chinese": "灼烧",
-        "pinyin": "zhuóshāo",
-        "english": "to burn"
       }
     ],
     "sentence": {
@@ -4239,7 +4135,7 @@
     ],
     "sentence": {
       "chinese": "远处的灯光在夜里闪烁。",
-      "pinyin": "Yuǎnchù de dēngguāng zài yèlǐ shǎnshuò.",
+      "pinyin": "Yuǎnchù de dēngguāng zài yèli shǎnshuò.",
       "english": "Lights twinkle in the distance at night."
     }
   },
@@ -4258,11 +4154,6 @@
       {
         "chinese": "烘焙",
         "pinyin": "hōngbèi",
-        "english": "to bake"
-      },
-      {
-        "chinese": "焙烤",
-        "pinyin": "bèikǎo",
         "english": "to bake"
       },
       {
@@ -4354,11 +4245,6 @@
         "chinese": "狼狈",
         "pinyin": "lángbèi",
         "english": "in a sorry state"
-      },
-      {
-        "chinese": "狼狈不堪",
-        "pinyin": "lángbèibùkān",
-        "english": "in a terrible mess"
       }
     ],
     "sentence": {
@@ -4391,7 +4277,7 @@
     ],
     "sentence": {
       "chinese": "夏天到了，院子里的蚊子很猖獗。",
-      "pinyin": "Xiàtiān dào le, yuànzi lǐ de wénzi hěn chāngjué.",
+      "pinyin": "Xiàtiān dào le, yuànzi li de wénzi hěn chāngjué.",
       "english": "Summer is here, and mosquitoes are rampant in the yard."
     }
   },
@@ -4720,7 +4606,7 @@
     ],
     "sentence": {
       "chinese": "孩子脸上被蚊子咬出了几个疙瘩。",
-      "pinyin": "Háizi liǎn shàng bèi wénzi yǎo chū le jǐ ge gēda.",
+      "pinyin": "Háizi liǎn shang bèi wénzi yǎo chū le jǐ ge gēda.",
       "english": "Mosquitoes bit the child's face and left a few bumps."
     }
   },
@@ -4767,7 +4653,7 @@
       {
         "chinese": "灯盏",
         "pinyin": "dēngzhǎn",
-        "english": "lamp"
+        "english": "oil lamp"
       },
       {
         "chinese": "推杯换盏",
@@ -4777,7 +4663,7 @@
     ],
     "sentence": {
       "chinese": "桌子上放着一盏小台灯。",
-      "pinyin": "Zhuōzi shàng fàngzhe yī zhǎn xiǎo táidēng.",
+      "pinyin": "Zhuōzi shang fàngzhe yī zhǎn xiǎo táidēng.",
       "english": "A small desk lamp sits on the table."
     }
   },
@@ -4796,16 +4682,11 @@
         "chinese": "打盹",
         "pinyin": "dǎdǔn",
         "english": "to doze off"
-      },
-      {
-        "chinese": "打盹儿",
-        "pinyin": "dǎdǔnr",
-        "english": "to doze off"
       }
     ],
     "sentence": {
       "chinese": "爷爷坐在沙发上打盹。",
-      "pinyin": "Yéye zuò zài shāfā shàng dǎdǔn.",
+      "pinyin": "Yéye zuò zài shāfā shang dǎdǔn.",
       "english": "Grandpa is dozing on the sofa."
     }
   },
@@ -4896,7 +4777,7 @@
     "sentence": {
       "chinese": "我们站在山顶远眺，景色很美。",
       "pinyin": "Wǒmen zhàn zài shāndǐng yuǎntiào, jǐngsè hěn měi.",
-      "english": "We stood on the mountaintop looking far away, and the view was beautiful."
+      "english": "We stood on the mountaintop gazing into the distance, and the view was beautiful."
     }
   },
   {
@@ -5199,7 +5080,7 @@
     ],
     "sentence": {
       "chinese": "春天农民在田里插秧。",
-      "pinyin": "Chūntiān nóngmín zài tián lǐ chāyāng.",
+      "pinyin": "Chūntiān nóngmín zài tián li chāyāng.",
       "english": "In spring the farmers plant rice seedlings in the fields."
     }
   },
@@ -5328,7 +5209,7 @@
     ],
     "sentence": {
       "chinese": "我的袜子上破了一个窟窿。",
-      "pinyin": "Wǒ de wàzi shàng pò le yī gè kūlong.",
+      "pinyin": "Wǒ de wàzi shang pò le yī gè kūlong.",
       "english": "There is a hole in my sock."
     }
   },
@@ -5352,11 +5233,6 @@
         "chinese": "竹竿",
         "pinyin": "zhúgān",
         "english": "bamboo pole"
-      },
-      {
-        "chinese": "钓竿",
-        "pinyin": "diàogān",
-        "english": "fishing rod"
       }
     ],
     "sentence": {
@@ -5385,16 +5261,11 @@
         "chinese": "箩筐",
         "pinyin": "luókuāng",
         "english": "large wicker basket"
-      },
-      {
-        "chinese": "篮筐",
-        "pinyin": "lánkuāng",
-        "english": "basket"
       }
     ],
     "sentence": {
       "chinese": "她把苹果放进了自行车的车筐里。",
-      "pinyin": "Tā bǎ píngguǒ fàng jìn le zìxíngchē de chēkuāng lǐ.",
+      "pinyin": "Tā bǎ píngguǒ fàngjìn le zìxíngchē de chēkuāng li.",
       "english": "She put the apples into the basket of her bicycle."
     }
   },
@@ -5461,7 +5332,7 @@
     ],
     "sentence": {
       "chinese": "花园里开着一簇红花。",
-      "pinyin": "Huāyuán lǐ kāizhe yī cù hóng huā.",
+      "pinyin": "Huāyuán li kāizhe yī cù hóng huā.",
       "english": "A cluster of red flowers is blooming in the garden."
     }
   },
@@ -5721,7 +5592,7 @@
     ],
     "sentence": {
       "chinese": "公园里的花五彩缤纷。",
-      "pinyin": "Gōngyuán lǐ de huā wǔcǎibīnfēn.",
+      "pinyin": "Gōngyuán li de huā wǔcǎibīnfēn.",
       "english": "The flowers in the park are dazzlingly colorful."
     }
   },
@@ -5744,7 +5615,7 @@
     ],
     "sentence": {
       "chinese": "农民在田里辛勤耕耘。",
-      "pinyin": "Nóngmín zài tián lǐ xīnqín gēngyún.",
+      "pinyin": "Nóngmín zài tián li xīnqín gēngyún.",
       "english": "The farmers work hard in the fields."
     }
   },
@@ -5763,11 +5634,6 @@
         "chinese": "朦胧",
         "pinyin": "ménglóng",
         "english": "hazy"
-      },
-      {
-        "chinese": "朦胧诗",
-        "pinyin": "ménglóngshī",
-        "english": "hazy modern poetry"
       }
     ],
     "sentence": {
@@ -5782,7 +5648,8 @@
       {
         "pinyin": "tiǎn",
         "meanings": [
-          "stick out"
+          "stick out",
+          "used in 腼腆"
         ]
       }
     ],
@@ -5818,7 +5685,7 @@
     ],
     "sentence": {
       "chinese": "她站在台上，笑得很腼腆。",
-      "pinyin": "Tā zhàn zài tái shàng, xiào de hěn miǎntiǎn.",
+      "pinyin": "Tā zhàn zài tái shang, xiào de hěn miǎntiǎn.",
       "english": "She stood on the stage and smiled shyly."
     }
   },
@@ -6000,11 +5867,6 @@
         "chinese": "荧幕",
         "pinyin": "yíngmù",
         "english": "television screen"
-      },
-      {
-        "chinese": "荧屏",
-        "pinyin": "yíngpíng",
-        "english": "fluorescent screen"
       }
     ],
     "sentence": {
@@ -6057,11 +5919,6 @@
         "chinese": "茉莉花",
         "pinyin": "mòlihuā",
         "english": "jasmine"
-      },
-      {
-        "chinese": "茉莉",
-        "pinyin": "mòlì",
-        "english": "jasmine"
       }
     ],
     "sentence": {
@@ -6094,7 +5951,7 @@
     ],
     "sentence": {
       "chinese": "草叶上挂着晶莹的露珠。",
-      "pinyin": "Cǎoyè shàng guàzhe jīngyíng de lùzhū.",
+      "pinyin": "Cǎoyè shang guàzhe jīngyíng de lùzhū.",
       "english": "Sparkling dewdrops hang on the blades of grass."
     }
   },
@@ -6123,7 +5980,7 @@
     ],
     "sentence": {
       "chinese": "池塘里漂着一层绿绿的浮萍。",
-      "pinyin": "Chítáng lǐ piāozhe yī céng lǜlǜ de fúpíng.",
+      "pinyin": "Chítáng li piāozhe yī céng lǜlǜ de fúpíng.",
       "english": "Green duckweed floats on the pond."
     }
   },
@@ -6133,7 +5990,7 @@
       {
         "pinyin": "sà",
         "meanings": [
-          "bodhisattva"
+          "used in foreign words"
         ]
       }
     ],
@@ -6144,14 +6001,9 @@
         "english": "pizza"
       },
       {
-        "chinese": "比萨",
-        "pinyin": "bǐsà",
-        "english": "pizza"
-      },
-      {
-        "chinese": "比萨饼",
-        "pinyin": "bǐsàbǐng",
-        "english": "pizza"
+        "chinese": "萨克斯",
+        "pinyin": "sàkèsī",
+        "english": "saxophone"
       }
     ],
     "sentence": {
@@ -6387,7 +6239,7 @@
     ],
     "sentence": {
       "chinese": "螃蟹在沙滩上横着走。",
-      "pinyin": "Pángxiè zài shātān shàng héngzhe zǒu.",
+      "pinyin": "Pángxiè zài shātān shang héngzhe zǒu.",
       "english": "A crab walks sideways on the beach."
     }
   },
@@ -6471,7 +6323,7 @@
     ],
     "sentence": {
       "chinese": "外面下雨了，快把衣裳收进来。",
-      "pinyin": "Wàimiàn xià yǔ le, kuài bǎ yīshang shōu jìnlai.",
+      "pinyin": "Wàimiàn xiàyǔ le, kuài bǎ yīshang shōu jìnlai.",
       "english": "It is raining outside, so quickly bring the clothes in."
     }
   },
@@ -6504,7 +6356,7 @@
     ],
     "sentence": {
       "chinese": "老师在班上褒扬了他的努力。",
-      "pinyin": "Lǎoshī zài bān shàng bāoyáng le tā de nǔlì.",
+      "pinyin": "Lǎoshī zài bān shang bāoyáng le tā de nǔlì.",
       "english": "The teacher praised his effort in front of the class."
     }
   },
@@ -6532,7 +6384,7 @@
     ],
     "sentence": {
       "chinese": "不要讥笑别人的错误。",
-      "pinyin": "Bù yào jīxiào biérén de cuòwù.",
+      "pinyin": "Bùyào jīxiào biérén de cuòwù.",
       "english": "Do not laugh at other people's mistakes."
     }
   },
@@ -6622,7 +6474,7 @@
     ],
     "sentence": {
       "chinese": "看到他突然回来，我们都很诧异。",
-      "pinyin": "Kàndào tā tūrán huílái, wǒmen dōu hěn chàyì.",
+      "pinyin": "Kàndào tā tūrán huílai, wǒmen dōu hěn chàyì.",
       "english": "We were all astonished to see him suddenly come back."
     }
   },
@@ -6717,7 +6569,7 @@
     ],
     "sentence": {
       "chinese": "我想减掉肚子上的赘肉。",
-      "pinyin": "Wǒ xiǎng jiǎndiào dùzi shàng de zhuìròu.",
+      "pinyin": "Wǒ xiǎng jiǎndiào dùzi shang de zhuìròu.",
       "english": "I want to lose the extra fat on my belly."
     }
   },
@@ -6740,7 +6592,7 @@
       {
         "chinese": "赡养费",
         "pinyin": "shànyǎngfèi",
-        "english": "alimony"
+        "english": "support payments"
       }
     ],
     "sentence": {
@@ -6779,7 +6631,7 @@
     ],
     "sentence": {
       "chinese": "孩子们在公园里玩跷跷板。",
-      "pinyin": "Háizimen zài gōngyuán lǐ wán qiāoqiāobǎn.",
+      "pinyin": "Háizimen zài gōngyuán li wán qiāoqiāobǎn.",
       "english": "The children play on the seesaw in the park."
     }
   },
@@ -6818,11 +6670,6 @@
     ],
     "words": [
       {
-        "chinese": "踹门",
-        "pinyin": "chuàimén",
-        "english": "to kick a door"
-      },
-      {
         "chinese": "踹开",
         "pinyin": "chuàikāi",
         "english": "to kick open"
@@ -6831,7 +6678,7 @@
     "sentence": {
       "chinese": "他一脚踹开了卡住的门。",
       "pinyin": "Tā yī jiǎo chuàikāi le kǎzhù de mén.",
-      "english": "He kicked open the stuck door with one kick."
+      "english": "He kicked the stuck door open."
     }
   },
   {
@@ -6876,7 +6723,7 @@
     ],
     "sentence": {
       "chinese": "不要糟蹋粮食。",
-      "pinyin": "Bù yào zāotà liángshi.",
+      "pinyin": "Bùyào zāotà liángshi.",
       "english": "Do not waste food."
     }
   },
@@ -6944,7 +6791,7 @@
     ],
     "sentence": {
       "chinese": "小猫在我的腿上蹭来蹭去。",
-      "pinyin": "Xiǎomāo zài wǒ de tuǐ shàng cèng lái cèng qù.",
+      "pinyin": "Xiǎomāo zài wǒ de tuǐ shang cèng lái cèng qù.",
       "english": "The kitten rubs against my leg again and again."
     }
   },
@@ -7011,7 +6858,7 @@
     ],
     "sentence": {
       "chinese": "农夫把马套在车辕上。",
-      "pinyin": "Nóngfū bǎ mǎ tào zài chēyuán shàng.",
+      "pinyin": "Nóngfū bǎ mǎ tào zài chēyuán shang.",
       "english": "The farmer hitched the horse to the cart shafts."
     }
   },
@@ -7039,7 +6886,7 @@
     ],
     "sentence": {
       "chinese": "他心里有事，在床上辗转反侧。",
-      "pinyin": "Tā xīnli yǒu shì, zài chuáng shàng zhǎnzhuǎnfǎncè.",
+      "pinyin": "Tā xīnli yǒu shì, zài chuáng shang zhǎnzhuǎnfǎncè.",
       "english": "He has something on his mind and tosses and turns in bed."
     }
   },
@@ -7162,7 +7009,7 @@
     ],
     "sentence": {
       "chinese": "深邃的夜空里挂着许多星星。",
-      "pinyin": "Shēnsuì de yèkōng lǐ guàzhe xǔduō xīngxing.",
+      "pinyin": "Shēnsuì de yèkōng li guàzhe xǔduō xīngxing.",
       "english": "Many stars hang in the deep night sky."
     }
   },
@@ -7242,7 +7089,7 @@
     ],
     "sentence": {
       "chinese": "医生劝他不要酗酒。",
-      "pinyin": "Yīshēng quàn tā bù yào xùjiǔ.",
+      "pinyin": "Yīshēng quàn tā bùyào xùjiǔ.",
       "english": "The doctor urged him not to drink heavily."
     }
   },
@@ -7290,11 +7137,6 @@
         "chinese": "酣畅",
         "pinyin": "hānchàng",
         "english": "unrestrained"
-      },
-      {
-        "chinese": "酣眠",
-        "pinyin": "hānmián",
-        "english": "to sleep soundly"
       }
     ],
     "sentence": {
@@ -7357,7 +7199,7 @@
     ],
     "sentence": {
       "chinese": "爷爷扛着锄头去地里干活。",
-      "pinyin": "Yéye kángzhe chútou qù dì lǐ gànhuó.",
+      "pinyin": "Yéye kángzhe chútou qù dì li gànhuó.",
       "english": "Grandpa carries his hoe to work in the fields."
     }
   },
@@ -7413,7 +7255,7 @@
       {
         "pinyin": "yán",
         "meanings": [
-          "underworld king"
+          "used in names"
         ]
       }
     ],
@@ -7533,11 +7375,6 @@
       {
         "chinese": "冰雹",
         "pinyin": "bīngbáo",
-        "english": "hail"
-      },
-      {
-        "chinese": "雹子",
-        "pinyin": "báozi",
         "english": "hail"
       },
       {
@@ -7700,7 +7537,7 @@
     ],
     "sentence": {
       "chinese": "爸爸在鱼钩上挂了鱼饵。",
-      "pinyin": "Bàba zài yúgōu shàng guà le yú'ěr.",
+      "pinyin": "Bàba zài yúgōu shang guà le yú'ěr.",
       "english": "Dad put bait on the fish hook."
     }
   },
@@ -7728,7 +7565,7 @@
     ],
     "sentence": {
       "chinese": "失败了也不要气馁。",
-      "pinyin": "Shībài le yě bù yào qìněi.",
+      "pinyin": "Shībài le yě bùyào qìněi.",
       "english": "Do not lose heart even if you fail."
     }
   },
@@ -7824,7 +7661,7 @@
     ],
     "sentence": {
       "chinese": "骑手熟练地驾驭着那匹马。",
-      "pinyin": "Qíshǒu shúliàn de jiàyù zhe nà pǐ mǎ.",
+      "pinyin": "Qíshǒu shúliàn de jiàyùzhe nà pǐ mǎ.",
       "english": "The rider skillfully controls the horse."
     }
   },
@@ -7857,7 +7694,7 @@
     ],
     "sentence": {
       "chinese": "骆驼驮着很多行李走过沙漠。",
-      "pinyin": "Luòtuo tuó zhe hěn duō xíngli zǒuguò shāmò.",
+      "pinyin": "Luòtuo tuózhe hěn duō xíngli zǒuguò shāmò.",
       "english": "The camel carries lots of luggage across the desert."
     }
   },
@@ -7880,7 +7717,7 @@
     ],
     "sentence": {
       "chinese": "草原上，一匹骏马在飞奔。",
-      "pinyin": "Cǎoyuán shàng, yī pǐ jùnmǎ zài fēibēn.",
+      "pinyin": "Cǎoyuán shang, yī pǐ jùnmǎ zài fēibēn.",
       "english": "On the grassland, a fine horse gallops."
     }
   },

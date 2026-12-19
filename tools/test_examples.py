@@ -101,11 +101,11 @@ class ReadingTests(unittest.TestCase):
         )
 
 
-def batch(id, collection, characters, status="pending", changes="", gaps=None):
+def batch(id, collection, characters, status="pending", changes="", gaps=None, corrections=None):
     return {
         "id": id, "collection": collection, "characters": characters,
         "status": status, "sources": ["s"], "credits": "c", "terms": "t",
-        "changes": changes, "gaps": gaps or {},
+        "changes": changes, "gaps": gaps or {}, "corrections": corrections or {},
     }
 
 
@@ -120,6 +120,7 @@ class BatchTests(unittest.TestCase):
         self.assertTrue(all(b["sources"] and b["credits"] and b["terms"] for b in planned))
         self.assertEqual(planned[0]["changes"], "")
         self.assertEqual(planned[0]["gaps"], {})
+        self.assertEqual(planned[0]["corrections"], {})
 
     def test_consistent_manifest_has_no_problems(self):
         everyday = [lesson("山", ["shān"]), lesson("水", ["shuǐ"])]
@@ -153,6 +154,18 @@ class BatchTests(unittest.TestCase):
             "很: gap needs a reason",
             "山: gap recorded but the lesson has words",
             "水: gap recorded outside batch 1",
+        ])
+
+    def test_correction_problems(self):
+        everyday = [lesson("很", ["hěn"]), lesson("山", ["shān"])]
+        record = batch(2, "everyday", "山", corrections={"很": "x", "山": " "})
+        missing = batch(1, "everyday", "很")
+        del missing["corrections"]
+        manifest = {"batches": [missing, record]}
+        self.assertEqual(examples.manifest_problems(manifest, everyday, []), [
+            "batch 1: missing corrections",
+            "很: correction recorded outside batch 2",
+            "山: correction needs a note",
         ])
 
     def test_manifest_includes_reading_problems(self):
