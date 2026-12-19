@@ -19,7 +19,7 @@ For changes with no visible effect, write "No visible changes".
 
 ## Checklist
 
-- [ ] I have read the [AI Policy](https://github.com/veeso/esp-agent/blob/main/AI_POLICY.md).
+- [ ] I have read the [AI Policy](https://github.com/veeso/meiri-hanzi/blob/main/AI_POLICY.md).
 - [ ] My commits follow the [Conventional Commits](https://www.conventionalcommits.org) format; the `CHANGELOG.md` is generated from them at release time.
 
 ## AI Disclosure
