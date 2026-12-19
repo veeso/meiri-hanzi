@@ -60,6 +60,10 @@ targets:
         buildPhase: resources
       - path: ../data/everyday/curation.json
         buildPhase: resources
+      - path: ../data/hsk/levels.json
+        buildPhase: resources
+      - path: ../data/hsk/hsk-catalog.json
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.veeso.meirihanzi.tests

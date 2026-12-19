@@ -50,6 +50,26 @@ terms shown here, and the Elastic License 2.0 does not change them.
   Make Me a Hanzi file. The outlines are not bundled yet.
 - Selection criteria and review status: [Everyday Chinese data][everyday].
 
+### HSK 3.0 data
+
+- Files: [levels][levels] and [catalog][hsk-catalog] in `data/hsk`. They are
+  bundled in the unit-test target only, not in the app yet.
+- Levels: from the recognition character list (认读字) of 《中文水平考试 HSK
+  考试大纲》, published by the Center for Language Education and Cooperation
+  in November 2025. Source: chinesetest.cn. CTI (汉考国际) holds the
+  copyright and has granted no open license for the list. The levels are
+  used as factual data. They were read from the `ofou/hsk` mirror, MIT
+  licensed (`data/hsk/LICENSE-ofou-hsk.txt`).
+- Readings and meanings in `hsk-catalog.json`: drafted from Unihan 17.0.0,
+  Copyright Unicode, Inc., under the Unicode License v3
+  (`data/everyday/LICENSE-Unicode.txt`), then rewritten for Meiri Hanzi.
+- Stroke coverage for all 3,088 characters is verified against the pinned
+  Make Me a Hanzi file. The outlines are not bundled yet.
+- Residual risk: CTI has not granted redistribution rights. The owner
+  accepted this risk on 2026-12-19. Remove or replace the levels if CTI
+  objects.
+- Edition, level assignment and review status: [HSK 3.0 data][hsk].
+
 ### Name and artwork
 
 - Files: the logo, logotype, app icon, favicon, touch icon and social
@@ -114,7 +134,10 @@ LGPL-3.0-or-later and needs its own review before any import.
 [candidates]: data/everyday/candidates.json
 [catalog]: data/everyday/catalog.json
 [everyday]: docs/everyday-chinese.md
+[hsk]: docs/hsk.md
+[hsk-catalog]: data/hsk/hsk-catalog.json
 [lessons]: ios/Shared/lessons.json
+[levels]: data/hsk/levels.json
 [mmah]: https://github.com/skishore/makemeahanzi
 [outlines]: ios/App/strokes.json
 [revision]: https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92

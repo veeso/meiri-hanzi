@@ -62,12 +62,12 @@ character to its earliest attested level. Deduplicate across levels. Overlap
 with Everyday Chinese is intentional. Include lessons for HSK characters
 outside the default set.
 
-[HSK sourcing][9] is unresolved. HSK 3.0 lists differ between the 2021
-proficiency standard (GF0025-2021) and the exam syllabus published in
-November 2025. Choose one edition and record it. Verify the mapping method
-and redistribution terms before bundling the data. Make Me a Hanzi supplies
-no HSK field. Keep unavailable levels out of the picker during development.
-Do not infer levels from frequency or silently switch exam editions.
+The HSK collections use the recognition character list of the exam syllabus
+published in November 2025, not GF0025-2021. Each character belongs to one
+level in that list. [HSK 3.0 data](hsk.md) records the source, level sizes,
+reuse terms and review status. Make Me a Hanzi supplies no HSK field. Keep
+unavailable levels out of the picker during development. Do not infer levels
+from frequency or silently switch exam editions.
 
 ## Lesson data
 

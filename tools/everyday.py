@@ -123,6 +123,19 @@ def select(
     ]
 
 
+def draft_lesson(character: str, mandarin: str, definition: str) -> dict:
+    """Draft one lesson: first Unihan reading, first two senses, no words."""
+    senses = [s.strip() for s in definition.split(";") if s.strip()]
+    return {
+        "character": character,
+        "readings": [{
+            "pinyin": mandarin.split()[0] if mandarin else "",
+            "meanings": senses[:2],
+        }],
+        "words": [],
+    }
+
+
 def draft_lessons(
     selection: list[dict], existing: list[dict], starters: list[dict]
 ) -> list[dict]:
@@ -135,15 +148,7 @@ def draft_lessons(
         if character in kept:
             lessons.append(kept[character])
             continue
-        senses = [s.strip() for s in entry["definition"].split(";") if s.strip()]
-        lessons.append({
-            "character": character,
-            "readings": [{
-                "pinyin": entry["mandarin"].split()[0] if entry["mandarin"] else "",
-                "meanings": senses[:2],
-            }],
-            "words": [],
-        })
+        lessons.append(draft_lesson(character, entry["mandarin"], entry["definition"]))
     return lessons
 
 
