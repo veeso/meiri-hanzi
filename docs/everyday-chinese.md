@@ -65,18 +65,16 @@ serves only the latest release, so the release is not archived here.
 
 ## Review status
 
-- The 120 starter lessons keep the wording they had before this catalog.
-- The other 2,880 readings and meanings were drafted with AI from Unihan,
-  the frequency data and the candidate words. They await language review in
-  [#1][1].
-- The words and example sentences were drafted with AI and await language
-  review in [#1][1]. See [Words and sentences](examples.md). 96 characters
-  have no candidate word.
+- The readings and meanings were drafted with AI from Unihan, the frequency
+  data and the candidate words. The words and example sentences were drafted
+  with AI too. All of them were reviewed by AI in [#1][1], with no
+  native-speaker review. See [Words and sentences](examples.md) for the
+  remaining corrections. 96 characters have no candidate word.
 - Each lesson has one primary reading. 行 also teaches háng, the first
   alternative reading, as the sample for [per-reading speech][11]. Other
   alternative readings were added where a common word needs one, as
-  [Words and sentences](examples.md) records. Further ones belong to
-  [#1][1].
+  [Words and sentences](examples.md) records. Further ones are listed
+  there as remaining corrections.
 
 ## Regenerate
 

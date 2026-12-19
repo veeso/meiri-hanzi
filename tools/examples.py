@@ -209,6 +209,7 @@ def plan_batches(everyday_characters: list[str], hsk_only: list[str], size: int 
                 "terms": TERMS,
                 "changes": "",
                 "gaps": {},
+                "corrections": {},
             })
     return planned
 
@@ -253,6 +254,14 @@ def manifest_problems(manifest: dict, everyday_lessons: list[dict], hsk_lessons:
                 problems.append(f"{character}: gap needs a reason")
             if lessons[collection].get(character, {}).get("words"):
                 problems.append(f"{character}: gap recorded but the lesson has words")
+        if "corrections" not in entry:
+            problems.append(f"batch {number}: missing corrections")
+            continue
+        for character, note in entry["corrections"].items():
+            if character not in entry["characters"]:
+                problems.append(f"{character}: correction recorded outside batch {number}")
+            elif _blank(note):
+                problems.append(f"{character}: correction needs a note")
     ordered = list(lessons["everyday"].values()) + list(lessons["hsk"].values())
     for lesson in ordered:
         if lesson["character"] not in first_batch:

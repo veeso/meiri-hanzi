@@ -5,168 +5,248 @@
       "id": 1,
       "collection": "everyday",
       "characters": "的是一在不人有了我国这为中个大会们他来和年上以要到时对么能你就发可地生家出也说于学后成与过行用日多自现都没作下得开经还法动好方而公子事分之民主里政看吗本月所天新业同全定部最其进如前机美那当工关实小被但因长样理等什道去些面很心间区内电然力起体只着从并者高加想文问种员重及点将意合产三外由市无女已制网第情场名应西代正表真此位题相明资计建利系化期特性度果次给让两通教任比该东活手世提或使她物数立认怎知结入更总务话斯统目社展战做设安别信影己受解军司回把保平常见向海变报治台爱品北何接界论组件权选府议少它共运车至记又原金身式老路决科联视口处各持站量交万直反南打据基始再快水门十感程导传院才放今术强元完号图规改管",
-      "status": "drafted",
+      "status": "reviewed",
       "sources": [
         "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
         "wordfreq 3.1.1, zh, large"
       ],
       "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
       "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
-      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 628 words. Editorial words: none. Proper nouns: none. Alternative readings added: 与 yù, 都 dū.",
-      "gaps": {}
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 628 words. Editorial words: none. Proper nouns: none. Alternative readings added: 与 yù, 都 dū. Reviewed for #1: corrected 32 lessons (来出还全去很然问点已西正两教东更斯安回报品北少它又金路各持反南十); 7 remaining corrections.",
+      "gaps": {},
+      "corrections": {
+        "了": "Add alternative reading liǎo (to be able to; to finish) with audioOverride 料; 了解 liǎojiě is taught under 解. Needs a check by ear.",
+        "为": "Add alternative reading wéi (to be; to act as) with audioOverride 围; 成为 and 认为 read it. Needs a check by ear.",
+        "得": "Add alternative readings děi (must) and dé (to get). Each needs an audioOverride and a check by ear.",
+        "子": "Reading zi (suffix) lists the meaning child, which belongs to zǐ. Add zǐ (child; seed) with audioOverride 紫 and keep zi as noun suffix. Needs a check by ear.",
+        "长": "The selection ranks zhǎng (to grow; elder) above cháng. Add zhǎng with an audioOverride such as 涨. Needs a check by ear.",
+        "只": "Add alternative reading zhī (measure word for animals) with audioOverride 之; the 有 sentence already uses it. Needs a check by ear.",
+        "教": "Meanings now read teaching and religion for jiào. Add alternative reading jiāo (to teach) with audioOverride 交; 教授 and 教学 read it. Needs a check by ear."
+      }
     },
     {
       "id": 2,
       "collection": "everyday",
       "characters": "划亚领际单头二尔需布达队片求非历每书指马广党几太先带游城办球色觉义级师专类约集告技团取儿参克史服格候调包请德必拉乐许造确气难吧收证称语山死线示条像流命根则近济京听英士价推标举争友干支委四续况准形男望官且走失言备容观华港质案钱查整未费空转较众神商风校字香啊首州料育创织却照亲识消研离具算欢哪型注源护连节周即投获音清增供五孩光项张息白构省律声演农究器边步喜局医象写除境思赛装谁跟便杀击响职助易版希属住洲巴星企引找试考列罗存须越态群县功纪复超害戏显族维深责值买足环模极协花断客警吃王百段验切往早终另远够独精习营括革岁曾评随例黑错继米林预玩故份速闻效致火妈阿呢拿兰采热房病户限艺严仅录江势控察满优兴绝土施宣武",
-      "status": "drafted",
+      "status": "reviewed",
       "sources": [
         "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
         "wordfreq 3.1.1, zh, large"
       ],
       "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
       "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
-      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 576 words. Editorial words: none. Proper nouns: 亚洲, 德国, 北京, 英语, 英国, 罗马. Alternative readings added: 干 gān, 乐 yuè, 吧 bā, 便 pián, 觉 jiào, 调 tiáo.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 576 words. Editorial words: none. Proper nouns: 亚洲, 德国, 北京, 英语, 英国, 罗马, 德语, 华人, 香港. Alternative readings added: 干 gān, 乐 yuè, 吧 bā, 便 pián, 觉 jiào, 调 tiáo. Reviewed for #1: corrected 103 lessons (划领际尔片求马党几先带城办觉义师团候调德拉许气吧证死根济价举友干支委四况男望且言备容华港质案整未较字料织消研离具欢源护连即供项农谁击希企引找存群县超戏深责值买环协花吃王远革岁曾黑错林速闻效妈阿热严仅满优土武); 6 remaining corrections.",
       "gaps": {
         "呢": "Sentence-final particle; CC-CEDICT offers only rare words such as 呢喃 and 呢子 that need the reading ní.",
         "啊": "sentence-final particle; CC-CEDICT offers only interjections such as 啊呀 and 天啊, no everyday word"
+      },
+      "corrections": {
+        "容": "Meanings are now contain and appearance; 容易 (easy) uses a third sense, tolerate. Check whether a better word or meaning fits.",
+        "案": "Words 答案 (answer) and 图案 (design) do not use the case or proposal senses taught. Replace them with words such as 案件 or 提案, or reword the meanings.",
+        "增": "Words 增加, 增长 and 增多 all mean increase. Replace one with a different word, such as 增强 (to strengthen).",
+        "却": "Words 冷却 and 忘却 use 却 as 'back, away', not as 'but'. Only 却是 uses the taught sense. Add the 'retreat' sense to the reading or replace them, for example with 退却.",
+        "州": "州长 and 州立 only fit a US-style state. Consider replacing 州立 with 广州 (needs a decision on proper nouns and the sense prefecture).",
+        "阿": "阿哥 is dated. 阿姨 is the only everyday word. Replace 阿哥 or drop it, and record a gap."
       }
     },
     {
       "id": 3,
       "collection": "everyday",
       "characters": "止负尼谢食简叫欧画古母低帮留积志虽朋否令读伤夫眼置播底域频派居监飞晚策卡尽刚讲苏股谈送诉河密落半念剧村依湾印哥破编待初双防普围批愿红轻承青免室范修压石状排率险福父适担六角层判卫财占园络奖阳执假席仍突测班旅升配停似笑审歌般铁换银均千养博威富微黄移罪票岛择奇紧韩久抗汉副犯亿波乎八款甚检馆油著差斗销购救坚讨庭镇药景店章陆介益纳朝宝俄述央素哈脑拍互乡按坏兵怕核善酒激细拥街卖载钟临享释背婚伊血充货您龙攻降射恶危略败奥弹付帝毛刻某减冲输永媒秘遇靠答座典码征访筑短析训胜疗温弟异阶劳退穿束倒七航姐夜云厂疑词九藏毒额左楼牌补杂亡康材健练盟妇沙届课乱软板索追湖暴融登售困圣授误梦缺督操味顾页遗礼签遭枪私牙吸础毕封币",
-      "status": "drafted",
+      "status": "reviewed",
       "sources": [
         "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
         "wordfreq 3.1.1, zh, large"
       ],
       "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
       "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
-      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 537 words. Editorial words: 您好. Proper nouns: 韩语, 韩国, 俄语, 俄罗斯. Alternative readings added: 角 jué, 背 bēi, 载 zǎi, 倒 dǎo, 假 jià, 弹 tán.",
-      "gaps": {}
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 537 words. Editorial words: 您好. Proper nouns: 韩语, 韩国, 俄语, 俄罗斯, 欧洲, 汉语, 奥运会. Alternative readings added: 角 jué, 背 bēi, 载 zǎi, 倒 dǎo, 假 jià, 弹 tán. Reviewed for #1: corrected 134 lessons (尼谢食简叫欧古低志虽否读底派居监飞刚股谈送诉落村依湾印哥破编防普围轻承青室修排适角占假仍测旅升似换银均养博移岛择紧抗汉乎八款甚检馆油差购救坚讨镇药章陆介益朝素脑互乡按酒细拥街享背充货攻降恶败奥弹付帝永媒遇答征访析训胜束七夜云藏牌亡康健练湖困圣梦缺督味页礼签遭牙础毕封币); 6 remaining corrections.",
+      "gaps": {},
+      "corrections": {
+        "尽": "Add alternative reading jìn (to exhaust; all), as in 尽力 and 尽头, with an audioOverride such as 进. Needs a check by ear.",
+        "似": "The selection ranks shì (as in 似的) above sì. Add alternative reading shì (used in 似的) with an audioOverride such as 是. Needs a check by ear.",
+        "血": "Add alternative reading xiě (blood, in speech, as in 流血 and 吐血) with an audioOverride such as 写. Needs a check by ear.",
+        "差": "Add alternative reading chā (difference), as in 差别; the lesson 异 already has 差异. Needs an audioOverride and a check by ear.",
+        "降": "Add alternative reading xiáng (to surrender), as in 投降, with an audioOverride such as 详. Needs a check by ear.",
+        "冲": "Add alternative reading chòng (towards; strong), as in 冲着 and 冲劲, with an audioOverride such as 铳. Needs a check by ear."
+      }
     },
     {
       "id": 4,
       "collection": "everyday",
       "characters": "宗露讯稳宁辑恐托努曲李块爆灵守余右怀亦伦季烈衣舞皇草坐若扩幸逐序迎址竟午妹禁肯澳搞脸鲜亮苦船概贵附趣摄库跑鱼轮顿翻良旧狗急寻套综掉顺童迫庆丽木春吉脱竞虑架呼端违含皮堂怪尚抓汽挥归骗诺肉招探培睡献针饭敢野惊透避智痛既啦牛税洋谓敌申巨慢炸忘句渐唯损弃彩阅散绍漫休塔伯厅冷染召佛诗鲁刑雷笔汇楚延松予坦妻裁丰促脚贝森唱译启树赢幕爸贸障泽熟混蒙固宪毁勒顶侵丝餐静赶篇懂闭纸浪荣醒夏借桥订陈灭绿迷暗援尤宫盖谋聚塞雨尊秀拜盘贴估挑屋恩田嘛泰赞逃绩乌喝阻川涉捕震鼓兄蛋植床距佳键鸡洗狱途魔雄奶哦邦卷励末跳替链搜伙纽夺灾岸废刺弱烟兼麻旗署瓦狂遍辆忙驻麦残莫逼触姆拒符隐籍盛描册娘沉徒丹坛津冠掌胡毫宾抵婆冰迹祖伴污抱泛阴",
-      "status": "drafted",
+      "status": "reviewed",
       "sources": [
         "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
         "wordfreq 3.1.1, zh, large"
       ],
       "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
       "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
-      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 554 words. Editorial words: none. Proper nouns: none. Alternative readings added: 曲 qǔ, 挑 tiǎo, 冠 guàn.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 554 words. Editorial words: none. Proper nouns: 澳洲, 澳门, 泰国, 春节. Alternative readings added: 曲 qǔ, 挑 tiǎo, 冠 guàn. Reviewed for #1: corrected 108 lessons (宁辑恐余衣皇坐若序禁澳库轮狗掉迫春吉脱违含抓骗培野避痛既牛洋申巨慢炸忘句渐唯损伯厅冷召鲁楚延坦妻丰森唱树爸贸泽混宪毁顶丝静赶篇闭夏陈暗尤宫塞雨尊秀盘挑屋田泰赞逃绩阻捕兄鸡途魔跳替搜夺灾旗署狂麦残触籍描册娘徒丹坛毫宾抱); 8 remaining corrections.",
       "gaps": {
         "哦": "interjection; the only other CC-CEDICT words need the reading é",
         "啦": "Sentence-final particle; CC-CEDICT words (啦啦队, 哗啦) read lā, not the taught la.",
         "嘛": "sentence-final particle; the only common word, 干嘛, needs the reading má, and 喇嘛 is a religious term"
+      },
+      "corrections": {
+        "宁": "Add alternative reading nìng (rather; as in 宁愿 and 宁可) with an audioOverride such as 泞. Needs a check by ear.",
+        "禁": "Add alternative reading jīn (to bear; as in 禁不住 and 禁得起) with an audioOverride such as 金. Needs a check by ear.",
+        "炸": "Add alternative reading zhá (to deep-fry; as in 炸鸡 and 油炸) with an audioOverride such as 闸. The deep-fry meaning was removed from zhà. Needs a check by ear.",
+        "散": "The selection ranks sǎn (loose; as in 散装 and 松散) well above sàn. Add alternative reading sǎn with an audioOverride such as 伞. Needs a check by ear.",
+        "蒙": "Add alternative readings mēng (to deceive; to guess) and měng (Mongolia, as in 内蒙古). Each needs an audioOverride and a check by ear.",
+        "勒": "The selection lists lēi (to tighten, as in 勒紧) instead of lè. Add lēi with an audioOverride and a check by ear.",
+        "卷": "Add alternative reading juàn (exam paper; as in 试卷 and 卷子) with an audioOverride such as 倦. Needs a check by ear.",
+        "盛": "Add alternative reading chéng (to fill; as in 盛饭) with an audioOverride such as 成. Needs a check by ear."
       }
     },
     {
       "id": 5,
       "collection": "everyday",
       "characters": "粉纷朗杯菜累鬼恋偷纯潮勇昨倍镜罚阵暂伟摩径默抢菲档贫埃惯仪蓝允挂折烧祝坡奋姓疯零缩矿艾袭租彻映耳谷宽瑞刊虚圈幅询棒邀措辖悲潜叶烦雅撤甲欲漂墙旁硬截骨贷雪奴黎忆诚粮症倾忍赚宜爷迪嘴呀握伍览灯锁乏拟舰聊邮摆钢隔丁胁沿侧偏殖扬贡恢械陷缘患戴净迅惠杰圆缓搭繁详迁刀齐殊扰绪乘赏债娱券冒诸峰旦孙涨饮荐跨趋腐衡茶剩弄鸟俗怖猫猪骑龄疾碍唐饰苹洞誉偶抽炮迟呈丢犹荷哭储揭踪胞邻驾庄役隶怒液堡姑猜颜巧插账幼赖墨皆润辩裂敬尝忽返虎凡筹厌秒颗吓腿焦辞盗彼幻扎董疆绕碰豪穷燃疫滑尾骚挺睛偿剑秋轨叙凭酸尺敦沟玉梅剂糖驱珠践驶脏递箱悉君哲刷屁孕仰兽穆孤晨梁肥厉腊隆凯覆辛绘纵池辈颁赌罢惨肤宇陪恨酷胆吨厚骂袋伸绑甘巡帐咱杨盾俱敏啥",
-      "status": "drafted",
+      "status": "reviewed",
       "sources": [
         "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
         "wordfreq 3.1.1, zh, large"
       ],
       "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
       "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
-      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 485 words. Editorial words: none. Proper nouns: 菲律宾, 瑞士, 元旦. Alternative readings added: 呀 yā.",
-      "gaps": {}
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 485 words. Editorial words: none. Proper nouns: 菲律宾, 瑞士, 元旦, 埃及, 唐朝, 唐人街, 伦敦. Alternative readings added: 呀 yā. Reviewed for #1: corrected 96 lessons (纷累纯潮昨罚贫埃惯祝坡零艾租彻谷虚圈骨雪赚爷伍锁偏扬恢械患缓乘赏债峰荐跨趋腐衡剩弄俗骑疾唐洞抽丢犹储驾堡姑颜润辩裂敬忽虎筹厌颗辞董碰穷剑秋叙酸敦梅剂箱君屁孕仰兽穆孤晨肥覆纵赌陪恨骂袋伸甘巡帐盾); 8 remaining corrections.",
+      "gaps": {},
+      "corrections": {
+        "累": "Add alternative reading lěi (to accumulate; as in 积累 and 累计) with an audioOverride such as 磊. Needs a check by ear.",
+        "折": "Add alternative readings zhē (to turn over; as in 折腾) and shé (to lose money; as in 折本). Each needs an audioOverride and a check by ear.",
+        "圈": "Add alternative reading juàn (pen, enclosure; as in 猪圈) with an audioOverride such as 倦. Needs a check by ear.",
+        "幅": "The words 幅度, 大幅 and 增幅 use the sense extent, while the sentence uses the measure word. Add a word that uses the measure word, such as 一幅画, if CC-CEDICT or a native reviewer supports it.",
+        "漂": "Add alternative reading piāo (to float; as in 漂浮 and 漂流) with an audioOverride such as 飘. Needs a check by ear.",
+        "涨": "Add alternative reading zhàng (to swell; as in 涨红) with an audioOverride such as 胀. Needs a check by ear.",
+        "扎": "Add alternative reading zhá (to struggle; as in 挣扎) with an audioOverride such as 闸. Needs a check by ear.",
+        "脏": "Add alternative reading zàng (internal organs; as in 心脏 and 内脏) with an audioOverride such as 葬. Needs a check by ear."
+      }
     },
     {
       "id": 6,
       "collection": "everyday",
       "characters": "搬窗摇滚循豆阁胸惜忠貌乔诞横逻尸袖魂拔愈撞吹舍浙奏舒丈拖遵闪珍洁嘉荡贯暖墓渡闲扫脉丧虫伪闹跃壁冬鉴奉忧欣碎仔嫌咖牲锋泪乳戒荒旋篮肃臣谱撒吻雇孔牧榜腾歉奸泡寺摸寄辅葡裤湿喊诊翰丑宅鞋磨惧叛岗甜琴塑灰泥姻拼矛羊扣拆愤锦歧宿炼耐糟轰仿晋昌煤帅洪泉稍啡尖瓜汤淡勤崇番捐贪咨邪圾垃迈劲壮猎欺烂廷辱辽振仁萄饿箭割扮杜粗陕剥牵诱浓宋凶喷傻堆惩删耗牢妙仙桌赋撑慧聘郎桃胶赔漏遥屠翼御娃屏跌汗乃赫糕稿捷恰逊拳牺旨叔仇霍厦凌瓶晓扶尿劫俩氏朱癌氧胎侦厕奔仓惑挖滨帕廉薄岩栏纹填猛逮泳寿艰纠昆熊谎吁赴爽薪亏抚添削浮氛寸聪玻挡粹殿吐柔怜蠢梯庙躲佩疼拓沃渔井慈抛磁苗狼艇盐掩泄雕耀慰杭钻倡炎缅祭徽婴傲赤滩晶菌斤姿铺厨涵糊霸恒宙瞧",
-      "status": "drafted",
+      "status": "reviewed",
       "sources": [
         "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
         "wordfreq 3.1.1, zh, large"
       ],
       "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
       "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
-      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 538 words. Editorial words: none. Proper nouns: 浙江, 浙江省, 浙菜, 伯明翰, 约翰, 陕西, 陕北, 宋代, 杭州, 杭州湾, 缅甸. Alternative readings added: 仔 zǎi, 吐 tù, 舍 shè, 钻 zuàn, 剥 bāo, 逮 dài, 铺 pù, 薄 bó.",
-      "gaps": {}
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 538 words. Editorial words: none. Proper nouns: 浙江, 浙菜, 伯明翰, 约翰, 陕西, 陕北, 宋代, 南昌, 杭州, 杭州湾, 缅甸. Alternative readings added: 仔 zǎi, 吐 tù, 舍 shè, 钻 zuàn, 剥 bāo, 逮 dài, 铺 pù, 薄 bó. Reviewed for #1: corrected 135 lessons (窗胸惜忠诞横逻拔撞浙舒丈荡暖墓渡忧仔咖歉寺寄辅葡喊诊翰丑惧羊扣拆愤宿炼糟轰昌洪泉稍啡瓜勤崇番捐贪咨邪迈壮猎烂廷辱振仁剥诱凶堆惩删耗牢妙桌郎娃屏跌赫糕稿捷恰拳牺叔厦瓶晓劫朱奔仓挖帕廉栏猛逮艰昆熊谎赴爽添浮氛聪挡殿吐柔怜庙躲佩沃井慈磁狼盐掩泄雕钻倡缅祭徽婴傲赤滩晶菌姿铺厨瞧); 4 remaining corrections.",
+      "gaps": {},
+      "corrections": {
+        "撒": "Add alternative reading sǎ (to scatter; as in 撒盐 and 撒种) with an audioOverride such as 洒. Needs a check by ear.",
+        "厦": "Add alternative reading xià (as in 厦门, Xiamen) with an audioOverride such as 夏. Needs a check by ear.",
+        "奔": "Add alternative reading bèn (to head for; as in 投奔) with an audioOverride such as 笨. Needs a check by ear.",
+        "削": "Add alternative reading xiāo (to peel; as in 削皮) with an audioOverride such as 消. Needs a check by ear."
+      }
     },
     {
       "id": 7,
       "collection": "everyday",
       "characters": "奈嫁漠抑埋凤葬涂踏伐峡贩谐呆押携衰擦怨凉甸舆锡挤藉纲狠拨遣蹈桑肌憾寓醉愚函淘伏徐铜紫瞭摧棋鼠璃哇妥滋夸悬陵寨爵罕祈竹拘耻寒劣柱逆贼畅挣裸柏凝扭契妖坑杉爬剪浦胖狮唤掘辉兑谊贺羞蛇炉疏崩岭匹芬庞宏锅披赠杆蛮祷讼悔硕欠虐浅艘蜜曝幽逝串夹祸齿壳棉膜拯滴辨泊撰冻屿弥摘吵碑枚侣尘阔浴陶滥侠雾鼻宠朵慎浏眠昂肩粒灌秩稀丛谨诈溃瑟劝渴纺淫帽踢饼盈盲辣骄逾颇窝腰脆狐肚涌盒腹扯愉戈躺吞罩慕堪郁擅扑烤饱啪柴臭咬窃吊屈斥郊碳誓募叹孟壤匿妆卓勃喂渠框勾畜谴莲讽恭阐呵夕芝穴胀痕舌捉辟柜祥轴瞬悟哀锐丘敲佣旺亩弯缴恼晒辐驳坠肿抬谣笼催侨忌脂耕廊姨砍椅悦炒肠悠斑嫩溪痴谅涯砸羽寂纤惹鹰拦陌冈垄趁臂缝坊碗魅履扔闯肺摔囚辜佐妨哎悄乙叉",
-      "status": "drafted",
+      "status": "reviewed",
       "sources": [
         "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
         "wordfreq 3.1.1, zh, large"
       ],
       "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
       "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
-      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 483 words. Editorial words: 一艘船, 一艘小船. Proper nouns: 浦东, 利物浦, 孟买, 孟加拉国, 福冈. Alternative readings added: 泊 bó, 挣 zhèng, 埋 mán, 踏 tā.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 483 words. Editorial words: 一艘船, 一艘小船. Proper nouns: 浦东, 利物浦, 孟买, 孟加拉国, 福冈. Alternative readings added: 泊 bó, 挣 zhèng, 埋 mán, 踏 tā. Reviewed for #1: corrected 145 lessons (漠埋葬涂踏伐贩凉舆锡挤纲狠拨桑憾寓徐棋鼠璃寨爵罕祈柱贼挣裸柏妖坑杉浦胖狮唤谊贺蛇炉疏崩匹芬宏锅杆祷讼硕浅蜜逝串夹拯泊屿弥碑枚侣尘阔浴陶侠朵粒灌秩稀丛劝渴淫帽踢饼逾腰狐涌盒愉戈躺吞罩郁扑啪臭窃吊屈碳誓募叹孟匿勃喂框畜莲讽恭夕芝穴痕捉柜轴亩恼坠抬笼催侨脂耕廊砍悦炒斑痴涯砸寂纤惹鹰拦臂缝闯摔囚悄); 2 remaining corrections.",
       "gaps": {
         "哇": "interjection; every CC-CEDICT word with it uses the reading wā, which the lesson does not teach"
+      },
+      "corrections": {
+        "藉": "Mainland writing uses 借口 for 藉口 and 藉由 is Taiwan usage. Replace the words and sentence with 慰藉 or another word once a native speaker confirms what learners should see.",
+        "枚": "The words 枚举 and 不胜枚举 use the sense 'enumerate', not the counter taught in the reading. CC-CEDICT has no common word for the counter; consider an editorial 一枚硬币 once a native speaker confirms."
       }
     },
     {
       "id": 8,
       "collection": "everyday",
       "characters": "斜咪拾矩垂妓胃煮卑饥擎宴卧岳堵抹枝爹贿绳裕酬跪昏蓄艳慌兔龟铃裙疲衷帜桶衔傅沦鸣琳晕鸭蒸赐闷鹿溶懒歇蜂笨扇厘舔媳萝乖僵晰瞒仆缠狭汰豫囊嘲饲颠苍戚渗伞砖蔬旬卜弊讶瑰肝瘦膨犬葛桂挪谍颈酱巩骤腔瞎栋抄巾袜僚掠炭薇遂玫勋畏遮凰滤朴藤贱镑锻钓肖娶俘舱叠咒柳嘿柬蕾粤燕淋斩缔匪兆虾澡鸦螺膀钩屡宰塌卸侯猴瘤彰仗罐虹俺姊垫尬浩堕侍攀僧珊眉巫妃滞鸿钉尴翁垒盼摊脾熙棍焚哼粘挫肆槽哟瓷煌稻凑逢蔽厢庇盆撕肾纱孝蚀踩驰唇挽涛谜愧寡绵飘瞄儒淮蜡咸樱肢鹅漆谬坝喻顷喇咋贤芒汁竭贬鲍馈芯寞庸帖衍啤饶钥阀慨俊翔裹筒夷弦唉筋抖顽盯呐坎瘾喉霉萧卒奢鲨株捡泼颂枢屎掀蝶暑挨浆熬梨崛晃匙芙烛丸靖湘坪剖橡腺蓬禽塘奠勉侮诀矮亭豹妄刮佑芳扁逗酿趟腥",
-      "status": "drafted",
+      "status": "reviewed",
       "sources": [
         "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
         "wordfreq 3.1.1, zh, large"
       ],
       "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
       "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
-      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 462 words. Editorial words: none. Proper nouns: 英镑, 粤语, 粤菜, 粤剧, 湘菜, 湘江, 湘绣. Alternative readings added: 匙 chí.",
-      "gaps": {}
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 462 words. Editorial words: none. Proper nouns: 英镑, 粤语, 粤菜, 粤剧, 湘菜, 湘江, 湘绣. Alternative readings added: 匙 chí. Reviewed for #1: corrected 107 lessons (咪饥擎抹枝爹贿跪蓄慌铃裙帜桶衔沦赐溶歇蜂媳嘲伞砖瑰肝腔薇遂玫遮凰藤贱钓肖娶俘咒蕾燕匪兆鸦钩屡宰卸侯猴瘤彰罐虹俺僧巫妃钉翁摊熙棍焚粘肆瓷煌稻厢庇盆蚀驰涛谜淮蜡鹅坝喻顷汁啤钥俊裹弦盯喉卒捡颂屎暑芙靖坪剖禽奠亭刮佑芳酿趟); 7 remaining corrections.",
+      "gaps": {},
+      "corrections": {
+        "抹": "Add alternative reading mā (to wipe; as in 抹布) with an audioOverride such as 妈. Needs a check by ear.",
+        "扇": "Add alternative reading shān (to fan; as in 扇风) with an audioOverride such as 山. Needs a check by ear.",
+        "卜": "Add alternative reading bo (as in 萝卜 luóbo, the everyday use) with an audioOverride such as 波. The words and sentence teach only bǔ (divination). Needs a check by ear.",
+        "钉": "Add alternative reading dìng (to nail; as in 钉扣子) with an audioOverride such as 定. Needs a check by ear.",
+        "粘": "Add alternative reading nián (sticky; as in 粘土) with an audioOverride such as 年. Needs a check by ear.",
+        "挨": "Add alternative reading āi (to be next to; as in 挨着) with an audioOverride such as 哀. Needs a check by ear.",
+        "匙": "The first reading is the neutral shi of 钥匙, while the character means spoon (chí). Putting chí first would change the toneless syllable and the neighbor rule, so the order is left to a decision about the schedule."
+      }
     },
     {
       "id": 9,
       "collection": "everyday",
       "characters": "耍雀搏氢旱匠勿脖诡坟逛韵捍浑芭毙畴蛛噪沪溜玄煽卵汪殴巢衫捞轿舟冤琼仲淹燥峻毅醇衬椒娇晴仑栖澄鹏渊匆撼溯睹蚁菩菊铸洒栽臀凸翅焰鲸硫颖脊陋碟喘辰泣淀碧昭稽浸尉猩冶鄂窄贞捏悼沾隧荆篷乞勘蕉缉迄茅歪禅沫榴茄捧昔谦呜翘墅桩崖鞭杠棺闽枕铭缚烹嫂搅榄赦柄稚氓巷蝴垮钦躁瓣弘鄙棕磅睁沼恳瘫棵膝驴赁膏逸甩铅爪挠愁舶涡腻氨妒赎枯萌拐蟹赂缆钞帆烫纬卦蕴茎虏涩槛芽橄茂痒鼎蜘筛倦哄玲窥吼蔓濒姜砂恕捣鹤薯碱腕锤驼煎潭壶掷霜钮羡肮赣蛙肪婶宵酵铝沮崭闸屯魁绎毯冀弓侄渣吟捆泌嵌鳄竖袍梭杏绣沸舅哩嫉宛茫徙菇搁挚掏咳绅歼橘栗蔑蹲扒芦硅棚戳恤翠敞灿碌刹蝠朽兜遏瀑溢瞩隙蝇铲礁橙熔缸牡沧痪斋狸葱蜀淑颤嘻氯炫豁粪绰蝙懈婪侈诵堤绸衅觅霞骆耽呕",
-      "status": "drafted",
+      "status": "reviewed",
       "sources": [
         "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
         "wordfreq 3.1.1, zh, large"
       ],
       "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
       "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
-      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 482 words. Editorial words: none. Proper nouns: 沪剧, 京沪, 鄂州市, 鄂温克, 闽南, 闽南话, 闽江, 赣江. Alternative readings added: 哄 hòng, 哩 lǐ.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 482 words. Editorial words: none. Proper nouns: 沪剧, 京沪, 鄂州市, 鄂温克, 闽南, 闽南话, 闽江, 赣江. Alternative readings added: 哄 hòng, 哩 lǐ. Reviewed for #1: corrected 140 lessons (旱脖坟韵芭毙蛛噪溜捞轿峻醇衬椒鹏匆撼睹焰硫喘泣稽猩贞悼隧荆勘缉茅沫茄捧昔呜翘崖棺闽烹嫂赦稚氓巷蝴钦鄙磅睁沼瘫棵驴爪舶氨妒萌赂缆钞卦茎茂痒鼎蜘哄窥吼砂恕捣鹤锤驼煎潭壶掷钮蛙肪崭闸屯绎毯冀吟泌嵌鳄竖袍梭杏绣舅宛徙搁掏歼橘栗蹲硅棚戳恤翠刹遏瀑溢隙蝇铲礁熔缸牡沧斋狸葱蜀氯粪蝙侈诵绸觅骆耽); 1 remaining corrections.",
       "gaps": {
         "棵": "Measure word for trees and plants; CC-CEDICT has only the obscure 发棵 and 塌棵菜, no common word."
+      },
+      "corrections": {
+        "哩": "The only words with the reading lǐ (mile) are 咖哩 and 英哩, which are Taiwan and variant spellings; mainland Mandarin writes 咖喱 and 英里. 哩 itself is rare, so the lesson needs a decision about its words or its place in the rotation. Needs a check by a native speaker."
       }
     },
     {
       "id": 10,
       "collection": "everyday",
       "characters": "髓崎盔拷剿趴畔垦笛譬祀匀雌婿磷琐彪哨钙丫窍叭媚哑昧躯萎梳刃棘哺馨嘱伺揽拱肇芜锈韧敷矫醋叮秃揉嚣豚椎溉铐馒蚂鞍墟惕窟拌簿俯坤魄傍谤拢淆棱澜洽咙绒憎噩睐抒咏肛屑禄萤镶蚊歹皂帘凿啸哗斧懦怡骇咕皱柠讳苑蓉檬咽犀甫钠氮慷杖枣竣诽轩熄绞倘褐弧茉丐鳍剃寝蒲桐诫庐迭嗜蘑喧耿鸽暇闺泵嚼浇窑粥悍驯嗽蛤冥栈锯诬琉胚榨烘鲤撇筝靴渲藻趾梗苛乒捅殷巅跋扳揍聆焊睦溺瞻缀秉贮猿膊绊廓扛憋幢钝孵敛惫榆拇隘窜椭篡曙泻咐靶寇簧胳陨剔嗓姥硝畸颊娥茵啰哆炬焕蒜蔗鳞颅揪凳煞乓劈秽磕葵沛耸凹孽菠暮蹦熏倚俏潇糙咧婉瘟靡枫渝疤辙窒枉眨酥雏狡惰聋俭跤掰肋悖拽殉荫逞饺酪徊哮眷沐唬禾呻呛擒瑙肴栅疹蝎徘旭莽痘掺叨埠荔绷柿橱吩膛挟砰凄菱绽惭庶扼衙嗅瞪锥",
-      "status": "drafted",
+      "status": "reviewed",
       "sources": [
         "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
         "wordfreq 3.1.1, zh, large"
       ],
       "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
       "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
-      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 493 words. Editorial words: none. Proper nouns: 南苑, 嫦娥. Alternative readings added: 伺 sì.",
-      "gaps": {}
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 493 words. Editorial words: none. Proper nouns: 南苑, 嫦娥. Alternative readings added: 伺 sì. Reviewed for #1: corrected 167 lessons (髓盔拷笛譬琐哨钙丫媚躯梳刃嘱伺揽拱肇芜韧敷矫叮揉溉铐蚂鞍窟簿俯魄谤淆咙抒肛屑禄萤镶歹皂帘斧骇咽犀钠杖枣竣诽轩熄绞倘褐弧茉丐剃寝蒲诫嗜蘑喧鸽嚼浇窑悍蛤冥锯胚烘鲤靴藻趾梗乒跋聆睦缀秉贮猿膊廓扛幢孵惫榆拇窜椭篡曙泻咐寇胳陨嗓硝畸颊娥茵哆炬蒜鳞颅煞乓劈秽葵沛耸凹孽菠暮熏倚俏潇咧渝疤窒枉眨酥狡惰俭跤殉逞酪哮眷沐禾呛瑙栅蝎旭掺埠荔绷橱吩膛砰菱衙); 5 remaining corrections.",
+      "gaps": {},
+      "corrections": {
+        "咽": "The reading yān (咽喉 \"throat\", 咽炎) is as common as yàn (swallow). Add it with an audioOverride and check it by ear.",
+        "嚼": "The everyday reading is jiáo (嚼口香糖, 嚼碎); the lesson teaches only jué (咀嚼). Add the reading jiáo with an audioOverride and check it by ear.",
+        "蛤": "Clam is gé (蛤蜊 gélì), which the lesson does not teach. Add the reading gé with an audioOverride (such as 哥) and check it by ear.",
+        "幢": "CC-CEDICT has no common word with 幢 (only the literary 幢幢 and the Buddhist 经幢, dropped). The lesson needs an editorial word such as 一幢楼 or a recorded gap.",
+        "煞": "The reading shà (煞白, 煞费苦心, 煞是 \"extremely\") is also common. Add it with an audioOverride and check it by ear. The Taiwan and Cantonese word 煞车 was dropped (mainland 刹车)."
+      }
     },
     {
       "id": 11,
       "collection": "hsk",
       "characters": "丙侃侥倔僻兀兢兹冗凋刁刨勺卉卤厄叼吏吝吭咀哽唆唠唾啃啬嗦嗯嘀嘈嚏嚷囱坷夯奚媲嬉孪寐寥屉屹岂岔岖峙峭帚帷幄弈弛彬怂怠怯恍恿悴惋惦惬惮愣慑憔憧憨憬抉抠抡抨拄拎拙拣拧拴挎捂捎捶掐揠揣搀搂搓撬撵攒攘斟旷昼晤晾暄暧暨曰朦桨梢椰楷槐檐殃汛汲汹沏泞浊涕涝涤涮淌淤淳渺湃湛溅滔漱漾潦澈澎瀚灶灸灼炊炖烁焙煲熨狈猖猾琢瑕璀璨甥疙疵痰痹瘩瘸盏盹眯眶眺睬瞅矗矢矣砌磊磋秤秧稠稼窘窿竿筐筷簇簸籽粕粽紊絮绯缕缤耘胧腆腼膳舵苟茁荤荧莅莉莹萍萨蒂蔚蔼藐蘸虔蛀螃袱裔裳褒讥讹诠诧贾赃赘赡跷踊踹蹊蹋蹬蹭躬辕辗辫迸遛邃郑酌酗酝酣钧锄锲阂阎阱陡雁雹鞠颓飙饪饵馁馅馋驭驮骏骼髦麟黏",
-      "status": "drafted",
+      "status": "reviewed",
       "sources": [
         "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
         "wordfreq 3.1.1, zh, large"
       ],
       "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
       "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
-      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 395 words. Editorial words: 叼走, 抡起, 拧干, 拧毛巾, 踹门, 踹开. Proper nouns: none. Alternative readings added: 揣 chuǎi.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 395 words. Editorial words: 叼走, 抡起, 拧干, 踹开. Proper nouns: none. Alternative readings added: 揣 chuǎi. Reviewed for #1: corrected 107 lessons (僻兀兹凋刨卉厄叼吭咀唾啃嗦嘀嘈嚏囱坷寥屉屹岖帷弈弛彬怠惋惬憔憬抠抡抨拎拧拴挎捶掐揠揣搀撵攒攘晾朦梢槐殃泞浊涮淤淳漱澈灶灼烁焙狈猖瘩盏盹眺秧窿竿筐簇缤耘胧腆腼荧莉莹萍萨螃裳褒讥诧赘赡跷踹蹋蹭辕辗邃酗酣锄阎雹饵馁驭驮骏); 4 remaining corrections.",
       "gaps": {
         "嗯": "interjection; CC-CEDICT has no word of 2 to 4 Hanzi read ǹg",
         "阎": "CC-CEDICT offers only the surname and the Buddhist King of Hell 阎王, a religious figure the brief excludes."
+      },
+      "corrections": {
+        "刨": "The reading bào (刨冰, 刨子, to plane or shave) is common but not taught; the lesson has only páo. Add bào with an audioOverride and check it by ear.",
+        "拧": "The reading nǐng (拧螺丝, to twist a screw or lid) is as common as níng (wring). Add nǐng with an audioOverride and check it by ear.",
+        "琢": "The reading zhuó (雕琢, to carve) is not taught; the lesson has only zuó (琢磨 zuómo). Add zhuó with an audioOverride and check it by ear.",
+        "贾": "The everyday reading is Jiǎ (a name); the lesson teaches only the classical gǔ (商贾). Decide whether to add Jiǎ with meanings that avoid \"surname\", with an audioOverride, and check it by ear."
       }
     }
   ]

@@ -85,7 +85,9 @@ Pages from `main`.
 
 ## Character data
 
-The readings and short glosses are a starter selection for editorial review.
+The readings, meanings, words and sentences were reviewed by AI, not by a
+native speaker. [Words and sentences](docs/examples.md) lists the remaining
+corrections.
 Stroke outlines come from [Make Me a Hanzi][source]. The selected outlines
 remain under the [Arphic Public License][apl]. Use `just strokes` to rebuild
 them and the website samples from the pinned graphics file.

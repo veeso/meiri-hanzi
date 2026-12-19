@@ -98,17 +98,18 @@ The unit-test target bundles the first two. The app does not.
 ## Review status
 
 - The 269 readings and meanings were drafted with AI from Unihan and the
-  syllabus words, then rewritten to the rules in [#7][7]. They await language
-  review in [#1][1].
+  syllabus words, then rewritten to the rules in [#7][7]. They were reviewed
+  by AI in [#1][1], with no native-speaker review.
 - Characters that Everyday Chinese leaves out as name-only or classical, such
   as 郑 and 曰, are HSK 7–9 characters. Their meanings gloss the modern sense
   found in common words, and none uses "surname".
 - 嗯 is an interjection read ǹg in the syllabus, not ēn.
-- The words and example sentences were drafted with AI and await language
-  review in [#1][1]. See [Words and sentences](examples.md).
+- The words and example sentences were drafted with AI and reviewed by AI in
+  [#1][1]. See [Words and sentences](examples.md) for the remaining
+  corrections.
 - Each lesson has one primary reading. Alternative readings were added where
   a common word needs one, as [Words and sentences](examples.md) records.
-  Further ones belong to [#1][1].
+  Further ones are listed there as remaining corrections.
 
 ## Regenerate
 

@@ -28,8 +28,8 @@ Check the code and issue status before starting a session.
 
 ## Implementation order
 
-1. **Data.** Start with [#7, lesson format and checks][7]. Review the
-   starter set in [#1][1]. Source [3,000 everyday characters][8] and
+1. **Data.** Start with [#7, lesson format and checks][7]. Review each
+   batch in [#1][1]. Source [3,000 everyday characters][8] and
    [HSK 3.0 collections][9] in parallel with [license review][16].
    Implement [versioned schedules][3] before replacing the starter order.
 2. **Learning.** Prepare [words and examples][10] in reviewable batches.
