@@ -9,13 +9,16 @@
 /* Begin PBXBuildFile section */
 		01214D8586B1031E37161BFC /* StrokeBook.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0B5A561E01E5E8016C8BEE /* StrokeBook.swift */; };
 		07B3E44ECF2FC33D3AB09EE2 /* LessonCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = D47685CF1A8FDD9EEB9B517D /* LessonCheck.swift */; };
+		18AF6A6E443DCB4583A4EB4E /* catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = 0F4A8086AB852D52B45CE162 /* catalog.json */; };
 		1E6B0E0FAEFF5C855614D26D /* DailyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E14DBB0EB00F452E600DB79 /* DailyWidget.swift */; };
 		244D391DD1DBABC899EB108A /* LessonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27CBF07F263E7FF51E806FA8 /* LessonView.swift */; };
 		367E0B9F5FC4C103DFA1FCDC /* DailyWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A64CF150A6A70BD2A6E8A85F /* DailyWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		37A6DB8B1141E20205C4AEEA /* ScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F0357501EE042048890D60E /* ScheduleTests.swift */; };
 		3E437DEC0C174029EB700366 /* lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = CE86BF5F85EF06553B8735A9 /* lessons.json */; };
 		55E775E8148724A705DAB3C6 /* strokes.json in Resources */ = {isa = PBXBuildFile; fileRef = A5B68997139570FF324DC367 /* strokes.json */; };
+		5720AF901DE54CD4EBF07B64 /* EverydayCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2572CFC1C1064516F77B61CA /* EverydayCatalogTests.swift */; };
 		5ED4223A40384201DA2EFE24 /* MeiriHanziApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C8F133DF8BC9794BE3803F /* MeiriHanziApp.swift */; };
+		6F091D40F3F8D41295D1B473 /* curation.json in Resources */ = {isa = PBXBuildFile; fileRef = 012A13871AE8142E1DD88900 /* curation.json */; };
 		6F8C416CE9F0BBE328022513 /* ARPHICPL.TXT in Resources */ = {isa = PBXBuildFile; fileRef = B92443C35372A9FA0672D4BC /* ARPHICPL.TXT */; };
 		727232983571659FC01D8C6B /* StrokePlayback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99F542A08EB0BA0624CA5E59 /* StrokePlayback.swift */; };
 		76D14163583E9DA6093956EC /* DailyLesson.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5A0408B49CC3B1E2A4B292 /* DailyLesson.swift */; };
@@ -69,7 +72,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		012A13871AE8142E1DD88900 /* curation.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = curation.json; sourceTree = "<group>"; };
+		0F4A8086AB852D52B45CE162 /* catalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = catalog.json; sourceTree = "<group>"; };
 		1E14DBB0EB00F452E600DB79 /* DailyWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyWidget.swift; sourceTree = "<group>"; };
+		2572CFC1C1064516F77B61CA /* EverydayCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EverydayCatalogTests.swift; sourceTree = "<group>"; };
 		27C3F9E0D5695504459C2823 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		27CBF07F263E7FF51E806FA8 /* LessonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonView.swift; sourceTree = "<group>"; };
 		3A6BC4106F341B9E33747E4F /* StrokePlaybackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokePlaybackTests.swift; sourceTree = "<group>"; };
@@ -95,6 +101,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		1D21732416B8121E705DFCC6 /* data */ = {
+			isa = PBXGroup;
+			children = (
+				A5E5B11DF2D5E253A30566E2 /* everyday */,
+			);
+			path = data;
+			sourceTree = "<group>";
+		};
 		485F401051516D69302AA4FC /* Widget */ = {
 			isa = PBXGroup;
 			children = (
@@ -102,6 +116,15 @@
 				27C3F9E0D5695504459C2823 /* Info.plist */,
 			);
 			path = Widget;
+			sourceTree = "<group>";
+		};
+		4FEB76DF77A7837F8BD1FA21 /* meiri-hanzi */ = {
+			isa = PBXGroup;
+			children = (
+				1D21732416B8121E705DFCC6 /* data */,
+			);
+			name = "meiri-hanzi";
+			path = ..;
 			sourceTree = "<group>";
 		};
 		579953C93D57F9C6C7AD5818 /* Products */ = {
@@ -136,6 +159,7 @@
 			isa = PBXGroup;
 			children = (
 				F89176357C399625148DC73A /* App */,
+				4FEB76DF77A7837F8BD1FA21 /* meiri-hanzi */,
 				6D5389CC39790DB5019EC989 /* Shared */,
 				BE879403E55DD19DB3B8FF7F /* Tests */,
 				8FCF4A0CB7DE55E2D870F365 /* UITests */,
@@ -144,9 +168,19 @@
 			);
 			sourceTree = "<group>";
 		};
+		A5E5B11DF2D5E253A30566E2 /* everyday */ = {
+			isa = PBXGroup;
+			children = (
+				0F4A8086AB852D52B45CE162 /* catalog.json */,
+				012A13871AE8142E1DD88900 /* curation.json */,
+			);
+			path = everyday;
+			sourceTree = "<group>";
+		};
 		BE879403E55DD19DB3B8FF7F /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				2572CFC1C1064516F77B61CA /* EverydayCatalogTests.swift */,
 				D47685CF1A8FDD9EEB9B517D /* LessonCheck.swift */,
 				CD8D92E889A7F6B9A2566D48 /* LessonTests.swift */,
 				4F0357501EE042048890D60E /* ScheduleTests.swift */,
@@ -200,6 +234,7 @@
 			buildConfigurationList = E7803A85A2196C31512F17F9 /* Build configuration list for PBXNativeTarget "MeiriHanziTests" */;
 			buildPhases = (
 				191D2B50635EAC828E90558F /* Sources */,
+				3DFDE1F75A42048121CCE43D /* Resources */,
 			);
 			buildRules = (
 			);
@@ -295,6 +330,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		3DFDE1F75A42048121CCE43D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				18AF6A6E443DCB4583A4EB4E /* catalog.json in Resources */,
+				6F091D40F3F8D41295D1B473 /* curation.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7898B63D98CEB487CD2BA17A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -330,6 +374,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5720AF901DE54CD4EBF07B64 /* EverydayCatalogTests.swift in Sources */,
 				07B3E44ECF2FC33D3AB09EE2 /* LessonCheck.swift in Sources */,
 				86518AE6E8988470F99C1574 /* LessonTests.swift in Sources */,
 				37A6DB8B1141E20205C4AEEA /* ScheduleTests.swift in Sources */,

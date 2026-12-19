@@ -62,6 +62,8 @@ IOS_DESTINATION='platform=iOS Simulator,name=iPhone 16' just test
 
 - `just` lists the recipes. `just fmt` applies dprint and SwiftFormat.
 - `just check` checks formatting, audits workflows and runs simulator tests.
+- `just everyday check` validates the Everyday Chinese data. See
+  [docs/everyday-chinese.md](docs/everyday-chinese.md).
 - `just scan_secrets` scans the checkout with TruffleHog.
 - `just build_site` compiles Tailwind CSS. Commit the updated `site/output.css`.
 - `python3 -m http.server --directory site` serves the interactive preview.
