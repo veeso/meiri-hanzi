@@ -14,10 +14,10 @@ out of this release.
 ## Current build and release target
 
 The current build rotates 3,000 Everyday Chinese characters and bundles the
-HSK lessons. Settings picks the collection, stroke playback and appearance.
-It ships one reading with up to two English meanings per character,
-directional stroke playback, a History list and a rectangular Lock Screen
-widget. Today and History share the lesson view.
+HSK lessons. Settings picks one or more collections, stroke playback and
+appearance. It ships one reading with up to two English meanings per
+character, directional stroke playback, a History list and a rectangular
+Lock Screen widget. Today and History share the lesson view.
 Each lesson also bundles an example sentence and, unless a gap is recorded,
 one to three common words. The lesson screen shows them from [#12][12].
 The site already uses the supplied artwork and has an interactive preview.
@@ -133,8 +133,8 @@ Editorial corrections can update wording without changing the schedule.
 ## Daily selection
 
 Use the local Gregorian calendar even when the device displays a different
-calendar. Everyone on the same local date with the same collection and
-schedule version sees the same Hanzi. Include today and the previous 29
+calendar. Everyone on the same local date with the same selection and
+schedule versions sees the same Hanzi. Include today and the previous 29
 dates from first launch. Store preferences only. History is calculated
 from calendar dates and does not track which lessons the user opened.
 
@@ -158,15 +158,41 @@ order for runs of similar characters. For each requested date choose the
 latest applicable version, count signed calendar days from its start and
 use positive modulo by that version's length. Use the earliest version
 for dates before its start so a new collection has a full archive.
-Never derive the index from elapsed seconds or shuffle on the device.
+Never derive the index from elapsed seconds or shuffle randomly on the device.
 
 A content correction can update wording in place. A membership or order
 change gets a new schedule with a future start date. Keep the previous
 order and its lessons available for past dates. Test an archive spanning
 the cutover. Simply appending to the indexed array changes its divisor.
 
+A selection of several collections shares one order that the device builds
+from the shipped orders. It is a pure function of the shipped orders, the
+selection and the date, so it never shuffles randomly.
+
+1. Order the selection as the Settings menu does, whatever order it was saved
+   in. For each collection, pick its version for the date as above.
+2. A character in several selected collections belongs to the last of them in
+   menu order, so an HSK level wins over Everyday Chinese. Walk the selection
+   from last to first. Each collection keeps only the characters that no
+   later collection kept, in its own relative order.
+3. Give entry `j` of a collection with `n` kept characters the key
+   `(2j + 1) / (2n)`. Repeatedly take the head with the smallest key,
+   breaking ties by menu order. This interleaves the collections in
+   proportion to their sizes.
+4. Skip rule: walk the heads in key order and take the first whose toneless
+   primary syllable differs from the previous pick. When every head clashes,
+   take the smallest key.
+5. Count signed days from the latest start among the picked versions and use
+   positive modulo by the mixed length.
+
+A single collection keeps its shipped order exactly. A mix guarantees only
+the sound rule. `kRSUnicode` radicals and look-alike groups are not in the
+app, so only `just schedule check` enforces them, for each shipped order.
+The tests check that every one of the 255 possible selections shows each
+character once per cycle without neighbors that share a toneless syllable.
+
 Switching collections intentionally recalculates Today and all 30 dates
-immediately. Returning to the original collection restores its assignments.
+immediately. Returning to the original selection restores its assignments.
 Test switching, relaunch, cycle boundaries, dates before the epoch,
 daylight saving transitions, travel and agreement between both widgets
 and the app.
@@ -177,10 +203,11 @@ and the app.
 activation and significant time changes. Drop a selected date when it
 leaves the window. Both tabs use `ios/App/LessonView.swift`.
 
-Lead with the date, complete character on a practice grid, primary pinyin,
-speech and meanings. Include the stroke count and writing controls.
-Separate alternative readings and their meanings. Stop playback when
-leaving a lesson or moving to a different character.
+Lead with the date, complete character on a practice grid, the name of the
+collection that supplied the character, primary pinyin, speech and meanings.
+Include the stroke count and writing controls. Separate alternative readings
+and their meanings. Stop playback when leaving a lesson or moving to a
+different character.
 
 In landscape, such as a rotated iPhone or the open iPhone Duo, show the
 date and writing practice in the left half and the readings, Common words
@@ -256,19 +283,23 @@ navigation and accessible controls available.
 
 Open a sheet from the top right of Today. Keep the two existing tabs.
 
-- Collection defaults to Everyday Chinese. Offer HSK 1 through 6
+- Collections default to Everyday Chinese. Offer HSK 1 through 6
   and a combined HSK 7–9, labeled without "3.0" as learners know them.
+  Learners select one or more in any mix, and the last selected collection
+  cannot be deselected.
 - Stroke speed defaults to Normal. Automatic playback defaults to off.
 - Appearance defaults to System and also offers Light and Dark. It applies
   to the open Settings sheet at once.
 - Include About, data sources, licenses and privacy. Preserve access to
   the stroke data export with its license.
 
-Persist the collection in a shared App Group available to the signed
-app and widget extension. Register the group and configure both targets.
-Use the default collection for missing or obsolete preferences. Refresh
-Today and History immediately and ask WidgetKit to reload both timelines
-after a collection change. Persist playback and appearance across launches.
+Persist the selection as a comma-separated list of collection IDs under one
+key in a shared App Group available to the signed app and widget extension.
+Register the group and configure both targets. Use the default collection
+for missing or obsolete preferences and ignore unknown or repeated IDs.
+Refresh Today and History immediately and ask WidgetKit to reload both
+timelines after a selection change. Persist playback and appearance across
+launches.
 
 ## Widgets
 

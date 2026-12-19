@@ -28,6 +28,13 @@ struct Lesson: Codable, Equatable {
 
     var pinyin: String { readings.first?.pinyin ?? "" }
     var gloss: String { readings.first?.meanings.joined(separator: "; ") ?? "" }
+    /// The primary reading without tone marks, so sound-alike characters compare equal.
+    var syllable: String {
+        let toneMarks: Set<Unicode.Scalar> = ["\u{0304}", "\u{0301}", "\u{030C}", "\u{0300}"]
+        let text = pinyin.trimmingCharacters(in: .whitespacesAndNewlines).lowercased().decomposedStringWithCanonicalMapping
+        return String(String.UnicodeScalarView(text.unicodeScalars.filter { !toneMarks.contains($0) }))
+    }
+
     static let sample = Lesson(
         character: "想",
         readings: [Reading(pinyin: "xiǎng", meanings: ["think", "want to"])],
@@ -39,6 +46,9 @@ struct Lesson: Codable, Equatable {
 struct DailyLesson: Identifiable {
     let date: Date
     let lesson: Lesson
+    /// The ID of the collection that supplied the lesson.
+    var collection = Schedule.defaultCollection
+    var collectionName: String { Schedule.collectionNames.first { $0.id == collection }?.name ?? "" }
     var id: Date { date }
 
     static let homeURL = URL(string: "meirihanzi://today")!
@@ -106,44 +116,95 @@ struct Schedule {
         )
     }
 
-    /// The saved collection ID when it still ships, otherwise the default.
-    func collection(saved id: String?) -> String {
-        id.flatMap { collections[$0] == nil ? nil : $0 } ?? Schedule.defaultCollection
+    /// The shipped collections among `ids`, once each, in menu order; the default when none remain.
+    private func shipped(_ ids: [String]) -> [String] {
+        let menu = Schedule.collectionNames.map(\.id)
+        let known = Set(ids).filter { collections[$0] != nil }.sorted { (menu.firstIndex(of: $0) ?? menu.count, $0) < (menu.firstIndex(of: $1) ?? menu.count, $1) }
+        return known.isEmpty ? [Schedule.defaultCollection] : known
     }
 
-    var savedCollection: String {
-        collection(saved: Schedule.preferences.string(forKey: Schedule.collectionKey))
+    /// The saved comma-separated collection IDs that still ship, in menu order, otherwise the default.
+    func selection(saved: String?) -> [String] {
+        shipped((saved ?? "").split(separator: ",").map(String.init))
+    }
+
+    var savedSelection: [String] {
+        selection(saved: Schedule.preferences.string(forKey: Schedule.collectionKey))
     }
 
     /// Use civil days in the local time zone, including on 23/25-hour days.
-    /// Unknown collection IDs use the default collection.
-    func days(from now: Date, offsets: [Int], collection: String = Schedule.defaultCollection, zone: TimeZone = .current) -> [DailyLesson] {
+    /// Unknown collection IDs are dropped; with none left the default collection applies.
+    /// Several collections share one order: each character belongs to the last selected collection that lists it,
+    /// the collections interleave in proportion to their sizes, and a pick avoids the previous pick's toneless syllable.
+    func days(from now: Date, offsets: [Int], collections ids: [String] = [Schedule.defaultCollection], zone: TimeZone = .current) -> [DailyLesson] {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = zone
-        let versions = (collections[collection] ?? collections[Schedule.defaultCollection] ?? []).compactMap { version -> (start: Date, order: [String])? in
-            guard !version.order.isEmpty, let start = version.startDate(in: calendar) else { return nil }
-            return (start: start, order: version.order)
+        let selection = shipped(ids)
+        let sources = selection.compactMap { id -> (id: String, versions: [(start: Date, order: [String])])? in
+            let versions = (collections[id] ?? []).compactMap { version -> (start: Date, order: [String])? in
+                guard !version.order.isEmpty, let start = version.startDate(in: calendar) else { return nil }
+                return (start: start, order: version.order)
+            }
+            return versions.isEmpty ? nil : (id: id, versions: versions)
         }
         let today = calendar.startOfDay(for: now)
+        var mixes: [[Int]: (start: Date, entries: [(character: String, collection: String)])] = [:]
         return offsets.compactMap { offset in
             guard let date = calendar.date(byAdding: .day, value: offset, to: today) else { return nil }
             let day = calendar.startOfDay(for: date)
-            guard let version = versions.last(where: { $0.start <= day }) ?? versions.first,
+            let picks = sources.map { $0.versions.lastIndex { $0.start <= day } ?? 0 }
+            if mixes[picks] == nil, !sources.isEmpty {
+                let chosen = zip(sources, picks).map { (id: $0.id, version: $0.versions[$1]) }
+                mixes[picks] = (start: chosen.map(\.version.start).max() ?? day, entries: mixedOrder(chosen.map { ($0.id, $0.version.order) }))
+            }
+            guard let mix = mixes[picks],
                   // Count from noon to noon: a day that skips midnight starts at 01:00.
-                  let from = calendar.date(bySettingHour: 12, minute: 0, second: 0, of: version.start),
+                  let from = calendar.date(bySettingHour: 12, minute: 0, second: 0, of: mix.start),
                   let to = calendar.date(bySettingHour: 12, minute: 0, second: 0, of: day),
                   let elapsed = calendar.dateComponents([.day], from: from, to: to).day
-            else { return DailyLesson(date: day, lesson: .sample) }
-            let index = (elapsed % version.order.count + version.order.count) % version.order.count
-            return DailyLesson(date: day, lesson: lessonsByCharacter[version.order[index]] ?? .sample)
+            else { return DailyLesson(date: day, lesson: .sample, collection: selection[0]) }
+            let entry = mix.entries[(elapsed % mix.entries.count + mix.entries.count) % mix.entries.count]
+            return DailyLesson(date: day, lesson: lessonsByCharacter[entry.character] ?? .sample, collection: entry.collection)
         }
     }
 
-    func recent(at now: Date, collection: String = Schedule.defaultCollection, zone: TimeZone = .current) -> [DailyLesson] {
-        days(from: now, offsets: (0 ..< 30).map { -$0 }, collection: collection, zone: zone)
+    /// Merge the orders of the selected collections, given in menu order, into one.
+    private func mixedOrder(_ orders: [(id: String, order: [String])]) -> [(character: String, collection: String)] {
+        var claimed = Set<String>()
+        var owned: [[(character: String, collection: String)]] = []
+        for (id, order) in orders.reversed() {
+            let kept = order.filter { !claimed.contains($0) }
+            claimed.formUnion(kept)
+            owned.insert(kept.map { ($0, id) }, at: 0)
+        }
+        owned.removeAll { $0.isEmpty }
+        guard owned.count > 1 else { return owned.first ?? [] }
+
+        var heads = Array(repeating: 0, count: owned.count)
+        var merged: [(character: String, collection: String)] = []
+        var previous: String?
+        while merged.count < owned.reduce(0, { $0 + $1.count }) {
+            // Entry j of n sorts at (2j + 1) / 2n; compare the fractions by cross-multiplying.
+            let candidates = owned.indices.filter { heads[$0] < owned[$0].count }.sorted { a, b in
+                let (left, right) = ((2 * heads[a] + 1) * 2 * owned[b].count, (2 * heads[b] + 1) * 2 * owned[a].count)
+                return left == right ? a < b : left < right
+            }
+            let pick = candidates.first { index in
+                previous == nil || lessonsByCharacter[owned[index][heads[index]].character]?.syllable != previous
+            } ?? candidates[0]
+            let entry = owned[pick][heads[pick]]
+            heads[pick] += 1
+            merged.append(entry)
+            previous = lessonsByCharacter[entry.character]?.syllable
+        }
+        return merged
     }
 
-    func upcoming(at now: Date, collection: String = Schedule.defaultCollection, zone: TimeZone = .current) -> [DailyLesson] {
-        days(from: now, offsets: Array(0 ... 7), collection: collection, zone: zone)
+    func recent(at now: Date, collections: [String] = [Schedule.defaultCollection], zone: TimeZone = .current) -> [DailyLesson] {
+        days(from: now, offsets: (0 ..< 30).map { -$0 }, collections: collections, zone: zone)
+    }
+
+    func upcoming(at now: Date, collections: [String] = [Schedule.defaultCollection], zone: TimeZone = .current) -> [DailyLesson] {
+        days(from: now, offsets: Array(0 ... 7), collections: collections, zone: zone)
     }
 }

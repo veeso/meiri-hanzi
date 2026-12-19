@@ -7,8 +7,9 @@ development. Learn one simplified Chinese character per day, starting on
 the Lock Screen.
 
 - The rectangular widget shows a Hanzi, pinyin and up to two English meanings.
-- Settings picks Everyday Chinese or an HSK level, stroke playback and
-  appearance.
+- Settings picks one or more collections (Everyday Chinese and HSK levels in
+  any mix), stroke playback and appearance. Lessons mix the selected
+  collections and name the one each character came from.
 - Tap to open Today, listen to Mandarin and watch each stroke drawn in
   order.
 - History keeps the last 30 calendar days available, including today.

@@ -141,31 +141,26 @@ enum LessonCheck {
                 for (left, right) in pairs {
                     let (a, b) = (version.order[left], version.order[right])
                     guard a != b, let first = lessons[a], let second = lessons[b] else { continue }
-                    if tonelessSyllable(first.pinyin) == tonelessSyllable(second.pinyin) {
+                    if first.syllable == second.syllable {
                         found.append("\(label): \(a) and \(b) sound alike next to each other")
                     }
                 }
                 // The day before an update still shows the earlier version, so it neighbors the first entry.
                 if index > 0, let start {
                     // A missing lesson falls back to the sample and is reported with its own version.
-                    guard let before = schedule.days(from: start, offsets: [-1], collection: id, zone: calendar.timeZone).first?.lesson,
+                    guard let before = schedule.days(from: start, offsets: [-1], collections: [id], zone: calendar.timeZone).first?.lesson,
                           lessons[before.character] == before,
                           let first = lessons[version.order[0]]
                     else { continue }
                     if before.character == first.character {
                         found.append("\(label): \(first.character) also shows the day before v\(index + 1) starts")
-                    } else if tonelessSyllable(before.pinyin) == tonelessSyllable(first.pinyin) {
+                    } else if before.syllable == first.syllable {
                         found.append("\(label): \(before.character) and \(first.character) sound alike next to each other")
                     }
                 }
             }
         }
         return found
-    }
-
-    private static func tonelessSyllable(_ pinyin: String) -> String {
-        let scalars = trimmed(pinyin).lowercased().decomposedStringWithCanonicalMapping.unicodeScalars.filter { !toneMarks.contains($0) }
-        return String(String.UnicodeScalarView(scalars))
     }
 
     private static func isBlank(_ text: String) -> Bool {

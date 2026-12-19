@@ -43,20 +43,44 @@ struct SettingsView: View {
     @AppStorage(Appearance.key) private var appearance = Appearance.system
     @Environment(\.dismiss) private var dismiss
 
+    private var selection: [String] { Schedule.shared.selection(saved: collection) }
+
+    /// At least one collection stays selected.
+    private func toggle(_ id: String) {
+        var ids = selection
+        if let index = ids.firstIndex(of: id) {
+            guard ids.count > 1 else { return }
+            ids.remove(at: index)
+        } else {
+            ids.append(id)
+        }
+        collection = ids.joined(separator: ",")
+    }
+
     var body: some View {
         NavigationStack {
             Form {
-                Section("Collection") {
-                    Picker("Collection", selection: Binding(
-                        get: { Schedule.shared.collection(saved: collection) },
-                        set: { collection = $0 }
-                    )) {
-                        ForEach(Schedule.collectionNames, id: \.id) { choice in
-                            Text(choice.name).tag(choice.id)
+                Section {
+                    ForEach(Schedule.collectionNames, id: \.id) { choice in
+                        let isSelected = selection.contains(choice.id)
+                        Button {
+                            toggle(choice.id)
+                        } label: {
+                            HStack {
+                                Text(choice.name)
+                                Spacer()
+                                if isSelected {
+                                    Image(systemName: "checkmark").accessibilityHidden(true)
+                                }
+                            }
                         }
+                        .foregroundStyle(.primary)
+                        .accessibilityAddTraits(isSelected ? .isSelected : [])
                     }
-                    .pickerStyle(.inline)
-                    .labelsHidden()
+                } header: {
+                    Text("Collection")
+                } footer: {
+                    Text("Lessons mix characters from every selected collection.")
                 }
                 Section("Playback") {
                     Picker("Stroke speed", selection: $speed) {

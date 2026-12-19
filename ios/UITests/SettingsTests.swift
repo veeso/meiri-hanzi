@@ -1,8 +1,8 @@
 import XCTest
 
 final class SettingsTests: XCTestCase {
-    /// March 14, 2027 shows 行 in Everyday Chinese and 下 in HSK 1;
-    /// March 13 shows 疆 and 睡.
+    /// March 14, 2027 shows 行 in Everyday Chinese, 下 in HSK 1 and 走 (HSK 2)
+    /// in HSK 1 + HSK 2; March 13 shows 疆, 睡 and 外 (HSK 1).
     private static let lessonTime = DateComponents(year: 2027, month: 3, day: 14, hour: 12)
 
     @MainActor
@@ -14,30 +14,47 @@ final class SettingsTests: XCTestCase {
     }
 
     @MainActor
-    func testCollectionChangesTodayHistoryAndPersists() {
+    func testCollectionsMixInTodayHistoryAndPersist() {
         let app = launch()
         let canvas = app.descendants(matching: .any)["strokeCanvas"].firstMatch
+        let source = app.descendants(matching: .any)["lessonCollection"].firstMatch
         XCTAssertTrue(canvas.waitForExistence(timeout: 5))
         XCTAssertEqual(canvas.label, "行")
+        XCTAssertEqual(source.label, "Everyday Chinese")
 
         openSettings(in: app)
         XCTAssertTrue(app.buttons["Everyday Chinese"].isSelected, "Everyday Chinese is the default")
         app.buttons["HSK 1"].tap()
+        app.buttons["Everyday Chinese"].tap()
+        XCTAssertTrue(app.buttons["HSK 1"].isSelected)
+        XCTAssertFalse(app.buttons["Everyday Chinese"].isSelected)
+        app.buttons["HSK 1"].tap()
+        XCTAssertTrue(app.buttons["HSK 1"].isSelected, "The last selected collection stays selected")
         app.buttons["Done"].tap()
-
         XCTAssertEqual(canvas.label, "下")
         XCTAssertEqual(strokeCounter(in: app).label, "Stroke 3 of 3", "Today must redraw the new character")
+        XCTAssertEqual(source.label, "HSK 1")
+
+        openSettings(in: app)
+        app.buttons["HSK 2"].tap()
+        app.buttons["Done"].tap()
+        XCTAssertEqual(canvas.label, "走")
+        XCTAssertEqual(source.label, "HSK 2")
         app.tabBars.buttons["History"].tap()
-        XCTAssertTrue(app.cells.element(boundBy: 0).staticTexts["下"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.cells.element(boundBy: 1).staticTexts["睡"].exists)
+        XCTAssertTrue(app.cells.element(boundBy: 0).staticTexts["走"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.cells.element(boundBy: 1).staticTexts["外"].exists)
         app.terminate()
 
         let relaunched = launch()
         let again = relaunched.descendants(matching: .any)["strokeCanvas"].firstMatch
         XCTAssertTrue(again.waitForExistence(timeout: 5))
-        XCTAssertEqual(again.label, "下", "The collection must persist across launches")
+        XCTAssertEqual(again.label, "走", "The selection must persist across launches")
         openSettings(in: relaunched)
+        XCTAssertTrue(relaunched.buttons["HSK 1"].isSelected)
+        XCTAssertTrue(relaunched.buttons["HSK 2"].isSelected)
         relaunched.buttons["Everyday Chinese"].tap()
+        relaunched.buttons["HSK 1"].tap()
+        relaunched.buttons["HSK 2"].tap()
         relaunched.buttons["Done"].tap()
         XCTAssertEqual(again.label, "行", "Returning to Everyday Chinese restores its lesson")
     }
