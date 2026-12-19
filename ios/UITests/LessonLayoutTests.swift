@@ -13,6 +13,13 @@ final class LessonLayoutTests: XCTestCase {
       "sentence":{"chinese":"行吗？","pinyin":"Xíng ma?","english":"Is that okay?"}}]
     """
 
+    private static let lessonWithoutExamples = """
+    [{"character":"行",
+      "readings":[{"pinyin":"xíng","meanings":["go","okay"]}],
+      "words":[],
+      "sentence":null}]
+    """
+
     override func setUp() {
         super.setUp()
         continueAfterFailure = false
@@ -49,7 +56,7 @@ final class LessonLayoutTests: XCTestCase {
     @MainActor
     func testLessonWithoutExamplesHidesTheirSections() {
         for fromHistory in [false, true] {
-            let app = launch(fromHistory: fromHistory)
+            let app = launch(fromHistory: fromHistory, lessons: Self.lessonWithoutExamples)
             defer { app.terminate() }
             XCTAssertTrue(app.buttons["Listen to xíng"].waitForExistence(timeout: 5))
             XCTAssertFalse(app.staticTexts["Common words"].exists)
