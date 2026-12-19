@@ -1,12 +1,39 @@
 import Foundation
 
 struct Lesson: Codable, Equatable {
-    let character: String
-    let pinyin: String
-    let meanings: [String]
+    struct Reading: Codable, Equatable {
+        let pinyin: String
+        let meanings: [String]
+        let audioOverride: String?
 
-    var gloss: String { meanings.joined(separator: "; ") }
-    static let sample = Lesson(character: "想", pinyin: "xiǎng", meanings: ["think", "want to"])
+        init(pinyin: String, meanings: [String], audioOverride: String? = nil) {
+            self.pinyin = pinyin
+            self.meanings = meanings
+            self.audioOverride = audioOverride
+        }
+    }
+
+    /// A common word or an example sentence.
+    struct Example: Codable, Equatable {
+        let chinese: String
+        let pinyin: String
+        let english: String
+    }
+
+    let character: String
+    /// The primary reading comes first.
+    let readings: [Reading]
+    let words: [Example]
+    let sentence: Example?
+
+    var pinyin: String { readings.first?.pinyin ?? "" }
+    var gloss: String { readings.first?.meanings.joined(separator: "; ") ?? "" }
+    static let sample = Lesson(
+        character: "想",
+        readings: [Reading(pinyin: "xiǎng", meanings: ["think", "want to"])],
+        words: [],
+        sentence: nil
+    )
 }
 
 struct DailyLesson: Identifiable {

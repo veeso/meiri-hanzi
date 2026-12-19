@@ -6,7 +6,7 @@
 development. Learn one simplified Chinese character per day, starting on
 the Lock Screen.
 
-- The rectangular widget shows a Hanzi, pinyin and two English meanings.
+- The rectangular widget shows a Hanzi, pinyin and up to two English meanings.
 - Tap to open Today, listen to Mandarin and watch each stroke drawn in
   order.
 - History keeps the last 30 calendar days available, including today.
@@ -78,6 +78,17 @@ The readings and short glosses are a starter selection for editorial review.
 Stroke outlines come from [Make Me a Hanzi][source]. The selected outlines
 remain under the [Arphic Public License][apl]. Use `just strokes` to rebuild
 them and the website samples from the pinned graphics file.
+
+Each entry in `ios/Shared/lessons.json` lists its readings, primary first,
+each with pinyin, one or two English meanings and an optional `audioOverride`
+string. The ordered `words` list is required; a missing key fails decoding,
+but an empty list is allowed. Each word has `chinese`, `pinyin` and `english`,
+as does the optional `sentence`. `just test` flags duplicate characters,
+missing or incomplete readings, invalid word entries and broken stroke data.
+It checks the sentence only when present. Keep reading meanings to 24
+characters or fewer, including surrounding whitespace, and word meanings to
+48 characters or fewer after trimming. To test website sample generation
+without downloading the graphics, run `python3 -m unittest tools.test_strokes`.
 
 Read the [implementation spec](docs/spec.md) before changing lessons, date
 selection, targets or release settings.

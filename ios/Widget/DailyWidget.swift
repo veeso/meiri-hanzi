@@ -34,7 +34,7 @@ struct DailyWidget: Widget {
             .accessibilityElement(children: .combine)
         }
         .configurationDisplayName("Hanzi of the day")
-        .description("A Chinese character, its pinyin and two meanings.")
+        .description("A Chinese character, its pinyin and up to two meanings.")
         .supportedFamilies([.accessoryRectangular])
     }
 }

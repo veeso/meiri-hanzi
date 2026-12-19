@@ -11,6 +11,15 @@ SOURCE = f"https://raw.githubusercontent.com/skishore/makemeahanzi/{REVISION}/gr
 SHA256 = "a28c478b5178e98f67f510b2d52fde08a69dc664654ef43498253b9b764d46ee"
 
 
+def unique_lesson_fields(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f"lessons.json: duplicate JSON field {key!r}")
+        fields[key] = value
+    return fields
+
+
 def main():
     if len(sys.argv) > 1:
         data = Path(sys.argv[1]).read_bytes()
@@ -20,7 +29,10 @@ def main():
     if hashlib.sha256(data).hexdigest() != SHA256:
         raise ValueError("Unexpected graphics.txt digest")
 
-    lessons = json.loads((IOS / "Shared/lessons.json").read_text(encoding="utf-8"))
+    lessons = json.loads(
+        (IOS / "Shared/lessons.json").read_text(encoding="utf-8"),
+        object_pairs_hook=unique_lesson_fields,
+    )
     characters = {lesson["character"] for lesson in lessons}
     if len(characters) != len(lessons):
         raise ValueError("Duplicate characters")
@@ -37,6 +49,35 @@ def main():
     missing = characters - strokes.keys()
     if missing:
         raise ValueError(f"Missing stroke data for {missing}")
+
+    samples = []
+    for lesson in lessons[:3]:
+        character = lesson["character"]
+        readings = lesson.get("readings")
+        primary = readings[0] if isinstance(readings, list) and readings else None
+        pinyin = primary.get("pinyin") if isinstance(primary, dict) else None
+        meanings = primary.get("meanings") if isinstance(primary, dict) else None
+        if (
+            not isinstance(pinyin, str)
+            or not pinyin.strip()
+            or not isinstance(meanings, list)
+            or not 1 <= len(meanings) <= 2
+            or not all(
+                isinstance(meaning, str) and meaning.strip() for meaning in meanings
+            )
+        ):
+            raise ValueError(
+                f"{character}: missing or incomplete primary reading for website sample"
+            )
+        samples.append(
+            {
+                "character": character,
+                "pinyin": pinyin,
+                "meanings": meanings,
+                "strokes": strokes[character],
+            }
+        )
+
     resource = {
         "notice": "2026-12-18 Meiri Hanzi selected lesson characters from Make Me a Hanzi and indexed outlines and medians by character. The website samples omit the medians. Copyright (C) 1999 Arphic Technology Co., Ltd. Redistributable under the Arphic Public License. See ARPHICPL.TXT.",
         "source": SOURCE,
@@ -50,7 +91,7 @@ def main():
     demo = {
         "notice": resource["notice"],
         "source": SOURCE,
-        "samples": [dict(item, strokes=strokes[item["character"]]) for item in lessons[:3]],
+        "samples": samples,
     }
     assets = IOS.parent / "site/assets"
     (assets / "samples.json").write_text(
