@@ -77,6 +77,27 @@ final class LessonLayoutTests: XCTestCase {
     }
 
     @MainActor
+    func testLandscapeShowsWritingBesideTheDetails() {
+        XCUIDevice.shared.orientation = .portrait
+        let app = launch(fromHistory: false, lessons: Self.lessonWithExamples)
+        defer {
+            app.terminate()
+            XCUIDevice.shared.orientation = .portrait
+        }
+        let canvas = app.descendants(matching: .any)["strokeCanvas"].firstMatch
+        let listen = app.buttons["Listen to xíng"]
+        XCTAssertTrue(listen.waitForExistence(timeout: 5))
+        XCTAssertLessThan(canvas.frame.maxY, listen.frame.minY, "Portrait stacks the details under the writing")
+
+        XCUIDevice.shared.orientation = .landscapeLeft
+        XCTAssertTrue(listen.waitForExistence(timeout: 5))
+        let words = app.descendants(matching: .any).matching(identifier: "commonWord")
+        XCTAssertGreaterThanOrEqual(listen.frame.minX, canvas.frame.maxX, "Landscape puts the details right of the writing")
+        XCTAssertGreaterThanOrEqual(words.element(boundBy: 0).frame.minX, canvas.frame.maxX)
+        XCTAssertEqual(words.count, 3)
+    }
+
+    @MainActor
     private func launch(fromHistory: Bool, lessons: String? = nil, contentSize: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
         let calendar = Calendar(identifier: .gregorian)

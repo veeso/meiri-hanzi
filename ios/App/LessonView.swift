@@ -15,21 +15,22 @@ struct LessonView: View {
         return layout(content)
     }
 
-    /// Windows this wide and landscape, such as the open iPhone Duo, show two columns.
-    static let splitMinShortEdge: CGFloat = 500
-
+    /// Landscape windows, such as a rotated iPhone or the open iPhone Duo, show two columns.
     static func isSplit(_ size: CGSize) -> Bool {
-        size.width > size.height && min(size.width, size.height) >= splitMinShortEdge
+        size.width > size.height
     }
 
     var body: some View {
         Group {
             if split {
                 HStack(spacing: 0) {
-                    ScrollView {
-                        writing(gridWidth: 360)
-                            .frame(maxWidth: .infinity)
-                            .padding()
+                    GeometryReader { proxy in
+                        ScrollView {
+                            // Keep the date and the whole grid on screen in a short landscape window.
+                            writing(gridWidth: min(360, max(150, proxy.size.height - 100)))
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                        }
                     }
                     .frame(maxWidth: .infinity)
                     ScrollView {
