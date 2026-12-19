@@ -124,11 +124,8 @@ struct HomeView: View {
             .tabItem { Label("History", systemImage: "calendar") }
             .tag(true)
         }
-        #if DEBUG
-        .preferredColorScheme(Self.testColorScheme ?? appearance.colorScheme)
-        #else
-        .preferredColorScheme(appearance.colorScheme)
-        #endif
+        .onAppear { applyAppearance() }
+        .onChange(of: appearance) { applyAppearance() }
         .sheet(isPresented: $showingSettings) { SettingsView(collection: $collection) }
         .onChange(of: collection) {
             refresh()
@@ -148,6 +145,14 @@ struct HomeView: View {
             showingHistory = false
             refresh()
         }
+    }
+
+    private func applyAppearance() {
+        #if DEBUG
+            Appearance.apply(Self.testColorScheme ?? appearance.colorScheme)
+        #else
+            Appearance.apply(appearance.colorScheme)
+        #endif
     }
 
     private func refresh() {

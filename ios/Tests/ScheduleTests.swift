@@ -157,8 +157,8 @@ struct ScheduleTests {
     @Test func collectionChoicesListEveryBundledCollectionInOrder() {
         #expect(Schedule.collectionNames.map(\.id) == ["everyday", "hsk1", "hsk2", "hsk3", "hsk4", "hsk5", "hsk6", "hsk7-9"])
         #expect(Schedule.collectionNames.map(\.name) == [
-            "Everyday Chinese", "HSK 3.0 Level 1", "HSK 3.0 Level 2", "HSK 3.0 Level 3",
-            "HSK 3.0 Level 4", "HSK 3.0 Level 5", "HSK 3.0 Level 6", "HSK 3.0 Levels 7–9",
+            "Everyday Chinese", "HSK 1", "HSK 2", "HSK 3",
+            "HSK 4", "HSK 5", "HSK 6", "HSK 7–9",
         ])
         #expect(Set(Schedule.collectionNames.map(\.id)) == Set(schedule.collections.keys))
     }

@@ -20,6 +20,20 @@ enum Appearance: String, CaseIterable {
         case .dark: .dark
         }
     }
+
+    /// Set on the windows because `preferredColorScheme(nil)` does not return an open sheet to the system scheme.
+    static func apply(_ scheme: ColorScheme?) {
+        let style: UIUserInterfaceStyle = switch scheme {
+        case .light: .light
+        case .dark: .dark
+        default: .unspecified
+        }
+        for scene in UIApplication.shared.connectedScenes {
+            for window in (scene as? UIWindowScene)?.windows ?? [] {
+                window.overrideUserInterfaceStyle = style
+            }
+        }
+    }
 }
 
 struct SettingsView: View {

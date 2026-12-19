@@ -72,13 +72,13 @@ struct Schedule {
     /// Every collection a learner can choose, in menu order.
     static let collectionNames: [(id: String, name: String)] = [
         (defaultCollection, "Everyday Chinese"),
-        ("hsk1", "HSK 3.0 Level 1"),
-        ("hsk2", "HSK 3.0 Level 2"),
-        ("hsk3", "HSK 3.0 Level 3"),
-        ("hsk4", "HSK 3.0 Level 4"),
-        ("hsk5", "HSK 3.0 Level 5"),
-        ("hsk6", "HSK 3.0 Level 6"),
-        ("hsk7-9", "HSK 3.0 Levels 7–9"),
+        ("hsk1", "HSK 1"),
+        ("hsk2", "HSK 2"),
+        ("hsk3", "HSK 3"),
+        ("hsk4", "HSK 4"),
+        ("hsk5", "HSK 5"),
+        ("hsk6", "HSK 6"),
+        ("hsk7-9", "HSK 7–9"),
     ]
 
     /// Every lesson, independent of the order in which collections show them.

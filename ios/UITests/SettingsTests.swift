@@ -1,7 +1,7 @@
 import XCTest
 
 final class SettingsTests: XCTestCase {
-    /// March 14, 2027 shows 行 in Everyday Chinese and 下 in HSK 3.0 Level 1;
+    /// March 14, 2027 shows 行 in Everyday Chinese and 下 in HSK 1;
     /// March 13 shows 疆 and 睡.
     private static let lessonTime = DateComponents(year: 2027, month: 3, day: 14, hour: 12)
 
@@ -22,7 +22,7 @@ final class SettingsTests: XCTestCase {
 
         openSettings(in: app)
         XCTAssertTrue(app.buttons["Everyday Chinese"].isSelected, "Everyday Chinese is the default")
-        app.buttons["HSK 3.0 Level 1"].tap()
+        app.buttons["HSK 1"].tap()
         app.buttons["Done"].tap()
 
         XCTAssertEqual(canvas.label, "下")
@@ -68,6 +68,7 @@ final class SettingsTests: XCTestCase {
         openSettings(in: app)
         XCTAssertTrue(app.buttons["System"].isSelected)
         app.buttons["Dark"].tap()
+        XCTAssertTrue(try isDark(app), "The open Settings sheet must follow the new appearance")
         app.buttons["Done"].tap()
         XCTAssertTrue(try isDark(app))
         app.terminate()
@@ -76,6 +77,7 @@ final class SettingsTests: XCTestCase {
         XCTAssertTrue(try isDark(relaunched), "Appearance must persist across launches")
         openSettings(in: relaunched)
         relaunched.buttons["System"].tap()
+        XCTAssertFalse(try isDark(relaunched), "The open Settings sheet must follow System too")
         relaunched.buttons["Done"].tap()
         XCTAssertFalse(try isDark(relaunched), "System must take effect without a relaunch")
     }
@@ -89,10 +91,12 @@ final class SettingsTests: XCTestCase {
         openSettings(in: app)
         reveal(app.buttons["Credits and licenses"], in: app)
         app.buttons["Credits and licenses"].tap()
-        XCTAssertTrue(app.buttons["Share data and license"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["Share words and license"].exists)
-        XCTAssertTrue(app.links["Make Me a Hanzi"].exists)
-        XCTAssertTrue(app.links["CC-CEDICT"].exists)
+        // Older iOS versions report links and offscreen rows as other element types.
+        for label in ["Make Me a Hanzi", "Share data and license", "CC-CEDICT", "Share words and license"] {
+            let element = app.descendants(matching: .any)[label].firstMatch
+            reveal(element, in: app)
+            XCTAssertTrue(element.exists, "\(label) is on the Credits and licenses page")
+        }
         app.navigationBars["Credits and licenses"].buttons["Settings"].tap()
 
         app.buttons["About"].tap()
@@ -100,7 +104,7 @@ final class SettingsTests: XCTestCase {
         app.navigationBars["About"].buttons["Settings"].tap()
 
         app.buttons["Privacy"].tap()
-        XCTAssertTrue(app.links["Privacy policy"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["Privacy policy"].firstMatch.waitForExistence(timeout: 5))
     }
 
     /// Average red channel of the whole window; the background dominates it.
@@ -136,8 +140,8 @@ final class SettingsTests: XCTestCase {
     /// Settings is a long list; scroll until a lazily loaded row exists.
     @MainActor
     private func reveal(_ element: XCUIElement, in app: XCUIApplication) {
-        for _ in 0 ..< 4 where !element.exists {
-            app.swipeUp()
+        for _ in 0 ..< 25 where !element.exists {
+            app.swipeUp(velocity: .fast)
         }
     }
 

@@ -256,10 +256,11 @@ navigation and accessible controls available.
 
 Open a sheet from the top right of Today. Keep the two existing tabs.
 
-- Collection defaults to Everyday Chinese. Offer HSK 3.0 levels
-  1 through 6 and a combined 7–9.
+- Collection defaults to Everyday Chinese. Offer HSK 1 through 6
+  and a combined HSK 7–9, labeled without "3.0" as learners know them.
 - Stroke speed defaults to Normal. Automatic playback defaults to off.
-- Appearance defaults to System and also offers Light and Dark.
+- Appearance defaults to System and also offers Light and Dark. It applies
+  to the open Settings sheet at once.
 - Include About, data sources, licenses and privacy. Preserve access to
   the stroke data export with its license.
 
