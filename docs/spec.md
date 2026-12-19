@@ -26,7 +26,7 @@ Check the code and issue status before starting a session.
 
 1. **Data.** Start with [#7, lesson format and checks][7]. Review the
    starter set in [#1][1]. Source [3,000 everyday characters][8] and
-   [HSK 2.0 collections][9] in parallel with [license review][16].
+   [HSK 3.0 collections][9] in parallel with [license review][16].
    Implement [versioned schedules][3] before replacing the starter order.
 2. **Learning.** Prepare [words and examples][10] in reviewable batches.
    Use [#1][1] for language review as each batch lands. Develop
@@ -52,14 +52,19 @@ review status. Check each character for useful word examples as part of
 [#8][8]. Keep spelling, readings, common words and sentences in one
 catalog shared across collections.
 
-Offer six optional HSK 2.0 levels. Include characters introduced at the
-chosen level only. For a vocabulary-based source, document how simplified
-words are split into characters, then assign each character to its earliest
-attested level. Deduplicate across levels. Overlap with Everyday Chinese
-is intentional. Include lessons for HSK characters outside the default set.
+Offer seven optional HSK 3.0 collections covering levels 1 through 9: one
+for each of levels 1 to 6 and one for levels 7–9, which share a single
+syllabus list. Include characters introduced at the chosen level only.
+Treat levels 7–9 as one level throughout. For a vocabulary-based source,
+document how simplified words are split into characters, then assign each
+character to its earliest attested level. Deduplicate across levels. Overlap
+with Everyday Chinese is intentional. Include lessons for HSK characters
+outside the default set.
 
-[HSK sourcing][9] is unresolved. Verify the edition, mapping method and
-redistribution terms before bundling the data. Make Me a Hanzi supplies
+[HSK sourcing][9] is unresolved. HSK 3.0 lists differ between the 2021
+proficiency standard (GF0025-2021) and the exam syllabus published in
+November 2025. Choose one edition and record it. Verify the mapping method
+and redistribution terms before bundling the data. Make Me a Hanzi supplies
 no HSK field. Keep unavailable levels out of the picker during development.
 Do not infer levels from frequency or silently switch exam editions.
 
@@ -224,7 +229,8 @@ navigation and accessible controls available.
 
 Open a sheet from the top right of Today. Keep the two existing tabs.
 
-- Collection defaults to Everyday Chinese. Offer HSK 2.0 levels 1 through 6.
+- Collection defaults to Everyday Chinese. Offer HSK 3.0 levels
+  1 through 6 and a combined 7–9.
 - Stroke speed defaults to Normal. Automatic playback defaults to off.
 - Appearance defaults to System and also offers Light and Dark.
 - Include About, data sources, licenses and privacy. Preserve access to
