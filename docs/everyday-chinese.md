@@ -69,13 +69,14 @@ serves only the latest release, so the release is not archived here.
 - The other 2,880 readings and meanings were drafted with AI from Unihan,
   the frequency data and the candidate words. They await language review in
   [#1][1].
-- The candidate words are unreviewed. Choosing final words and example
-  sentences is [#10][10]. 96 characters have no candidate word and carry a
-  recorded gap instead.
+- The words and example sentences were drafted with AI and await language
+  review in [#1][1]. See [Words and sentences](examples.md). 96 characters
+  have no candidate word.
 - Each lesson has one primary reading. 行 also teaches háng, the first
   alternative reading, as the sample for [per-reading speech][11]. Other
-  alternative readings of polyphonic characters belong to [#1][1] and
-  [#10][10].
+  alternative readings were added where a common word needs one, as
+  [Words and sentences](examples.md) records. Further ones belong to
+  [#1][1].
 
 ## Regenerate
 

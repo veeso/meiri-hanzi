@@ -17,6 +17,8 @@ The current build rotates 3,000 Everyday Chinese characters and bundles the
 HSK lessons for the later picker. It ships one reading with up to two English
 meanings per character, directional stroke playback, a History list and a
 rectangular Lock Screen widget. Today and History share the lesson view.
+Each lesson also bundles an example sentence and, unless a gap is recorded,
+one to three common words. The lesson screen shows them from [#12][12].
 The site already uses the supplied artwork and has an interactive preview.
 
 The sections below describe the approved release. Track progress in the
@@ -120,6 +122,10 @@ entries. Valid unmarked notation cannot distinguish a neutral syllable from
 one missing its tone mark. Editorial review must check where syllables divide
 and which tones to mark, as well as natural language and pronunciation.
 Track corrections by character. Keep the website samples in sync.
+
+`just examples check` verifies that every word and sentence spells the
+lesson character with a reading the lesson teaches, and that every lesson
+belongs to one recorded batch.
 
 Editorial corrections can update wording without changing the schedule.
 
@@ -292,11 +298,12 @@ readings, examples, recordings and graphics there before bundling them.
 The app's Licenses sheet and the website footer link to both files.
 Follow the notice's App Store precautions for every release.
 
-Before bundling words in [#10][10], record the [CC-CEDICT][cedict]
-release, attribution and changes in the notice. Link to [CC BY-SA 4.0][cc]
-and share adapted dictionary data under that license. Keep its terms
-distinct from the app license. Check App Store distribution for additional
-restrictions and verify reuse rights for any frequency data.
+The notice records the [CC-CEDICT][cedict] release, attribution and changes
+for the bundled words. The words are shared under [CC BY-SA 4.0][cc], and
+its terms stay distinct from the app license. The license text ships in the
+app, and the Licenses sheet offers the catalog and the license for export.
+Frequency data keeps the terms recorded in the notice. [Words and
+sentences](examples.md) records the batches, sources and review status.
 
 [Make Me a Hanzi][source] provides simplified and traditional characters
 with PRC stroke order. The [upstream terms][terms] separate two datasets.

@@ -74,6 +74,27 @@ terms shown here, and the Elastic License 2.0 does not change them.
   objects.
 - Edition, level assignment and review status: [HSK 3.0 data][hsk].
 
+### Common words and example sentences
+
+- Files: the `words` and `sentence` fields of the [lesson catalog][lessons],
+  [Everyday catalog][catalog] and [HSK catalog][hsk-catalog], prepared in the
+  batches recorded in [`data/examples/batches.json`][batches], plus the HSK
+  [candidates][hsk-candidates], which are not bundled.
+- Words: adapted from CC-CEDICT (<https://cc-cedict.org>), maintained by MDBG
+  and its contributors, release 2026-12-19T04:38:49Z (SHA-256
+  `ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0`),
+  licensed [CC BY-SA 4.0][cc]. Meiri Hanzi selected the words, rewrote the
+  English meanings and converted numbered tones to tone marks. A few words
+  were written for Meiri Hanzi where CC-CEDICT had none; each batch lists
+  them. All words are shared under CC BY-SA 4.0, which does not extend to
+  the rest of the lesson catalog or the app.
+- Ranking: wordfreq 3.1.1 data, CC BY-SA 4.0, as for Everyday Chinese.
+- Sentences and their translations: written for Meiri Hanzi. Copyright
+  2026 veeso.dev di Christian Visintin, under the Elastic License 2.0.
+- The app bundles the unmodified license as `CC-BY-SA-4.0.txt` and offers
+  the catalog and license under **Licenses**.
+- Batches, content rules and review status: [Words and sentences][examples].
+
 ### Name and artwork
 
 - Files: the logo, logotype, app icon, favicon, touch icon and social
@@ -129,16 +150,27 @@ Keep these precautions for every release:
 - Tag each release so the exact outlines it ships stay downloadable from
   this repository without DRM.
 
+The owner accepted on 2026-12-19 the same residual risk for the CC BY-SA 4.0
+words: the license forbids technological measures that restrict its rights,
+and App Store distribution applies DRM. The precautions above apply to them
+too: the license text is bundled unmodified, the Licenses sheet offers the
+catalog and license, and each release tag keeps the exact catalog
+downloadable from this repository.
+
 Record the source, changes and reuse terms of any new content in this file
-before bundling it. This covers HSK lists, dictionaries, example sentences,
-recordings and graphics. The Make Me a Hanzi `dictionary.txt` is
+before bundling it. This covers HSK lists, dictionaries, new example
+sources, recordings and graphics. The Make Me a Hanzi `dictionary.txt` is
 LGPL-3.0-or-later and needs its own review before any import.
 
 [apl]: ios/App/ARPHICPL.TXT
+[batches]: data/examples/batches.json
 [candidates]: data/everyday/candidates.json
 [catalog]: data/everyday/catalog.json
+[cc]: https://creativecommons.org/licenses/by-sa/4.0/
 [everyday]: docs/everyday-chinese.md
+[examples]: docs/examples.md
 [hsk]: docs/hsk.md
+[hsk-candidates]: data/hsk/candidates.json
 [hsk-catalog]: data/hsk/hsk-catalog.json
 [lessons]: ios/Shared/lessons.json
 [levels]: data/hsk/levels.json

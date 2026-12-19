@@ -150,6 +150,17 @@ struct CreditsView: View {
                         }
                         Text(license).font(.footnote).textSelection(.enabled)
                     }
+                    Divider()
+                    Link("CC-CEDICT", destination: URL(string: "https://cc-cedict.org/wiki/")!)
+                    Text("Common words are adapted from CC-CEDICT, maintained by MDBG and its contributors, and shared under the Creative Commons Attribution-ShareAlike 4.0 license. The App Store license terms do not apply to them. Example sentences are written for Meiri Hanzi.")
+                    if let url = Bundle.main.url(forResource: "CC-BY-SA-4.0", withExtension: "txt"),
+                       let license = try? String(contentsOf: url, encoding: .utf8)
+                    {
+                        if let data = Bundle.main.url(forResource: "lessons", withExtension: "json") {
+                            ShareLink(items: [data, url]) { Label("Share words and license", systemImage: "square.and.arrow.up") }
+                        }
+                        Text(license).font(.footnote).textSelection(.enabled)
+                    }
                 }
                 .padding()
             }

@@ -1,0 +1,2132 @@
+{
+  "notice": "Adapted from CC-CEDICT (CC BY-SA 4.0), ranked with wordfreq 3.1.1 data (CC BY-SA 4.0). Unreviewed candidates for #10. See NOTICE.md.",
+  "source": {
+    "url": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+    "date": "2026-12-19T04:38:49Z",
+    "sha256": "ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
+    "license": "CC BY-SA 4.0"
+  },
+  "characters": {
+    "丙": {
+      "words": [
+        {
+          "chinese": "丙烷",
+          "pinyin": "bǐngwán",
+          "english": "propane"
+        }
+      ]
+    },
+    "侃": {
+      "words": [
+        {
+          "chinese": "调侃",
+          "pinyin": "tiáokǎn",
+          "english": "to ridicule"
+        }
+      ]
+    },
+    "侥": {
+      "words": [
+        {
+          "chinese": "侥幸",
+          "pinyin": "jiǎoxìng",
+          "english": "luckily"
+        }
+      ]
+    },
+    "倔": {
+      "words": [
+        {
+          "chinese": "倔强",
+          "pinyin": "juéjiàng",
+          "english": "stubborn; obstinate; unbending"
+        }
+      ]
+    },
+    "僻": {
+      "words": [
+        {
+          "chinese": "偏僻",
+          "pinyin": "piānpì",
+          "english": "remote"
+        }
+      ]
+    },
+    "兀": {
+      "words": [
+        {
+          "chinese": "突兀",
+          "pinyin": "tūwù",
+          "english": "lofty; towering"
+        }
+      ]
+    },
+    "兢": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "兹": {
+      "words": [
+        {
+          "chinese": "赫兹",
+          "pinyin": "hèzī",
+          "english": "hertz (Hz), unit of frequency"
+        }
+      ]
+    },
+    "冗": {
+      "words": [
+        {
+          "chinese": "冗长",
+          "pinyin": "rǒngcháng",
+          "english": "long and tedious"
+        }
+      ]
+    },
+    "凋": {
+      "words": [
+        {
+          "chinese": "凋零",
+          "pinyin": "diāolíng",
+          "english": "withered"
+        }
+      ]
+    },
+    "刁": {
+      "words": [
+        {
+          "chinese": "刁难",
+          "pinyin": "diāonàn",
+          "english": "to be hard on sb; to deliberately make things difficult"
+        }
+      ]
+    },
+    "刨": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "勺": {
+      "words": [
+        {
+          "chinese": "勺子",
+          "pinyin": "sháozi",
+          "english": "spoon; ladle"
+        }
+      ]
+    },
+    "卉": {
+      "words": [
+        {
+          "chinese": "花卉",
+          "pinyin": "huāhuì",
+          "english": "flowers and plants"
+        }
+      ]
+    },
+    "卤": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "厄": {
+      "words": [
+        {
+          "chinese": "厄运",
+          "pinyin": "èyùn",
+          "english": "bad luck"
+        }
+      ]
+    },
+    "叼": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "吏": {
+      "words": [
+        {
+          "chinese": "官吏",
+          "pinyin": "guānlì",
+          "english": "bureaucrat"
+        }
+      ]
+    },
+    "吝": {
+      "words": [
+        {
+          "chinese": "吝啬",
+          "pinyin": "lìnsè",
+          "english": "stingy; mean; miserly"
+        }
+      ]
+    },
+    "吭": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "咀": {
+      "words": [
+        {
+          "chinese": "咀嚼",
+          "pinyin": "jǔjué",
+          "english": "to chew"
+        }
+      ]
+    },
+    "哽": {
+      "words": [
+        {
+          "chinese": "哽咽",
+          "pinyin": "gěngyè",
+          "english": "to choke with emotion"
+        }
+      ]
+    },
+    "唆": {
+      "words": [
+        {
+          "chinese": "教唆",
+          "pinyin": "jiàosuō",
+          "english": "to instigate"
+        }
+      ]
+    },
+    "唠": {
+      "words": [
+        {
+          "chinese": "唠叨",
+          "pinyin": "láodao",
+          "english": "to prattle"
+        }
+      ]
+    },
+    "唾": {
+      "words": [
+        {
+          "chinese": "唾液",
+          "pinyin": "tuòyè",
+          "english": "saliva"
+        },
+        {
+          "chinese": "唾弃",
+          "pinyin": "tuòqì",
+          "english": "to spurn"
+        }
+      ]
+    },
+    "啃": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "啬": {
+      "words": [
+        {
+          "chinese": "吝啬",
+          "pinyin": "lìnsè",
+          "english": "stingy; mean; miserly"
+        }
+      ]
+    },
+    "嗦": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "嗯": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "嘀": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "嘈": {
+      "words": [
+        {
+          "chinese": "嘈杂",
+          "pinyin": "cáozá",
+          "english": "noisy; clamorous"
+        }
+      ]
+    },
+    "嚏": {
+      "words": [
+        {
+          "chinese": "打喷嚏",
+          "pinyin": "dǎpēntì",
+          "english": "to sneeze"
+        },
+        {
+          "chinese": "喷嚏",
+          "pinyin": "pēntì",
+          "english": "sneeze"
+        }
+      ]
+    },
+    "嚷": {
+      "words": [
+        {
+          "chinese": "嚷嚷",
+          "pinyin": "rāngrang",
+          "english": "to argue noisily"
+        }
+      ]
+    },
+    "囱": {
+      "words": [
+        {
+          "chinese": "烟囱",
+          "pinyin": "yāncōng",
+          "english": "chimney; smokestack; stovepipe"
+        }
+      ]
+    },
+    "坷": {
+      "words": [
+        {
+          "chinese": "坎坷",
+          "pinyin": "kǎnkě",
+          "english": "(of a road) bumpy; (of life) rough; to be down on one's luck; to be full of frustrations and dashed hopes"
+        }
+      ]
+    },
+    "夯": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "奚": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "媲": {
+      "words": [
+        {
+          "chinese": "媲美",
+          "pinyin": "pìměi",
+          "english": "to match"
+        }
+      ]
+    },
+    "嬉": {
+      "words": [
+        {
+          "chinese": "嬉戏",
+          "pinyin": "xīxì",
+          "english": "to frolic; to romp"
+        }
+      ]
+    },
+    "孪": {
+      "words": [
+        {
+          "chinese": "孪生",
+          "pinyin": "luánshēng",
+          "english": "(adj.) twin"
+        }
+      ]
+    },
+    "寐": {
+      "words": [
+        {
+          "chinese": "梦寐以求",
+          "pinyin": "mèngmèiyǐqiú",
+          "english": "(lit.) to yearn for sth even in one's dreams (idiom)"
+        }
+      ]
+    },
+    "寥": {
+      "words": [
+        {
+          "chinese": "寥寥",
+          "pinyin": "liáoliáo",
+          "english": "very few"
+        }
+      ]
+    },
+    "屉": {
+      "words": [
+        {
+          "chinese": "抽屉",
+          "pinyin": "chōuti",
+          "english": "drawer"
+        }
+      ]
+    },
+    "屹": {
+      "words": [
+        {
+          "chinese": "屹立",
+          "pinyin": "yìlì",
+          "english": "to tower"
+        }
+      ]
+    },
+    "岂": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "岔": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "岖": {
+      "words": [
+        {
+          "chinese": "崎岖",
+          "pinyin": "qíqū",
+          "english": "rugged"
+        }
+      ]
+    },
+    "峙": {
+      "words": [
+        {
+          "chinese": "对峙",
+          "pinyin": "duìzhì",
+          "english": "(of mountains etc) to stand facing each other"
+        }
+      ]
+    },
+    "峭": {
+      "words": [
+        {
+          "chinese": "陡峭",
+          "pinyin": "dǒuqiào",
+          "english": "precipitous"
+        },
+        {
+          "chinese": "峭壁",
+          "pinyin": "qiàobì",
+          "english": "cliff"
+        }
+      ]
+    },
+    "帚": {
+      "words": [
+        {
+          "chinese": "扫帚",
+          "pinyin": "sàozhou",
+          "english": "broom"
+        }
+      ]
+    },
+    "帷": {
+      "words": [
+        {
+          "chinese": "帷幕",
+          "pinyin": "wéimù",
+          "english": "heavy curtain"
+        }
+      ]
+    },
+    "幄": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "弈": {
+      "words": [
+        {
+          "chinese": "博弈",
+          "pinyin": "bóyì",
+          "english": "games (such as chess, dice etc)"
+        }
+      ]
+    },
+    "弛": {
+      "words": [
+        {
+          "chinese": "松弛",
+          "pinyin": "sōngchí",
+          "english": "to relax"
+        }
+      ]
+    },
+    "彬": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "怂": {
+      "words": [
+        {
+          "chinese": "怂恿",
+          "pinyin": "sǒngyǒng",
+          "english": "to instigate; to incite; to urge; to encourage"
+        }
+      ]
+    },
+    "怠": {
+      "words": [
+        {
+          "chinese": "懈怠",
+          "pinyin": "xièdài",
+          "english": "slack"
+        }
+      ]
+    },
+    "怯": {
+      "words": [
+        {
+          "chinese": "胆怯",
+          "pinyin": "dǎnqiè",
+          "english": "timidity"
+        },
+        {
+          "chinese": "怯懦",
+          "pinyin": "qiènuò",
+          "english": "timid; cowardly; chicken-hearted"
+        }
+      ]
+    },
+    "恍": {
+      "words": [
+        {
+          "chinese": "恍然大悟",
+          "pinyin": "huǎngrándàwù",
+          "english": "(idiom) to suddenly realize; to suddenly see the light"
+        },
+        {
+          "chinese": "恍惚",
+          "pinyin": "huǎnghū",
+          "english": "absent-minded"
+        }
+      ]
+    },
+    "恿": {
+      "words": [
+        {
+          "chinese": "怂恿",
+          "pinyin": "sǒngyǒng",
+          "english": "to instigate; to incite; to urge; to encourage"
+        }
+      ]
+    },
+    "悴": {
+      "words": [
+        {
+          "chinese": "憔悴",
+          "pinyin": "qiáocuì",
+          "english": "wan and sallow"
+        }
+      ]
+    },
+    "惋": {
+      "words": [
+        {
+          "chinese": "惋惜",
+          "pinyin": "wǎnxī",
+          "english": "to regret"
+        }
+      ]
+    },
+    "惦": {
+      "words": [
+        {
+          "chinese": "惦记",
+          "pinyin": "diànjì",
+          "english": "to think of"
+        }
+      ]
+    },
+    "惬": {
+      "words": [
+        {
+          "chinese": "惬意",
+          "pinyin": "qièyì",
+          "english": "satisfied; pleased; contented"
+        }
+      ]
+    },
+    "惮": {
+      "words": [
+        {
+          "chinese": "肆无忌惮",
+          "pinyin": "sìwújìdàn",
+          "english": "absolutely unrestrained"
+        }
+      ]
+    },
+    "愣": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "慑": {
+      "words": [
+        {
+          "chinese": "震慑",
+          "pinyin": "zhènshè",
+          "english": "to awe; to intimidate"
+        },
+        {
+          "chinese": "威慑",
+          "pinyin": "wēishè",
+          "english": "to deter"
+        }
+      ]
+    },
+    "憔": {
+      "words": [
+        {
+          "chinese": "憔悴",
+          "pinyin": "qiáocuì",
+          "english": "wan and sallow"
+        }
+      ]
+    },
+    "憧": {
+      "words": [
+        {
+          "chinese": "憧憬",
+          "pinyin": "chōngjǐng",
+          "english": "to long for; to look forward to"
+        }
+      ]
+    },
+    "憨": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "憬": {
+      "words": [
+        {
+          "chinese": "憧憬",
+          "pinyin": "chōngjǐng",
+          "english": "to long for; to look forward to"
+        }
+      ]
+    },
+    "抉": {
+      "words": [
+        {
+          "chinese": "抉择",
+          "pinyin": "juézé",
+          "english": "to choose (literary)"
+        }
+      ]
+    },
+    "抠": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "抡": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "抨": {
+      "words": [
+        {
+          "chinese": "抨击",
+          "pinyin": "pēngjī",
+          "english": "to attack (verbally or in writing)"
+        }
+      ]
+    },
+    "拄": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "拎": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "拙": {
+      "words": [
+        {
+          "chinese": "笨拙",
+          "pinyin": "bènzhuō",
+          "english": "clumsy"
+        },
+        {
+          "chinese": "拙劣",
+          "pinyin": "zhuōliè",
+          "english": "clumsy; botched"
+        }
+      ]
+    },
+    "拣": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "拧": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "拴": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "挎": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "捂": {
+      "words": [
+        {
+          "chinese": "捂住",
+          "pinyin": "wǔzhù",
+          "english": "to cover (typically by placing a hand over sb's mouth, nose or ears etc)"
+        }
+      ]
+    },
+    "捎": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "捶": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "掐": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "揠": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "揣": {
+      "words": [
+        {
+          "chinese": "揣测",
+          "pinyin": "chuǎicè",
+          "english": "to guess"
+        },
+        {
+          "chinese": "揣摩",
+          "pinyin": "chuǎimó",
+          "english": "to analyze"
+        }
+      ]
+    },
+    "搀": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "搂": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "搓": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "撬": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "撵": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "攒": {
+      "words": [
+        {
+          "chinese": "积攒",
+          "pinyin": "jīzǎn",
+          "english": "to save bit by bit"
+        }
+      ]
+    },
+    "攘": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "斟": {
+      "words": [
+        {
+          "chinese": "斟酌",
+          "pinyin": "zhēnzhuó",
+          "english": "to consider"
+        }
+      ]
+    },
+    "旷": {
+      "words": [
+        {
+          "chinese": "空旷",
+          "pinyin": "kōngkuàng",
+          "english": "spacious and empty"
+        }
+      ]
+    },
+    "昼": {
+      "words": [
+        {
+          "chinese": "昼夜",
+          "pinyin": "zhòuyè",
+          "english": "day and night"
+        },
+        {
+          "chinese": "白昼",
+          "pinyin": "báizhòu",
+          "english": "daytime"
+        }
+      ]
+    },
+    "晤": {
+      "words": [
+        {
+          "chinese": "会晤",
+          "pinyin": "huìwù",
+          "english": "to meet (formally); formal meeting"
+        }
+      ]
+    },
+    "晾": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "暄": {
+      "words": [
+        {
+          "chinese": "寒暄",
+          "pinyin": "hánxuān",
+          "english": "to exchange conventional greetings; to exchange pleasantries"
+        }
+      ]
+    },
+    "暧": {
+      "words": [
+        {
+          "chinese": "暧昧",
+          "pinyin": "àimèi",
+          "english": "vague"
+        }
+      ]
+    },
+    "暨": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "曰": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "朦": {
+      "words": [
+        {
+          "chinese": "朦胧",
+          "pinyin": "ménglóng",
+          "english": "(literary) (of moonlight) dim"
+        }
+      ]
+    },
+    "桨": {
+      "words": [
+        {
+          "chinese": "螺旋桨",
+          "pinyin": "luóxuánjiǎng",
+          "english": "propeller"
+        }
+      ]
+    },
+    "梢": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "椰": {
+      "words": [
+        {
+          "chinese": "椰子",
+          "pinyin": "yēzi",
+          "english": "a coconut palm"
+        }
+      ]
+    },
+    "楷": {
+      "words": [
+        {
+          "chinese": "楷模",
+          "pinyin": "kǎimó",
+          "english": "model"
+        }
+      ]
+    },
+    "槐": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "檐": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "殃": {
+      "words": [
+        {
+          "chinese": "遭殃",
+          "pinyin": "zāoyāng",
+          "english": "to suffer a calamity"
+        }
+      ]
+    },
+    "汛": {
+      "words": [
+        {
+          "chinese": "防汛",
+          "pinyin": "fángxùn",
+          "english": "flood control"
+        }
+      ]
+    },
+    "汲": {
+      "words": [
+        {
+          "chinese": "汲取",
+          "pinyin": "jíqǔ",
+          "english": "to draw; to derive; to absorb"
+        }
+      ]
+    },
+    "汹": {
+      "words": [
+        {
+          "chinese": "汹涌",
+          "pinyin": "xiōngyǒng",
+          "english": "to surge up violently (of ocean, river, lake etc)"
+        }
+      ]
+    },
+    "沏": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "泞": {
+      "words": [
+        {
+          "chinese": "泥泞",
+          "pinyin": "nínìng",
+          "english": "muddy"
+        }
+      ]
+    },
+    "浊": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "涕": {
+      "words": [
+        {
+          "chinese": "鼻涕",
+          "pinyin": "bítì",
+          "english": "nasal mucus; snivel; snot"
+        }
+      ]
+    },
+    "涝": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "涤": {
+      "words": [
+        {
+          "chinese": "洗涤",
+          "pinyin": "xǐdí",
+          "english": "to rinse"
+        }
+      ]
+    },
+    "涮": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "淌": {
+      "words": [
+        {
+          "chinese": "流淌",
+          "pinyin": "liútǎng",
+          "english": "to flow"
+        }
+      ]
+    },
+    "淤": {
+      "words": [
+        {
+          "chinese": "淤泥",
+          "pinyin": "yūní",
+          "english": "silt"
+        }
+      ]
+    },
+    "淳": {
+      "words": [
+        {
+          "chinese": "淳朴",
+          "pinyin": "chúnpǔ",
+          "english": "simple and honest"
+        }
+      ]
+    },
+    "渺": {
+      "words": [
+        {
+          "chinese": "渺小",
+          "pinyin": "miǎoxiǎo",
+          "english": "minute"
+        },
+        {
+          "chinese": "渺茫",
+          "pinyin": "miǎománg",
+          "english": "uncertain"
+        }
+      ]
+    },
+    "湃": {
+      "words": [
+        {
+          "chinese": "澎湃",
+          "pinyin": "péngpài",
+          "english": "(of the sea etc) surging; tempestuous"
+        }
+      ]
+    },
+    "湛": {
+      "words": [
+        {
+          "chinese": "精湛",
+          "pinyin": "jīngzhàn",
+          "english": "consummate"
+        },
+        {
+          "chinese": "湛蓝",
+          "pinyin": "zhànlán",
+          "english": "azure"
+        }
+      ]
+    },
+    "溅": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "滔": {
+      "words": [
+        {
+          "chinese": "滔滔",
+          "pinyin": "tāotāo",
+          "english": "torrential"
+        }
+      ]
+    },
+    "漱": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "漾": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "潦": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "澈": {
+      "words": [
+        {
+          "chinese": "清澈",
+          "pinyin": "qīngchè",
+          "english": "clear; limpid"
+        }
+      ]
+    },
+    "澎": {
+      "words": [
+        {
+          "chinese": "澎湃",
+          "pinyin": "péngpài",
+          "english": "(of the sea etc) surging; tempestuous"
+        }
+      ]
+    },
+    "瀚": {
+      "words": [
+        {
+          "chinese": "浩瀚",
+          "pinyin": "hàohàn",
+          "english": "vast (of ocean)"
+        }
+      ]
+    },
+    "灶": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "灸": {
+      "words": [
+        {
+          "chinese": "针灸",
+          "pinyin": "zhēnjiǔ",
+          "english": "acupuncture and moxibustion"
+        }
+      ]
+    },
+    "灼": {
+      "words": [
+        {
+          "chinese": "灼伤",
+          "pinyin": "zhuóshāng",
+          "english": "a burn (tissue damage from heat, chemicals etc)"
+        }
+      ]
+    },
+    "炊": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "炖": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "烁": {
+      "words": [
+        {
+          "chinese": "闪烁",
+          "pinyin": "shǎnshuò",
+          "english": "to glisten; to glitter; to twinkle; to flicker"
+        }
+      ]
+    },
+    "焙": {
+      "words": [
+        {
+          "chinese": "烘焙",
+          "pinyin": "hōngbèi",
+          "english": "to cure by drying over a fire (tea, meat etc)"
+        }
+      ]
+    },
+    "煲": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "熨": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "狈": {
+      "words": [
+        {
+          "chinese": "狼狈",
+          "pinyin": "lángbèi",
+          "english": "in a difficult situation"
+        }
+      ]
+    },
+    "猖": {
+      "words": [
+        {
+          "chinese": "猖獗",
+          "pinyin": "chāngjué",
+          "english": "to be rampant"
+        },
+        {
+          "chinese": "猖狂",
+          "pinyin": "chāngkuáng",
+          "english": "savage"
+        }
+      ]
+    },
+    "猾": {
+      "words": [
+        {
+          "chinese": "狡猾",
+          "pinyin": "jiǎohuá",
+          "english": "crafty; cunning; sly"
+        }
+      ]
+    },
+    "琢": {
+      "words": [
+        {
+          "chinese": "琢磨",
+          "pinyin": "zhuómó",
+          "english": "to carve and polish (jade)"
+        }
+      ]
+    },
+    "瑕": {
+      "words": [
+        {
+          "chinese": "瑕疵",
+          "pinyin": "xiácī",
+          "english": "blemish"
+        }
+      ]
+    },
+    "璀": {
+      "words": [
+        {
+          "chinese": "璀璨",
+          "pinyin": "cuǐcàn",
+          "english": "bright"
+        }
+      ]
+    },
+    "璨": {
+      "words": [
+        {
+          "chinese": "璀璨",
+          "pinyin": "cuǐcàn",
+          "english": "bright"
+        }
+      ]
+    },
+    "甥": {
+      "words": [
+        {
+          "chinese": "外甥",
+          "pinyin": "wàishēng",
+          "english": "sister's son"
+        },
+        {
+          "chinese": "外甥女",
+          "pinyin": "wàishengnǚ",
+          "english": "sister's daughter"
+        }
+      ]
+    },
+    "疙": {
+      "words": [
+        {
+          "chinese": "疙瘩",
+          "pinyin": "gēda",
+          "english": "swelling or lump on skin; pimple"
+        },
+        {
+          "chinese": "鸡皮疙瘩",
+          "pinyin": "jīpígēda",
+          "english": "goose pimples"
+        }
+      ]
+    },
+    "疵": {
+      "words": [
+        {
+          "chinese": "瑕疵",
+          "pinyin": "xiácī",
+          "english": "blemish"
+        }
+      ]
+    },
+    "痰": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "痹": {
+      "words": [
+        {
+          "chinese": "麻痹",
+          "pinyin": "mábì",
+          "english": "paralysis"
+        }
+      ]
+    },
+    "瘩": {
+      "words": [
+        {
+          "chinese": "疙瘩",
+          "pinyin": "gēda",
+          "english": "swelling or lump on skin; pimple"
+        },
+        {
+          "chinese": "鸡皮疙瘩",
+          "pinyin": "jīpígēda",
+          "english": "goose pimples"
+        }
+      ]
+    },
+    "瘸": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "盏": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "盹": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "眯": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "眶": {
+      "words": [
+        {
+          "chinese": "眼眶",
+          "pinyin": "yǎnkuàng",
+          "english": "eye socket"
+        },
+        {
+          "chinese": "热泪盈眶",
+          "pinyin": "rèlèiyíngkuàng",
+          "english": "eyes brimming with tears of excitement (idiom)"
+        }
+      ]
+    },
+    "眺": {
+      "words": [
+        {
+          "chinese": "眺望",
+          "pinyin": "tiàowàng",
+          "english": "to survey the scene from an elevated position"
+        },
+        {
+          "chinese": "远眺",
+          "pinyin": "yuǎntiào",
+          "english": "to gaze into the distance"
+        }
+      ]
+    },
+    "睬": {
+      "words": [
+        {
+          "chinese": "理睬",
+          "pinyin": "lǐcǎi",
+          "english": "to heed"
+        }
+      ]
+    },
+    "瞅": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "矗": {
+      "words": [
+        {
+          "chinese": "矗立",
+          "pinyin": "chùlì",
+          "english": "to tower"
+        }
+      ]
+    },
+    "矢": {
+      "words": [
+        {
+          "chinese": "矢量",
+          "pinyin": "shǐliàng",
+          "english": "(math.) vector"
+        }
+      ]
+    },
+    "矣": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "砌": {
+      "words": [
+        {
+          "chinese": "堆砌",
+          "pinyin": "duīqì",
+          "english": "lit. to pile up (bricks)"
+        }
+      ]
+    },
+    "磊": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "磋": {
+      "words": [
+        {
+          "chinese": "磋商",
+          "pinyin": "cuōshāng",
+          "english": "to consult"
+        },
+        {
+          "chinese": "切磋",
+          "pinyin": "qiēcuō",
+          "english": "to compare notes; to learn from one another"
+        }
+      ]
+    },
+    "秤": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "秧": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "稠": {
+      "words": [
+        {
+          "chinese": "稠密",
+          "pinyin": "chóumì",
+          "english": "dense"
+        }
+      ]
+    },
+    "稼": {
+      "words": [
+        {
+          "chinese": "庄稼",
+          "pinyin": "zhuāngjia",
+          "english": "farm crop"
+        }
+      ]
+    },
+    "窘": {
+      "words": [
+        {
+          "chinese": "窘境",
+          "pinyin": "jiǒngjìng",
+          "english": "awkward situation"
+        },
+        {
+          "chinese": "窘迫",
+          "pinyin": "jiǒngpò",
+          "english": "poverty-stricken"
+        }
+      ]
+    },
+    "窿": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "竿": {
+      "words": [
+        {
+          "chinese": "竹竿",
+          "pinyin": "zhúgān",
+          "english": "bamboo pole"
+        }
+      ]
+    },
+    "筐": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "筷": {
+      "words": [
+        {
+          "chinese": "筷子",
+          "pinyin": "kuàizi",
+          "english": "chopsticks"
+        }
+      ]
+    },
+    "簇": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "簸": {
+      "words": [
+        {
+          "chinese": "颠簸",
+          "pinyin": "diānbǒ",
+          "english": "to be jolted around (car on a bumpy road, boat on a rough sea, aircraft experiencing turbulence)"
+        }
+      ]
+    },
+    "籽": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "粕": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "粽": {
+      "words": [
+        {
+          "chinese": "粽子",
+          "pinyin": "zòngzi",
+          "english": "glutinous rice and choice of filling wrapped in leaves and steamed or boiled"
+        }
+      ]
+    },
+    "紊": {
+      "words": [
+        {
+          "chinese": "紊乱",
+          "pinyin": "wěnluàn",
+          "english": "disorder"
+        }
+      ]
+    },
+    "絮": {
+      "words": [
+        {
+          "chinese": "花絮",
+          "pinyin": "huāxù",
+          "english": "(news) tidbits; interesting sidelights"
+        }
+      ]
+    },
+    "绯": {
+      "words": [
+        {
+          "chinese": "绯闻",
+          "pinyin": "fēiwén",
+          "english": "sex scandal"
+        }
+      ]
+    },
+    "缕": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "缤": {
+      "words": [
+        {
+          "chinese": "缤纷",
+          "pinyin": "bīnfēn",
+          "english": "vast and various"
+        }
+      ]
+    },
+    "耘": {
+      "words": [
+        {
+          "chinese": "耕耘",
+          "pinyin": "gēngyún",
+          "english": "plowing and weeding"
+        }
+      ]
+    },
+    "胧": {
+      "words": [
+        {
+          "chinese": "朦胧",
+          "pinyin": "ménglóng",
+          "english": "(literary) (of moonlight) dim"
+        }
+      ]
+    },
+    "腆": {
+      "words": [
+        {
+          "chinese": "腼腆",
+          "pinyin": "miǎntiǎn",
+          "english": "shy; bashful"
+        }
+      ]
+    },
+    "腼": {
+      "words": [
+        {
+          "chinese": "腼腆",
+          "pinyin": "miǎntiǎn",
+          "english": "shy; bashful"
+        }
+      ]
+    },
+    "膳": {
+      "words": [
+        {
+          "chinese": "膳食",
+          "pinyin": "shànshí",
+          "english": "meals; food"
+        }
+      ]
+    },
+    "舵": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "苟": {
+      "words": [
+        {
+          "chinese": "苟延残喘",
+          "pinyin": "gǒuyáncánchuǎn",
+          "english": "(idiom) to struggle on whilst at death's door"
+        }
+      ]
+    },
+    "茁": {
+      "words": [
+        {
+          "chinese": "茁壮",
+          "pinyin": "zhuózhuàng",
+          "english": "healthy and strong"
+        }
+      ]
+    },
+    "荤": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "荧": {
+      "words": [
+        {
+          "chinese": "荧光",
+          "pinyin": "yíngguāng",
+          "english": "fluorescence; fluorescent light"
+        },
+        {
+          "chinese": "荧幕",
+          "pinyin": "yíngmù",
+          "english": "TV screen"
+        },
+        {
+          "chinese": "荧屏",
+          "pinyin": "yíngpíng",
+          "english": "fluorescent screen"
+        }
+      ]
+    },
+    "莅": {
+      "words": [
+        {
+          "chinese": "莅临",
+          "pinyin": "lìlín",
+          "english": "to arrive (esp. of notable person)"
+        }
+      ]
+    },
+    "莉": {
+      "words": [
+        {
+          "chinese": "萝莉",
+          "pinyin": "luólì",
+          "english": "a Lolita (young, cute girl)"
+        },
+        {
+          "chinese": "茉莉",
+          "pinyin": "mòlì",
+          "english": "jasmine"
+        },
+        {
+          "chinese": "茉莉花",
+          "pinyin": "mòlihuā",
+          "english": "jasmine"
+        }
+      ]
+    },
+    "莹": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "萍": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "萨": {
+      "words": [
+        {
+          "chinese": "菩萨",
+          "pinyin": "púsà",
+          "english": "(Buddhism) bodhisattva"
+        },
+        {
+          "chinese": "披萨",
+          "pinyin": "pīsà",
+          "english": "(loanword) pizza"
+        },
+        {
+          "chinese": "比萨",
+          "pinyin": "bǐsà",
+          "english": "(loanword) pizza"
+        },
+        {
+          "chinese": "萨斯",
+          "pinyin": "sàsī",
+          "english": "SARS"
+        },
+        {
+          "chinese": "比萨饼",
+          "pinyin": "bǐsàbǐng",
+          "english": "pizza (loanword)"
+        }
+      ]
+    },
+    "蒂": {
+      "words": [
+        {
+          "chinese": "根深蒂固",
+          "pinyin": "gēnshēndìgù",
+          "english": "deep-rooted (problem etc)"
+        },
+        {
+          "chinese": "阴蒂",
+          "pinyin": "yīndì",
+          "english": "clitoris"
+        }
+      ]
+    },
+    "蔚": {
+      "words": [
+        {
+          "chinese": "蔚蓝",
+          "pinyin": "wèilán",
+          "english": "azure; sky-blue"
+        }
+      ]
+    },
+    "蔼": {
+      "words": [
+        {
+          "chinese": "和蔼",
+          "pinyin": "hé'ǎi",
+          "english": "kindly"
+        }
+      ]
+    },
+    "藐": {
+      "words": [
+        {
+          "chinese": "藐视",
+          "pinyin": "miǎoshì",
+          "english": "to despise"
+        }
+      ]
+    },
+    "蘸": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "虔": {
+      "words": [
+        {
+          "chinese": "虔诚",
+          "pinyin": "qiánchéng",
+          "english": "pious"
+        }
+      ]
+    },
+    "蛀": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "螃": {
+      "words": [
+        {
+          "chinese": "螃蟹",
+          "pinyin": "pángxiè",
+          "english": "crab"
+        }
+      ]
+    },
+    "袱": {
+      "words": [
+        {
+          "chinese": "包袱",
+          "pinyin": "bāofu",
+          "english": "wrapping cloth"
+        }
+      ]
+    },
+    "裔": {
+      "words": [
+        {
+          "chinese": "后裔",
+          "pinyin": "hòuyì",
+          "english": "descendant"
+        },
+        {
+          "chinese": "族裔",
+          "pinyin": "zúyì",
+          "english": "ethnic group"
+        }
+      ]
+    },
+    "裳": {
+      "words": [
+        {
+          "chinese": "衣裳",
+          "pinyin": "yīshang",
+          "english": "(coll.) clothes"
+        }
+      ]
+    },
+    "褒": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "讥": {
+      "words": [
+        {
+          "chinese": "讥讽",
+          "pinyin": "jīfěng",
+          "english": "to satirize"
+        }
+      ]
+    },
+    "讹": {
+      "words": [
+        {
+          "chinese": "讹诈",
+          "pinyin": "ézhà",
+          "english": "to extort under false pretenses"
+        }
+      ]
+    },
+    "诠": {
+      "words": [
+        {
+          "chinese": "诠释",
+          "pinyin": "quánshì",
+          "english": "to interpret"
+        }
+      ]
+    },
+    "诧": {
+      "words": [
+        {
+          "chinese": "诧异",
+          "pinyin": "chàyì",
+          "english": "flabbergasted"
+        },
+        {
+          "chinese": "惊诧",
+          "pinyin": "jīngchà",
+          "english": "to be surprised"
+        }
+      ]
+    },
+    "贾": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "赃": {
+      "words": [
+        {
+          "chinese": "栽赃",
+          "pinyin": "zāizāng",
+          "english": "to frame sb (by planting sth on them)"
+        }
+      ]
+    },
+    "赘": {
+      "words": [
+        {
+          "chinese": "累赘",
+          "pinyin": "léizhui",
+          "english": "superfluous; cumbersome; burdensome"
+        }
+      ]
+    },
+    "赡": {
+      "words": [
+        {
+          "chinese": "赡养",
+          "pinyin": "shànyǎng",
+          "english": "to support"
+        }
+      ]
+    },
+    "跷": {
+      "words": [
+        {
+          "chinese": "蹊跷",
+          "pinyin": "qīqiāo",
+          "english": "odd; queer; strange; fishy"
+        }
+      ]
+    },
+    "踊": {
+      "words": [
+        {
+          "chinese": "踊跃",
+          "pinyin": "yǒngyuè",
+          "english": "to leap"
+        }
+      ]
+    },
+    "踹": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "蹊": {
+      "words": [
+        {
+          "chinese": "蹊跷",
+          "pinyin": "qīqiāo",
+          "english": "odd; queer; strange; fishy"
+        }
+      ]
+    },
+    "蹋": {
+      "words": [
+        {
+          "chinese": "糟蹋",
+          "pinyin": "zāotà",
+          "english": "to waste; to spoil"
+        }
+      ]
+    },
+    "蹬": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "蹭": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "躬": {
+      "words": [
+        {
+          "chinese": "鞠躬",
+          "pinyin": "jūgōng",
+          "english": "to bow"
+        }
+      ]
+    },
+    "辕": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "辗": {
+      "words": [
+        {
+          "chinese": "辗转",
+          "pinyin": "zhǎnzhuǎn",
+          "english": "to toss about in bed"
+        }
+      ]
+    },
+    "辫": {
+      "words": [
+        {
+          "chinese": "辫子",
+          "pinyin": "biànzi",
+          "english": "plait"
+        }
+      ]
+    },
+    "迸": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "遛": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "邃": {
+      "words": [
+        {
+          "chinese": "深邃",
+          "pinyin": "shēnsuì",
+          "english": "deep (valley or night)"
+        }
+      ]
+    },
+    "郑": {
+      "words": [
+        {
+          "chinese": "郑重",
+          "pinyin": "zhèngzhòng",
+          "english": "serious"
+        }
+      ]
+    },
+    "酌": {
+      "words": [
+        {
+          "chinese": "斟酌",
+          "pinyin": "zhēnzhuó",
+          "english": "to consider"
+        }
+      ]
+    },
+    "酗": {
+      "words": [
+        {
+          "chinese": "酗酒",
+          "pinyin": "xùjiǔ",
+          "english": "heavy drinking"
+        }
+      ]
+    },
+    "酝": {
+      "words": [
+        {
+          "chinese": "酝酿",
+          "pinyin": "yùnniàng",
+          "english": "(of alcohol) to ferment"
+        }
+      ]
+    },
+    "酣": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "钧": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "锄": {
+      "words": [
+        {
+          "chinese": "锄头",
+          "pinyin": "chútou",
+          "english": "hoe"
+        }
+      ]
+    },
+    "锲": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "阂": {
+      "words": [
+        {
+          "chinese": "隔阂",
+          "pinyin": "géhé",
+          "english": "misunderstanding"
+        }
+      ]
+    },
+    "阎": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "阱": {
+      "words": [
+        {
+          "chinese": "陷阱",
+          "pinyin": "xiànjǐng",
+          "english": "pitfall"
+        }
+      ]
+    },
+    "陡": {
+      "words": [
+        {
+          "chinese": "陡峭",
+          "pinyin": "dǒuqiào",
+          "english": "precipitous"
+        }
+      ]
+    },
+    "雁": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "雹": {
+      "words": [
+        {
+          "chinese": "冰雹",
+          "pinyin": "bīngbáo",
+          "english": "hail"
+        }
+      ]
+    },
+    "鞠": {
+      "words": [
+        {
+          "chinese": "鞠躬",
+          "pinyin": "jūgōng",
+          "english": "to bow"
+        }
+      ]
+    },
+    "颓": {
+      "words": [
+        {
+          "chinese": "颓废",
+          "pinyin": "tuífèi",
+          "english": "decadent"
+        }
+      ]
+    },
+    "飙": {
+      "words": [
+        {
+          "chinese": "飙升",
+          "pinyin": "biāoshēng",
+          "english": "to rise rapidly"
+        },
+        {
+          "chinese": "飙车",
+          "pinyin": "biāochē",
+          "english": "to drive recklessly at high speed; street racing (motorbikes or cars)"
+        },
+        {
+          "chinese": "狂飙",
+          "pinyin": "kuángbiāo",
+          "english": "hurricane"
+        }
+      ]
+    },
+    "饪": {
+      "words": [
+        {
+          "chinese": "烹饪",
+          "pinyin": "pēngrèn",
+          "english": "cooking; culinary arts"
+        }
+      ]
+    },
+    "饵": {
+      "words": [
+        {
+          "chinese": "诱饵",
+          "pinyin": "yòu'ěr",
+          "english": "bait"
+        }
+      ]
+    },
+    "馁": {
+      "words": [
+        {
+          "chinese": "气馁",
+          "pinyin": "qìněi",
+          "english": "to be discouraged"
+        }
+      ]
+    },
+    "馅": {
+      "words": [
+        {
+          "chinese": "馅饼",
+          "pinyin": "xiànbǐng",
+          "english": "meat pie"
+        }
+      ]
+    },
+    "馋": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "驭": {
+      "words": [
+        {
+          "chinese": "驾驭",
+          "pinyin": "jiàyù",
+          "english": "to urge on (of horse)"
+        }
+      ]
+    },
+    "驮": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    },
+    "骏": {
+      "words": [
+        {
+          "chinese": "骏马",
+          "pinyin": "jùnmǎ",
+          "english": "fine horse"
+        }
+      ]
+    },
+    "骼": {
+      "words": [
+        {
+          "chinese": "骨骼",
+          "pinyin": "gǔgé",
+          "english": "bones"
+        }
+      ]
+    },
+    "髦": {
+      "words": [
+        {
+          "chinese": "时髦",
+          "pinyin": "shímáo",
+          "english": "in vogue"
+        }
+      ]
+    },
+    "麟": {
+      "words": [
+        {
+          "chinese": "麒麟",
+          "pinyin": "qílín",
+          "english": "(Chinese mythology) qilin"
+        }
+      ]
+    },
+    "黏": {
+      "words": [],
+      "gap": "no CC-CEDICT word with frequency of at least one per million"
+    }
+  }
+}

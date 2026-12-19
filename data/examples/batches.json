@@ -1,0 +1,173 @@
+{
+  "notice": "Batch records for the common words and example sentences of #10. See docs/examples.md and NOTICE.md.",
+  "batches": [
+    {
+      "id": 1,
+      "collection": "everyday",
+      "characters": "的是一在不人有了我国这为中个大会们他来和年上以要到时对么能你就发可地生家出也说于学后成与过行用日多自现都没作下得开经还法动好方而公子事分之民主里政看吗本月所天新业同全定部最其进如前机美那当工关实小被但因长样理等什道去些面很心间区内电然力起体只着从并者高加想文问种员重及点将意合产三外由市无女已制网第情场名应西代正表真此位题相明资计建利系化期特性度果次给让两通教任比该东活手世提或使她物数立认怎知结入更总务话斯统目社展战做设安别信影己受解军司回把保平常见向海变报治台爱品北何接界论组件权选府议少它共运车至记又原金身式老路决科联视口处各持站量交万直反南打据基始再快水门十感程导传院才放今术强元完号图规改管",
+      "status": "drafted",
+      "sources": [
+        "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
+        "wordfreq 3.1.1, zh, large"
+      ],
+      "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
+      "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 628 words. Editorial words: none. Proper nouns: none. Alternative readings added: 与 yù, 都 dū.",
+      "gaps": {}
+    },
+    {
+      "id": 2,
+      "collection": "everyday",
+      "characters": "划亚领际单头二尔需布达队片求非历每书指马广党几太先带游城办球色觉义级师专类约集告技团取儿参克史服格候调包请德必拉乐许造确气难吧收证称语山死线示条像流命根则近济京听英士价推标举争友干支委四续况准形男望官且走失言备容观华港质案钱查整未费空转较众神商风校字香啊首州料育创织却照亲识消研离具算欢哪型注源护连节周即投获音清增供五孩光项张息白构省律声演农究器边步喜局医象写除境思赛装谁跟便杀击响职助易版希属住洲巴星企引找试考列罗存须越态群县功纪复超害戏显族维深责值买足环模极协花断客警吃王百段验切往早终另远够独精习营括革岁曾评随例黑错继米林预玩故份速闻效致火妈阿呢拿兰采热房病户限艺严仅录江势控察满优兴绝土施宣武",
+      "status": "drafted",
+      "sources": [
+        "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
+        "wordfreq 3.1.1, zh, large"
+      ],
+      "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
+      "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 576 words. Editorial words: none. Proper nouns: 亚洲, 德国, 北京, 英语, 英国, 罗马. Alternative readings added: 干 gān, 乐 yuè, 吧 bā, 便 pián, 觉 jiào, 调 tiáo.",
+      "gaps": {
+        "呢": "Sentence-final particle; CC-CEDICT offers only rare words such as 呢喃 and 呢子 that need the reading ní.",
+        "啊": "sentence-final particle; CC-CEDICT offers only interjections such as 啊呀 and 天啊, no everyday word"
+      }
+    },
+    {
+      "id": 3,
+      "collection": "everyday",
+      "characters": "止负尼谢食简叫欧画古母低帮留积志虽朋否令读伤夫眼置播底域频派居监飞晚策卡尽刚讲苏股谈送诉河密落半念剧村依湾印哥破编待初双防普围批愿红轻承青免室范修压石状排率险福父适担六角层判卫财占园络奖阳执假席仍突测班旅升配停似笑审歌般铁换银均千养博威富微黄移罪票岛择奇紧韩久抗汉副犯亿波乎八款甚检馆油著差斗销购救坚讨庭镇药景店章陆介益纳朝宝俄述央素哈脑拍互乡按坏兵怕核善酒激细拥街卖载钟临享释背婚伊血充货您龙攻降射恶危略败奥弹付帝毛刻某减冲输永媒秘遇靠答座典码征访筑短析训胜疗温弟异阶劳退穿束倒七航姐夜云厂疑词九藏毒额左楼牌补杂亡康材健练盟妇沙届课乱软板索追湖暴融登售困圣授误梦缺督操味顾页遗礼签遭枪私牙吸础毕封币",
+      "status": "drafted",
+      "sources": [
+        "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
+        "wordfreq 3.1.1, zh, large"
+      ],
+      "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
+      "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 537 words. Editorial words: 您好. Proper nouns: 韩语, 韩国, 俄语, 俄罗斯. Alternative readings added: 角 jué, 背 bēi, 载 zǎi, 倒 dǎo, 假 jià, 弹 tán.",
+      "gaps": {}
+    },
+    {
+      "id": 4,
+      "collection": "everyday",
+      "characters": "宗露讯稳宁辑恐托努曲李块爆灵守余右怀亦伦季烈衣舞皇草坐若扩幸逐序迎址竟午妹禁肯澳搞脸鲜亮苦船概贵附趣摄库跑鱼轮顿翻良旧狗急寻套综掉顺童迫庆丽木春吉脱竞虑架呼端违含皮堂怪尚抓汽挥归骗诺肉招探培睡献针饭敢野惊透避智痛既啦牛税洋谓敌申巨慢炸忘句渐唯损弃彩阅散绍漫休塔伯厅冷染召佛诗鲁刑雷笔汇楚延松予坦妻裁丰促脚贝森唱译启树赢幕爸贸障泽熟混蒙固宪毁勒顶侵丝餐静赶篇懂闭纸浪荣醒夏借桥订陈灭绿迷暗援尤宫盖谋聚塞雨尊秀拜盘贴估挑屋恩田嘛泰赞逃绩乌喝阻川涉捕震鼓兄蛋植床距佳键鸡洗狱途魔雄奶哦邦卷励末跳替链搜伙纽夺灾岸废刺弱烟兼麻旗署瓦狂遍辆忙驻麦残莫逼触姆拒符隐籍盛描册娘沉徒丹坛津冠掌胡毫宾抵婆冰迹祖伴污抱泛阴",
+      "status": "drafted",
+      "sources": [
+        "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
+        "wordfreq 3.1.1, zh, large"
+      ],
+      "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
+      "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 554 words. Editorial words: none. Proper nouns: none. Alternative readings added: 曲 qǔ, 挑 tiǎo, 冠 guàn.",
+      "gaps": {
+        "哦": "interjection; the only other CC-CEDICT words need the reading é",
+        "啦": "Sentence-final particle; CC-CEDICT words (啦啦队, 哗啦) read lā, not the taught la.",
+        "嘛": "sentence-final particle; the only common word, 干嘛, needs the reading má, and 喇嘛 is a religious term"
+      }
+    },
+    {
+      "id": 5,
+      "collection": "everyday",
+      "characters": "粉纷朗杯菜累鬼恋偷纯潮勇昨倍镜罚阵暂伟摩径默抢菲档贫埃惯仪蓝允挂折烧祝坡奋姓疯零缩矿艾袭租彻映耳谷宽瑞刊虚圈幅询棒邀措辖悲潜叶烦雅撤甲欲漂墙旁硬截骨贷雪奴黎忆诚粮症倾忍赚宜爷迪嘴呀握伍览灯锁乏拟舰聊邮摆钢隔丁胁沿侧偏殖扬贡恢械陷缘患戴净迅惠杰圆缓搭繁详迁刀齐殊扰绪乘赏债娱券冒诸峰旦孙涨饮荐跨趋腐衡茶剩弄鸟俗怖猫猪骑龄疾碍唐饰苹洞誉偶抽炮迟呈丢犹荷哭储揭踪胞邻驾庄役隶怒液堡姑猜颜巧插账幼赖墨皆润辩裂敬尝忽返虎凡筹厌秒颗吓腿焦辞盗彼幻扎董疆绕碰豪穷燃疫滑尾骚挺睛偿剑秋轨叙凭酸尺敦沟玉梅剂糖驱珠践驶脏递箱悉君哲刷屁孕仰兽穆孤晨梁肥厉腊隆凯覆辛绘纵池辈颁赌罢惨肤宇陪恨酷胆吨厚骂袋伸绑甘巡帐咱杨盾俱敏啥",
+      "status": "drafted",
+      "sources": [
+        "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
+        "wordfreq 3.1.1, zh, large"
+      ],
+      "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
+      "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 485 words. Editorial words: none. Proper nouns: 菲律宾, 瑞士, 元旦. Alternative readings added: 呀 yā.",
+      "gaps": {}
+    },
+    {
+      "id": 6,
+      "collection": "everyday",
+      "characters": "搬窗摇滚循豆阁胸惜忠貌乔诞横逻尸袖魂拔愈撞吹舍浙奏舒丈拖遵闪珍洁嘉荡贯暖墓渡闲扫脉丧虫伪闹跃壁冬鉴奉忧欣碎仔嫌咖牲锋泪乳戒荒旋篮肃臣谱撒吻雇孔牧榜腾歉奸泡寺摸寄辅葡裤湿喊诊翰丑宅鞋磨惧叛岗甜琴塑灰泥姻拼矛羊扣拆愤锦歧宿炼耐糟轰仿晋昌煤帅洪泉稍啡尖瓜汤淡勤崇番捐贪咨邪圾垃迈劲壮猎欺烂廷辱辽振仁萄饿箭割扮杜粗陕剥牵诱浓宋凶喷傻堆惩删耗牢妙仙桌赋撑慧聘郎桃胶赔漏遥屠翼御娃屏跌汗乃赫糕稿捷恰逊拳牺旨叔仇霍厦凌瓶晓扶尿劫俩氏朱癌氧胎侦厕奔仓惑挖滨帕廉薄岩栏纹填猛逮泳寿艰纠昆熊谎吁赴爽薪亏抚添削浮氛寸聪玻挡粹殿吐柔怜蠢梯庙躲佩疼拓沃渔井慈抛磁苗狼艇盐掩泄雕耀慰杭钻倡炎缅祭徽婴傲赤滩晶菌斤姿铺厨涵糊霸恒宙瞧",
+      "status": "drafted",
+      "sources": [
+        "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
+        "wordfreq 3.1.1, zh, large"
+      ],
+      "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
+      "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 538 words. Editorial words: none. Proper nouns: 浙江, 浙江省, 浙菜, 伯明翰, 约翰, 陕西, 陕北, 宋代, 杭州, 杭州湾, 缅甸. Alternative readings added: 仔 zǎi, 吐 tù, 舍 shè, 钻 zuàn, 剥 bāo, 逮 dài, 铺 pù, 薄 bó.",
+      "gaps": {}
+    },
+    {
+      "id": 7,
+      "collection": "everyday",
+      "characters": "奈嫁漠抑埋凤葬涂踏伐峡贩谐呆押携衰擦怨凉甸舆锡挤藉纲狠拨遣蹈桑肌憾寓醉愚函淘伏徐铜紫瞭摧棋鼠璃哇妥滋夸悬陵寨爵罕祈竹拘耻寒劣柱逆贼畅挣裸柏凝扭契妖坑杉爬剪浦胖狮唤掘辉兑谊贺羞蛇炉疏崩岭匹芬庞宏锅披赠杆蛮祷讼悔硕欠虐浅艘蜜曝幽逝串夹祸齿壳棉膜拯滴辨泊撰冻屿弥摘吵碑枚侣尘阔浴陶滥侠雾鼻宠朵慎浏眠昂肩粒灌秩稀丛谨诈溃瑟劝渴纺淫帽踢饼盈盲辣骄逾颇窝腰脆狐肚涌盒腹扯愉戈躺吞罩慕堪郁擅扑烤饱啪柴臭咬窃吊屈斥郊碳誓募叹孟壤匿妆卓勃喂渠框勾畜谴莲讽恭阐呵夕芝穴胀痕舌捉辟柜祥轴瞬悟哀锐丘敲佣旺亩弯缴恼晒辐驳坠肿抬谣笼催侨忌脂耕廊姨砍椅悦炒肠悠斑嫩溪痴谅涯砸羽寂纤惹鹰拦陌冈垄趁臂缝坊碗魅履扔闯肺摔囚辜佐妨哎悄乙叉",
+      "status": "drafted",
+      "sources": [
+        "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
+        "wordfreq 3.1.1, zh, large"
+      ],
+      "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
+      "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 483 words. Editorial words: 一艘船, 一艘小船. Proper nouns: 浦东, 利物浦, 孟买, 孟加拉国, 福冈. Alternative readings added: 泊 bó, 挣 zhèng, 埋 mán, 踏 tā.",
+      "gaps": {
+        "哇": "interjection; every CC-CEDICT word with it uses the reading wā, which the lesson does not teach"
+      }
+    },
+    {
+      "id": 8,
+      "collection": "everyday",
+      "characters": "斜咪拾矩垂妓胃煮卑饥擎宴卧岳堵抹枝爹贿绳裕酬跪昏蓄艳慌兔龟铃裙疲衷帜桶衔傅沦鸣琳晕鸭蒸赐闷鹿溶懒歇蜂笨扇厘舔媳萝乖僵晰瞒仆缠狭汰豫囊嘲饲颠苍戚渗伞砖蔬旬卜弊讶瑰肝瘦膨犬葛桂挪谍颈酱巩骤腔瞎栋抄巾袜僚掠炭薇遂玫勋畏遮凰滤朴藤贱镑锻钓肖娶俘舱叠咒柳嘿柬蕾粤燕淋斩缔匪兆虾澡鸦螺膀钩屡宰塌卸侯猴瘤彰仗罐虹俺姊垫尬浩堕侍攀僧珊眉巫妃滞鸿钉尴翁垒盼摊脾熙棍焚哼粘挫肆槽哟瓷煌稻凑逢蔽厢庇盆撕肾纱孝蚀踩驰唇挽涛谜愧寡绵飘瞄儒淮蜡咸樱肢鹅漆谬坝喻顷喇咋贤芒汁竭贬鲍馈芯寞庸帖衍啤饶钥阀慨俊翔裹筒夷弦唉筋抖顽盯呐坎瘾喉霉萧卒奢鲨株捡泼颂枢屎掀蝶暑挨浆熬梨崛晃匙芙烛丸靖湘坪剖橡腺蓬禽塘奠勉侮诀矮亭豹妄刮佑芳扁逗酿趟腥",
+      "status": "drafted",
+      "sources": [
+        "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
+        "wordfreq 3.1.1, zh, large"
+      ],
+      "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
+      "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 462 words. Editorial words: none. Proper nouns: 英镑, 粤语, 粤菜, 粤剧, 湘菜, 湘江, 湘绣. Alternative readings added: 匙 chí.",
+      "gaps": {}
+    },
+    {
+      "id": 9,
+      "collection": "everyday",
+      "characters": "耍雀搏氢旱匠勿脖诡坟逛韵捍浑芭毙畴蛛噪沪溜玄煽卵汪殴巢衫捞轿舟冤琼仲淹燥峻毅醇衬椒娇晴仑栖澄鹏渊匆撼溯睹蚁菩菊铸洒栽臀凸翅焰鲸硫颖脊陋碟喘辰泣淀碧昭稽浸尉猩冶鄂窄贞捏悼沾隧荆篷乞勘蕉缉迄茅歪禅沫榴茄捧昔谦呜翘墅桩崖鞭杠棺闽枕铭缚烹嫂搅榄赦柄稚氓巷蝴垮钦躁瓣弘鄙棕磅睁沼恳瘫棵膝驴赁膏逸甩铅爪挠愁舶涡腻氨妒赎枯萌拐蟹赂缆钞帆烫纬卦蕴茎虏涩槛芽橄茂痒鼎蜘筛倦哄玲窥吼蔓濒姜砂恕捣鹤薯碱腕锤驼煎潭壶掷霜钮羡肮赣蛙肪婶宵酵铝沮崭闸屯魁绎毯冀弓侄渣吟捆泌嵌鳄竖袍梭杏绣沸舅哩嫉宛茫徙菇搁挚掏咳绅歼橘栗蔑蹲扒芦硅棚戳恤翠敞灿碌刹蝠朽兜遏瀑溢瞩隙蝇铲礁橙熔缸牡沧痪斋狸葱蜀淑颤嘻氯炫豁粪绰蝙懈婪侈诵堤绸衅觅霞骆耽呕",
+      "status": "drafted",
+      "sources": [
+        "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
+        "wordfreq 3.1.1, zh, large"
+      ],
+      "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
+      "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 482 words. Editorial words: none. Proper nouns: 沪剧, 京沪, 鄂州市, 鄂温克, 闽南, 闽南话, 闽江, 赣江. Alternative readings added: 哄 hòng, 哩 lǐ.",
+      "gaps": {
+        "棵": "Measure word for trees and plants; CC-CEDICT has only the obscure 发棵 and 塌棵菜, no common word."
+      }
+    },
+    {
+      "id": 10,
+      "collection": "everyday",
+      "characters": "髓崎盔拷剿趴畔垦笛譬祀匀雌婿磷琐彪哨钙丫窍叭媚哑昧躯萎梳刃棘哺馨嘱伺揽拱肇芜锈韧敷矫醋叮秃揉嚣豚椎溉铐馒蚂鞍墟惕窟拌簿俯坤魄傍谤拢淆棱澜洽咙绒憎噩睐抒咏肛屑禄萤镶蚊歹皂帘凿啸哗斧懦怡骇咕皱柠讳苑蓉檬咽犀甫钠氮慷杖枣竣诽轩熄绞倘褐弧茉丐鳍剃寝蒲桐诫庐迭嗜蘑喧耿鸽暇闺泵嚼浇窑粥悍驯嗽蛤冥栈锯诬琉胚榨烘鲤撇筝靴渲藻趾梗苛乒捅殷巅跋扳揍聆焊睦溺瞻缀秉贮猿膊绊廓扛憋幢钝孵敛惫榆拇隘窜椭篡曙泻咐靶寇簧胳陨剔嗓姥硝畸颊娥茵啰哆炬焕蒜蔗鳞颅揪凳煞乓劈秽磕葵沛耸凹孽菠暮蹦熏倚俏潇糙咧婉瘟靡枫渝疤辙窒枉眨酥雏狡惰聋俭跤掰肋悖拽殉荫逞饺酪徊哮眷沐唬禾呻呛擒瑙肴栅疹蝎徘旭莽痘掺叨埠荔绷柿橱吩膛挟砰凄菱绽惭庶扼衙嗅瞪锥",
+      "status": "drafted",
+      "sources": [
+        "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
+        "wordfreq 3.1.1, zh, large"
+      ],
+      "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
+      "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 493 words. Editorial words: none. Proper nouns: 南苑, 嫦娥. Alternative readings added: 伺 sì.",
+      "gaps": {}
+    },
+    {
+      "id": 11,
+      "collection": "hsk",
+      "characters": "丙侃侥倔僻兀兢兹冗凋刁刨勺卉卤厄叼吏吝吭咀哽唆唠唾啃啬嗦嗯嘀嘈嚏嚷囱坷夯奚媲嬉孪寐寥屉屹岂岔岖峙峭帚帷幄弈弛彬怂怠怯恍恿悴惋惦惬惮愣慑憔憧憨憬抉抠抡抨拄拎拙拣拧拴挎捂捎捶掐揠揣搀搂搓撬撵攒攘斟旷昼晤晾暄暧暨曰朦桨梢椰楷槐檐殃汛汲汹沏泞浊涕涝涤涮淌淤淳渺湃湛溅滔漱漾潦澈澎瀚灶灸灼炊炖烁焙煲熨狈猖猾琢瑕璀璨甥疙疵痰痹瘩瘸盏盹眯眶眺睬瞅矗矢矣砌磊磋秤秧稠稼窘窿竿筐筷簇簸籽粕粽紊絮绯缕缤耘胧腆腼膳舵苟茁荤荧莅莉莹萍萨蒂蔚蔼藐蘸虔蛀螃袱裔裳褒讥讹诠诧贾赃赘赡跷踊踹蹊蹋蹬蹭躬辕辗辫迸遛邃郑酌酗酝酣钧锄锲阂阎阱陡雁雹鞠颓飙饪饵馁馅馋驭驮骏骼髦麟黏",
+      "status": "drafted",
+      "sources": [
+        "CC-CEDICT release 2026-12-19T04:38:49Z, SHA-256 ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0",
+        "wordfreq 3.1.1, zh, large"
+      ],
+      "credits": "CC-CEDICT (https://cc-cedict.org), maintained by MDBG and its contributors. wordfreq by Robyn Speer, including SUBTLEX-CH by Cai and Brysbaert.",
+      "terms": "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0.",
+      "changes": "AI-drafted from the CC-CEDICT candidates for review in #1. Meanings rewritten for 395 words. Editorial words: 叼走, 抡起, 拧干, 拧毛巾, 踹门, 踹开. Proper nouns: none. Alternative readings added: 揣 chuǎi.",
+      "gaps": {
+        "嗯": "interjection; CC-CEDICT has no word of 2 to 4 Hanzi read ǹg",
+        "阎": "CC-CEDICT offers only the surname and the Buddhist King of Hell 阎王, a religious figure the brief excludes."
+      }
+    }
+  ]
+}

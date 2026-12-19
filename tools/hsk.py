@@ -164,6 +164,11 @@ def run_check(args: argparse.Namespace) -> None:
         sys.exit(1)
 
 
+def run_candidates(args: argparse.Namespace) -> None:
+    catalog = everyday._read_json(DATA / "hsk-catalog.json")
+    everyday.write_candidates(DATA / "candidates.json", [l["character"] for l in catalog], args.cedict)
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="tools.hsk")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -172,6 +177,9 @@ def main(argv: list[str] | None = None) -> None:
     select_parser.add_argument("--unihan")
     select_parser.add_argument("--graphics")
     select_parser.set_defaults(run=run_select)
+    candidates_parser = commands.add_parser("candidates")
+    candidates_parser.add_argument("cedict", help="path to the CC-CEDICT .gz file")
+    candidates_parser.set_defaults(run=run_candidates)
     check_parser = commands.add_parser("check")
     check_parser.add_argument("--graphics")
     check_parser.set_defaults(run=run_check)
