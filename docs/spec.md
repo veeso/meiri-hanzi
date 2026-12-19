@@ -13,7 +13,7 @@ out of this release.
 
 ## Current build and release target
 
-The starter build ships 120 characters, one reading with two English
+The starter build ships 120 characters, one reading with up to two English
 meanings per character, directional stroke playback, a History list and a
 rectangular Lock Screen widget. Today and History share the lesson view.
 The site already uses the supplied artwork and has an interactive preview.
@@ -68,13 +68,17 @@ Do not infer levels from frequency or silently switch exam editions.
 Use a stable character identifier independent of collection position.
 Each lesson has one primary reading and any useful alternatives. Each
 reading carries tone-marked pinyin, one or two short English meanings and
-an optional audio override. For example, 行 can show xíng for “go” or
-“okay” and háng for “row” or “profession”. Avoid padding a single clear
-meaning with a synonym, as in “winter” and “wintertime”.
+an optional `audioOverride` string reserved for [per-reading speech][11].
+For example, 行 can show xíng for “go” or “okay” and háng for “row” or
+“profession”. Avoid padding a single clear meaning with a synonym, as in
+“winter” and “wintertime”. Each reading meaning can be at most 24 characters
+(Unicode grapheme clusters), including any surrounding whitespace.
 
 Give each character a short, ordered list of [common words](#common-words)
 that contain it. Store the simplified spelling, tone-marked pinyin for
-the whole word and a short English meaning for each entry.
+the whole word and a short English meaning for each entry. A word meaning
+can be at most 48 characters after trimming surrounding whitespace. This
+limit does not apply to sentence translations.
 
 Use a pinned [CC-CEDICT release][cedict] to find candidate words during
 content preparation. The [dictionary format][cedict-format] has no usage
@@ -89,13 +93,28 @@ lesson for 想 could pair 想法 (xiǎngfa, idea) with 我想去中国。
 (Wǒ xiǎng qù Zhōngguó. I want to go to China.)
 
 Keep a lightweight primary reading and gloss for widgets. Bundle words,
-sentences, stroke diagrams and any audio assets in the app. Expect the
-starter schema and its exact counts in tests to change during [#7][7].
-Test migration from the current data. Validate unique characters, complete
-references, readings, gloss counts, stroke coverage and sentence fields.
-Flag incomplete word entries and words missing the lesson character.
-Review all batches for natural language, tone accuracy and pronunciation.
+sentences, stroke diagrams and any audio assets in the app.
+`ios/Shared/lessons.json` stores this format, and the simulator tests run
+the content checks below. Test migration from the current data. Validate
+unique characters, complete references, readings, gloss counts, stroke
+coverage and sentence fields when a sentence is present. The `words` key
+is required, but the list can be empty. Flag incomplete word entries. Word
+spellings must use only Unicode unified ideographs (Hanzi), with no spaces,
+punctuation or mixed script, and must include the lesson character. Editorial
+review verifies that the spelling is simplified and that it is a real word.
+
+The pinyin check rejects blank text, numbered tones and malformed notation.
+It accepts capitalization, apostrophes and hyphens. Sentence pinyin also
+accepts ordinary punctuation, including double quotes and parentheses.
+Leave neutral syllables unmarked, including in entirely neutral
+entries. Valid unmarked notation cannot distinguish a neutral syllable from
+one missing its tone mark. Editorial review must check where syllables divide
+and which tones to mark, as well as natural language and pronunciation.
 Track corrections by character. Keep the website samples in sync.
+
+The starter migration preserves the character order and primary readings
+and glosses from `5a5d32c`, except that 冬 keeps only “winter”. Later
+editorial corrections can update wording without changing the schedule.
 
 ## Daily selection
 
@@ -273,9 +292,10 @@ with PRC stroke order. The [upstream terms][terms] separate two datasets.
 
 ### Regeneration
 
-1. Edit the UTF-8 lesson catalog. The current importer reads the first
-   three entries for the website. When separating catalog and schedules,
-   keep stable sample identifiers and matching fallback text.
+1. Edit the UTF-8 lesson catalog. The current importer rejects duplicate
+   JSON fields and reads the first three entries for the website. When
+   separating catalog and schedules, keep stable sample identifiers and
+   matching fallback text.
 2. Run `just strokes`. The current importer verifies SHA-256 against a
    pinned revision before selecting characters. It keeps the medians for the
    app and leaves them out of the website samples. For offline regeneration
