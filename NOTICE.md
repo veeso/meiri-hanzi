@@ -34,8 +34,8 @@ terms shown here, and the Elastic License 2.0 does not change them.
 ### Everyday Chinese data
 
 - Files: [selection][selection], [catalog][catalog] and [candidates][candidates]
-  in `data/everyday`. The catalog and candidates are not bundled in the app
-  yet. The catalog is bundled in the unit-test target only.
+  in `data/everyday`. The catalog is bundled in the app as part of
+  `lessons.json`. The candidates are not bundled.
 - Frequency ranks in `selection.json`: derived from wordfreq 3.1.1 data,
   CC BY-SA 4.0, shared under CC BY-SA 4.0. Credit: Robyn Speer, and the
   SUBTLEX-CH authors Cai and Brysbaert, whose freely available data
@@ -47,13 +47,17 @@ terms shown here, and the Elastic License 2.0 does not change them.
   (SHA-256 `ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0`),
   CC BY-SA 4.0, shared under CC BY-SA 4.0.
 - Stroke coverage for all 3,000 characters is verified against the pinned
-  Make Me a Hanzi file. The outlines are not bundled yet.
+  Make Me a Hanzi file. The outlines are bundled in the app.
+- Daily orders: `tools/schedule.py` reads the Kangxi radical (`kRSUnicode`)
+  from Unihan 17.0.0 at build time to keep look-alike characters apart. The
+  radicals are not bundled. Seeds are in `data/schedule/seeds.json`.
 - Selection criteria and review status: [Everyday Chinese data][everyday].
 
 ### HSK 3.0 data
 
-- Files: [levels][levels] and [catalog][hsk-catalog] in `data/hsk`. They are
-  bundled in the unit-test target only, not in the app yet.
+- Files: [levels][levels] and [catalog][hsk-catalog] in `data/hsk`. The
+  catalog is bundled in the app as part of `lessons.json`, and the levels
+  through `schedules.json`.
 - Levels: from the recognition character list (认读字) of 《中文水平考试 HSK
   考试大纲》, published by the Center for Language Education and Cooperation
   in November 2025. Source: chinesetest.cn. CTI (汉考国际) holds the
@@ -64,7 +68,7 @@ terms shown here, and the Elastic License 2.0 does not change them.
   Copyright Unicode, Inc., under the Unicode License v3
   (`data/everyday/LICENSE-Unicode.txt`), then rewritten for Meiri Hanzi.
 - Stroke coverage for all 3,088 characters is verified against the pinned
-  Make Me a Hanzi file. The outlines are not bundled yet.
+  Make Me a Hanzi file. The outlines are bundled in the app.
 - Residual risk: CTI has not granted redistribution rights. The owner
   accepted this risk on 2026-12-19. Remove or replace the levels if CTI
   objects.

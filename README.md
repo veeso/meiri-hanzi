@@ -12,8 +12,9 @@ the Lock Screen.
 - History keeps the last 30 calendar days available, including today.
 
 The app and widget use the same local calendar date and a curated set of
-120 characters. Lessons and diagrams ship with the app. Speech uses an
-iOS Mandarin voice. No account or server is required.
+3,000 Everyday Chinese characters in a shuffled order. Lessons and diagrams
+ship with the app, including those for the seven HSK collections that a later
+picker will offer. Speech uses an iOS Mandarin voice. No account or server is required.
 
 ![Meiri Hanzi website with an interactive sample lesson](site/assets/preview.jpg)
 
@@ -65,6 +66,9 @@ IOS_DESTINATION='platform=iOS Simulator,name=iPhone 16' just test
 - `just everyday check` validates the Everyday Chinese data. See
   [docs/everyday-chinese.md](docs/everyday-chinese.md).
 - `just hsk check` validates the HSK 3.0 data. See [docs/hsk.md](docs/hsk.md).
+- `just schedule build` regenerates the daily orders and `lessons.json`.
+  `just schedule check` flags look-alike neighbors. See
+  [docs/spec.md](docs/spec.md#daily-selection).
 - `just scan_secrets` scans the checkout with TruffleHog.
 - `just build_site` compiles Tailwind CSS. Commit the updated `site/output.css`.
 - `python3 -m http.server --directory site` serves the interactive preview.
@@ -93,10 +97,11 @@ characters or fewer, including surrounding whitespace, and word meanings to
 48 characters or fewer after trimming. To test website sample generation
 without downloading the graphics, run `python3 -m unittest tools.test_strokes`.
 
-`ios/Shared/lessons.json` is the catalog. `ios/Shared/schedules.json` holds
-each collection's dated orders. A change in membership or order adds a
-version with a future start date instead of editing a past one, and
-`just test` checks the schedules.
+`just schedule build` generates `ios/Shared/lessons.json` from the two data
+catalogs and writes `ios/Shared/schedules.json` from the seeds recorded in
+`data/schedule/seeds.json`. Each collection's dated orders live there. A
+change in membership or order adds a version with a future start date
+instead of editing a past one, and `just test` checks the schedules.
 
 Read the [implementation spec](docs/spec.md) before changing lessons, date
 selection, targets or release settings.
