@@ -34,7 +34,7 @@ extension Color {
 
 struct HomeView: View {
     @Environment(\.scenePhase) private var phase
-    @State private var days = Schedule.shared.recent(at: Self.lessonTime)
+    @State private var days = Self.schedule.recent(at: Self.lessonTime)
     @State private var showingHistory = false
     @State private var historyPath: [Date] = []
     @State private var showingCredits = false
@@ -48,6 +48,18 @@ struct HomeView: View {
         #endif
         return .now
     }
+
+    private static let schedule: Schedule = {
+        #if DEBUG
+            // Let UI tests show lessons with words and sentences before the catalog has any.
+            if let value = ProcessInfo.processInfo.environment["UITEST_LESSONS"],
+               let lessons = try? JSONDecoder().decode([Lesson].self, from: Data(value.utf8))
+            {
+                return Schedule(lessons: lessons + Schedule.shared.lessons, collections: Schedule.shared.collections)
+            }
+        #endif
+        return .shared
+    }()
 
     #if DEBUG
         private static var testColorScheme: ColorScheme? {
@@ -121,7 +133,7 @@ struct HomeView: View {
     }
 
     private func refresh() {
-        days = Schedule.shared.recent(at: Self.lessonTime)
+        days = Self.schedule.recent(at: Self.lessonTime)
         if let selected = historyPath.last, !days.contains(where: { $0.date == selected }) {
             historyPath = []
         }
