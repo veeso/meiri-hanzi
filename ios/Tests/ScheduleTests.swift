@@ -45,6 +45,7 @@ struct ScheduleTests {
         #expect(schedule.collections == collections)
         #expect(book.strokes(for: "想").count == 13)
         #expect(Bundle.main.url(forResource: "ARPHICPL", withExtension: "TXT") != nil)
+        #expect(Bundle.main.url(forResource: "CC-BY-SA-4.0", withExtension: "txt") != nil)
     }
 
     @Test func archiveAndRollover() throws {

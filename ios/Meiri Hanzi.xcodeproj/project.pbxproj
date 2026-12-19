@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		01214D8586B1031E37161BFC /* StrokeBook.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0B5A561E01E5E8016C8BEE /* StrokeBook.swift */; };
+		05393A30292F1E522C0156E5 /* batches.json in Resources */ = {isa = PBXBuildFile; fileRef = F97900B89155C9434563FED8 /* batches.json */; };
 		07B3E44ECF2FC33D3AB09EE2 /* LessonCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = D47685CF1A8FDD9EEB9B517D /* LessonCheck.swift */; };
 		18AF6A6E443DCB4583A4EB4E /* catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = 0F4A8086AB852D52B45CE162 /* catalog.json */; };
 		1E6B0E0FAEFF5C855614D26D /* DailyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E14DBB0EB00F452E600DB79 /* DailyWidget.swift */; };
@@ -19,6 +20,7 @@
 		55E775E8148724A705DAB3C6 /* strokes.json in Resources */ = {isa = PBXBuildFile; fileRef = A5B68997139570FF324DC367 /* strokes.json */; };
 		5720AF901DE54CD4EBF07B64 /* EverydayCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2572CFC1C1064516F77B61CA /* EverydayCatalogTests.swift */; };
 		5ED4223A40384201DA2EFE24 /* MeiriHanziApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C8F133DF8BC9794BE3803F /* MeiriHanziApp.swift */; };
+		6293B728E172423492CC0F4D /* CC-BY-SA-4.0.txt in Resources */ = {isa = PBXBuildFile; fileRef = 51030336C3D2F417E1589D68 /* CC-BY-SA-4.0.txt */; };
 		6F091D40F3F8D41295D1B473 /* curation.json in Resources */ = {isa = PBXBuildFile; fileRef = 012A13871AE8142E1DD88900 /* curation.json */; };
 		6F8C416CE9F0BBE328022513 /* ARPHICPL.TXT in Resources */ = {isa = PBXBuildFile; fileRef = B92443C35372A9FA0672D4BC /* ARPHICPL.TXT */; };
 		727232983571659FC01D8C6B /* StrokePlayback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99F542A08EB0BA0624CA5E59 /* StrokePlayback.swift */; };
@@ -28,6 +30,7 @@
 		86518AE6E8988470F99C1574 /* LessonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD8D92E889A7F6B9A2566D48 /* LessonTests.swift */; };
 		94E8F6E650C8EA1CD23DE2B8 /* HSKCollectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9233C4AE42FA622B539972FE /* HSKCollectionTests.swift */; };
 		A9E7CD5AAFAA9968E19887A8 /* ReadingSpeechTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2F3737A545B66A699A45B8A /* ReadingSpeechTests.swift */; };
+		AEB3AC4EEE55C6792D85CEB0 /* ExampleBatchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 983274EA4B4384B7089FD4A8 /* ExampleBatchTests.swift */; };
 		B9146C8853B94524BF0DF128 /* levels.json in Resources */ = {isa = PBXBuildFile; fileRef = C20E3F4DADD3C98D91DAEA3E /* levels.json */; };
 		BBA4166992E4EED1945AAECC /* StrokeBookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6476B409329C8531A6915AF /* StrokeBookTests.swift */; };
 		C2B4CF96DE2ABA53ACA4AA06 /* hsk-catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = 6921AADC97D37ABCF6F352D2 /* hsk-catalog.json */; };
@@ -91,9 +94,11 @@
 		47616941238EC105DDB273C0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4F0357501EE042048890D60E /* ScheduleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleTests.swift; sourceTree = "<group>"; };
 		4F71ACCC705D2D41AFB2EA7F /* schedules.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = schedules.json; sourceTree = "<group>"; };
+		51030336C3D2F417E1589D68 /* CC-BY-SA-4.0.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "CC-BY-SA-4.0.txt"; sourceTree = "<group>"; };
 		5698E00A48B88F44FD2F46A6 /* MeiriHanziTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MeiriHanziTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6921AADC97D37ABCF6F352D2 /* hsk-catalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "hsk-catalog.json"; sourceTree = "<group>"; };
 		9233C4AE42FA622B539972FE /* HSKCollectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HSKCollectionTests.swift; sourceTree = "<group>"; };
+		983274EA4B4384B7089FD4A8 /* ExampleBatchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExampleBatchTests.swift; sourceTree = "<group>"; };
 		99F542A08EB0BA0624CA5E59 /* StrokePlayback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokePlayback.swift; sourceTree = "<group>"; };
 		9F5A0408B49CC3B1E2A4B292 /* DailyLesson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyLesson.swift; sourceTree = "<group>"; };
 		A5B68997139570FF324DC367 /* strokes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = strokes.json; sourceTree = "<group>"; };
@@ -112,6 +117,7 @@
 		DE7E26E807007522C3303CBD /* Meiri Hanzi.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "Meiri Hanzi.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		E2F3737A545B66A699A45B8A /* ReadingSpeechTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingSpeechTests.swift; sourceTree = "<group>"; };
 		EC0776A797BF92980BCE1BF1 /* StrokeReveal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokeReveal.swift; sourceTree = "<group>"; };
+		F97900B89155C9434563FED8 /* batches.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = batches.json; sourceTree = "<group>"; };
 		FBF229433383CC5E93D1FEF2 /* StrokeControlsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokeControlsTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -120,6 +126,7 @@
 			isa = PBXGroup;
 			children = (
 				A5E5B11DF2D5E253A30566E2 /* everyday */,
+				92857B7C576EA958DD34FF34 /* examples */,
 				8CC239790DC56BEDD083D7A0 /* hsk */,
 			);
 			path = data;
@@ -195,6 +202,14 @@
 			);
 			sourceTree = "<group>";
 		};
+		92857B7C576EA958DD34FF34 /* examples */ = {
+			isa = PBXGroup;
+			children = (
+				F97900B89155C9434563FED8 /* batches.json */,
+			);
+			path = examples;
+			sourceTree = "<group>";
+		};
 		A5E5B11DF2D5E253A30566E2 /* everyday */ = {
 			isa = PBXGroup;
 			children = (
@@ -208,6 +223,7 @@
 			isa = PBXGroup;
 			children = (
 				2572CFC1C1064516F77B61CA /* EverydayCatalogTests.swift */,
+				983274EA4B4384B7089FD4A8 /* ExampleBatchTests.swift */,
 				9233C4AE42FA622B539972FE /* HSKCollectionTests.swift */,
 				D47685CF1A8FDD9EEB9B517D /* LessonCheck.swift */,
 				CD8D92E889A7F6B9A2566D48 /* LessonTests.swift */,
@@ -224,6 +240,7 @@
 			children = (
 				B92443C35372A9FA0672D4BC /* ARPHICPL.TXT */,
 				47616941238EC105DDB273C0 /* Assets.xcassets */,
+				51030336C3D2F417E1589D68 /* CC-BY-SA-4.0.txt */,
 				AFC39C77C8D1E0B786BD99C5 /* Info.plist */,
 				27CBF07F263E7FF51E806FA8 /* LessonView.swift */,
 				B5C8F133DF8BC9794BE3803F /* MeiriHanziApp.swift */,
@@ -364,6 +381,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				05393A30292F1E522C0156E5 /* batches.json in Resources */,
 				18AF6A6E443DCB4583A4EB4E /* catalog.json in Resources */,
 				6F091D40F3F8D41295D1B473 /* curation.json in Resources */,
 				C2B4CF96DE2ABA53ACA4AA06 /* hsk-catalog.json in Resources */,
@@ -377,6 +395,7 @@
 			files = (
 				6F8C416CE9F0BBE328022513 /* ARPHICPL.TXT in Resources */,
 				C69296F99AEBEDE9479CCDB6 /* Assets.xcassets in Resources */,
+				6293B728E172423492CC0F4D /* CC-BY-SA-4.0.txt in Resources */,
 				3E437DEC0C174029EB700366 /* lessons.json in Resources */,
 				3575792000C7106EF19D7F29 /* schedules.json in Resources */,
 				F9E951ACF66C0E8C57AC1025 /* strokes.json in Resources */,
@@ -409,6 +428,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5720AF901DE54CD4EBF07B64 /* EverydayCatalogTests.swift in Sources */,
+				AEB3AC4EEE55C6792D85CEB0 /* ExampleBatchTests.swift in Sources */,
 				94E8F6E650C8EA1CD23DE2B8 /* HSKCollectionTests.swift in Sources */,
 				07B3E44ECF2FC33D3AB09EE2 /* LessonCheck.swift in Sources */,
 				86518AE6E8988470F99C1574 /* LessonTests.swift in Sources */,

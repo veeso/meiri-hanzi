@@ -64,6 +64,8 @@ targets:
         buildPhase: resources
       - path: ../data/hsk/hsk-catalog.json
         buildPhase: resources
+      - path: ../data/examples/batches.json
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.veeso.meirihanzi.tests

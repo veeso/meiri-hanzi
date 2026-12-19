@@ -32,15 +32,20 @@ strokes:
 everyday *args:
   uv run --no-project --with wordfreq==3.1.1 python3 -m tools.everyday {{ args }}
 
-# Build or check the HSK 3.0 collections (select or check).
+# Build or check the HSK 3.0 collections (select, candidates or check).
 [group('build')]
 hsk *args:
-  python3 -m tools.hsk {{ args }}
+  uv run --no-project --with wordfreq==3.1.1 python3 -m tools.hsk {{ args }}
 
 # Build or check the daily orders and the bundled catalog (build or check).
 [group('build')]
 schedule *args:
   python3 -m tools.schedule {{ args }}
+
+# Plan, pre-fill or check the common words and example sentences (batches, draft or check).
+[group('build')]
+examples *args:
+  python3 -m tools.examples {{ args }}
 
 [group('build')]
 build: build_ios

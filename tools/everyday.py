@@ -363,23 +363,16 @@ def run_check(args: argparse.Namespace) -> None:
         sys.exit(1)
 
 
-def run_candidates(args: argparse.Namespace) -> None:
-    import gzip
-
-    import wordfreq
-
-    data = Path(args.cedict).read_bytes()
-    if hashlib.sha256(data).hexdigest() != CEDICT_SHA256:
-        raise ValueError("Unexpected CC-CEDICT digest")
-    date, entries = parse_cedict(gzip.decompress(data).decode("utf-8").splitlines())
-    if date != CEDICT_DATE:
-        raise ValueError(f"Unexpected CC-CEDICT date {date}")
-    word_freqs = wordfreq.get_frequency_dict("zh", "large")
-    selection = _read_json(DATA / "selection.json")["characters"]
-    characters = {}
-    for entry in selection:
-        words = candidate_words(entry["character"], entries, word_freqs)
-        characters[entry["character"]] = (
+def build_candidates(
+    characters: Iterable[str],
+    entries: list[tuple[str, str, list[str]]],
+    word_freqs: dict[str, float],
+) -> dict[str, dict]:
+    """Candidate words per character, or a recorded gap when none is common."""
+    built = {}
+    for character in characters:
+        words = candidate_words(character, entries, word_freqs)
+        built[character] = (
             {"words": words}
             if words
             else {
@@ -387,7 +380,24 @@ def run_candidates(args: argparse.Namespace) -> None:
                 "gap": "no CC-CEDICT word with frequency of at least one per million",
             }
         )
-    _write_json(DATA / "candidates.json", {
+    return built
+
+
+def write_candidates(path: Path, characters: Iterable[str], cedict: str) -> None:
+    """Write candidate words for `characters` from the pinned CC-CEDICT file."""
+    import gzip
+
+    import wordfreq
+
+    data = Path(cedict).read_bytes()
+    if hashlib.sha256(data).hexdigest() != CEDICT_SHA256:
+        raise ValueError("Unexpected CC-CEDICT digest")
+    date, entries = parse_cedict(gzip.decompress(data).decode("utf-8").splitlines())
+    if date != CEDICT_DATE:
+        raise ValueError(f"Unexpected CC-CEDICT date {date}")
+    word_freqs = wordfreq.get_frequency_dict("zh", "large")
+    built = build_candidates(characters, entries, word_freqs)
+    _write_json(path, {
         "notice": (
             "Adapted from CC-CEDICT (CC BY-SA 4.0), ranked with wordfreq 3.1.1 "
             "data (CC BY-SA 4.0). Unreviewed candidates for #10. See NOTICE.md."
@@ -398,10 +408,15 @@ def run_candidates(args: argparse.Namespace) -> None:
             "sha256": CEDICT_SHA256,
             "license": "CC BY-SA 4.0",
         },
-        "characters": characters,
+        "characters": built,
     })
-    gaps = sum(1 for value in characters.values() if "gap" in value)
-    print(f"Wrote candidates for {len(characters)} characters, {gaps} gaps")
+    gaps = sum(1 for value in built.values() if "gap" in value)
+    print(f"Wrote candidates for {len(built)} characters, {gaps} gaps")
+
+
+def run_candidates(args: argparse.Namespace) -> None:
+    selection = _read_json(DATA / "selection.json")["characters"]
+    write_candidates(DATA / "candidates.json", [e["character"] for e in selection], args.cedict)
 
 
 def main(argv: list[str] | None = None) -> None:

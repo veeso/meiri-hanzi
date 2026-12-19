@@ -58,6 +58,8 @@ The collections use the syllabus's official recognition character list
 | `ofou/hsk`      | release `data-2026-11`        | Machine-readable levels |
 | Unihan          | 17.0.0                        | Draft readings          |
 | Make Me a Hanzi | revision `bddc96d`            | Stroke coverage check   |
+| CC-CEDICT       | 2026-12-19T04:38:49Z          | Candidate words         |
+| wordfreq        | 3.1.1, `zh`, `large`          | Word frequency          |
 
 The official list is at <https://www.chinesetest.cn/syllabus>. The tool reads
 `characters.csv` from the `ofou/hsk` release, an MIT-licensed mirror of that
@@ -79,6 +81,8 @@ live in `tools/everyday.py` and `tools/strokes.py`.
   `data/hsk/LICENSE-ofou-hsk.txt`.
 - Unihan is under the Unicode License v3, kept unmodified in
   `data/everyday/LICENSE-Unicode.txt`.
+- CC-CEDICT and wordfreq data are CC BY-SA 4.0. `candidates.json` is adapted
+  from them and shared under the same terms. It is not bundled in the app.
 
 ## Files
 
@@ -86,6 +90,7 @@ live in `tools/everyday.py` and `tools/strokes.py`.
 | ---------------------- | ------------------------------------------ |
 | `levels.json`          | Source record and the seven level strings  |
 | `hsk-catalog.json`     | Lessons for HSK characters not in Everyday |
+| `candidates.json`      | Candidate words per character, or gap      |
 | `LICENSE-ofou-hsk.txt` | The mirror's MIT license                   |
 
 The unit-test target bundles the first two. The app does not.
@@ -99,14 +104,17 @@ The unit-test target bundles the first two. The app does not.
   as 郑 and 曰, are HSK 7–9 characters. Their meanings gloss the modern sense
   found in common words, and none uses "surname".
 - 嗯 is an interjection read ǹg in the syllabus, not ēn.
-- The lessons have no candidate words yet. That is [#10][10].
-- Each lesson has one primary reading. Alternative readings belong to [#1][1]
-  and [#10][10].
+- The words and example sentences were drafted with AI and await language
+  review in [#1][1]. See [Words and sentences](examples.md).
+- Each lesson has one primary reading. Alternative readings were added where
+  a common word needs one, as [Words and sentences](examples.md) records.
+  Further ones belong to [#1][1].
 
 ## Regenerate
 
 ```sh
 just hsk select
+just hsk candidates path/to/cedict_1_0_ts_utf-8_mdbg.txt.gz
 just hsk check
 ```
 
@@ -118,6 +126,5 @@ and stroke coverage.
 [3]: https://github.com/veeso-dev/meiri-hanzi/issues/3
 [7]: https://github.com/veeso-dev/meiri-hanzi/issues/7
 [9]: https://github.com/veeso-dev/meiri-hanzi/issues/9
-[10]: https://github.com/veeso-dev/meiri-hanzi/issues/10
 [14]: https://github.com/veeso-dev/meiri-hanzi/issues/14
 [26]: https://github.com/veeso-dev/meiri-hanzi/issues/26

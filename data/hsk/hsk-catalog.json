@@ -10,7 +10,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "丙烷",
+        "pinyin": "bǐngwán",
+        "english": "propane"
+      },
+      {
+        "chinese": "丙酮",
+        "pinyin": "bǐngtóng",
+        "english": "acetone"
+      }
+    ],
+    "sentence": {
+      "chinese": "我家住在丙栋。",
+      "pinyin": "Wǒ jiā zhù zài bǐng dòng.",
+      "english": "I live in Building C."
+    }
   },
   {
     "character": "侃",
@@ -23,7 +39,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "调侃",
+        "pinyin": "tiáokǎn",
+        "english": "to tease"
+      },
+      {
+        "chinese": "侃大山",
+        "pinyin": "kǎndàshān",
+        "english": "to chat idly"
+      },
+      {
+        "chinese": "侃价",
+        "pinyin": "kǎnjià",
+        "english": "to bargain"
+      }
+    ],
+    "sentence": {
+      "chinese": "邻居们坐在门口侃大山，聊得很开心。",
+      "pinyin": "Línjūmen zuò zài ménkǒu kǎn dàshān, liáo de hěn kāixīn.",
+      "english": "The neighbors sat at the door chatting away and having a good time."
+    }
   },
   {
     "character": "侥",
@@ -36,7 +73,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "侥幸",
+        "pinyin": "jiǎoxìng",
+        "english": "lucky by chance"
+      },
+      {
+        "chinese": "侥幸心理",
+        "pinyin": "jiǎoxìngxīnlǐ",
+        "english": "hoping to get lucky"
+      }
+    ],
+    "sentence": {
+      "chinese": "你不能总靠侥幸过关。",
+      "pinyin": "Nǐ bù néng zǒng kào jiǎoxìng guòguān.",
+      "english": "You can't always rely on luck to get through."
+    }
   },
   {
     "character": "倔",
@@ -49,7 +102,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "倔强",
+        "pinyin": "juéjiàng",
+        "english": "stubborn"
+      }
+    ],
+    "sentence": {
+      "chinese": "弟弟很倔强，不肯认错。",
+      "pinyin": "Dìdi hěn juéjiàng, bù kěn rèncuò.",
+      "english": "My younger brother is stubborn and refuses to admit his mistake."
+    }
   },
   {
     "character": "僻",
@@ -62,7 +126,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "偏僻",
+        "pinyin": "piānpì",
+        "english": "remote"
+      },
+      {
+        "chinese": "孤僻",
+        "pinyin": "gūpì",
+        "english": "withdrawn and unsociable"
+      },
+      {
+        "chinese": "僻静",
+        "pinyin": "pìjìng",
+        "english": "quiet and secluded"
+      }
+    ],
+    "sentence": {
+      "chinese": "那个小村子很偏僻，坐车要三个小时。",
+      "pinyin": "Nàge xiǎo cūnzi hěn piānpì, zuò chē yào sān ge xiǎoshí.",
+      "english": "That little village is remote, and it takes three hours by car."
+    }
   },
   {
     "character": "兀",
@@ -75,7 +160,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "突兀",
+        "pinyin": "tūwù",
+        "english": "abrupt and sticking out"
+      },
+      {
+        "chinese": "兀立",
+        "pinyin": "wùlì",
+        "english": "to stand upright"
+      }
+    ],
+    "sentence": {
+      "chinese": "田野里有一座突兀的高楼。",
+      "pinyin": "Tiányě lǐ yǒu yī zuò tūwù de gāolóu.",
+      "english": "There is an oddly out-of-place tall building in the fields."
+    }
   },
   {
     "character": "兢",
@@ -88,7 +189,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "兢兢业业",
+        "pinyin": "jīngjīngyèyè",
+        "english": "conscientious"
+      },
+      {
+        "chinese": "战战兢兢",
+        "pinyin": "zhànzhànjīngjīng",
+        "english": "trembling with fear"
+      }
+    ],
+    "sentence": {
+      "chinese": "他兢兢业业地工作了三十年。",
+      "pinyin": "Tā jīngjīngyèyè de gōngzuò le sānshí nián.",
+      "english": "He worked conscientiously for thirty years."
+    }
   },
   {
     "character": "兹",
@@ -101,7 +218,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "赫兹",
+        "pinyin": "hèzī",
+        "english": "hertz"
+      },
+      {
+        "chinese": "华尔兹",
+        "pinyin": "huá'ěrzī",
+        "english": "waltz"
+      }
+    ],
+    "sentence": {
+      "chinese": "她很喜欢跳华尔兹。",
+      "pinyin": "Tā hěn xǐhuan tiào huá'ěrzī.",
+      "english": "She loves dancing the waltz."
+    }
   },
   {
     "character": "冗",
@@ -114,7 +247,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "冗长",
+        "pinyin": "rǒngcháng",
+        "english": "long and tedious"
+      },
+      {
+        "chinese": "冗员",
+        "pinyin": "rǒngyuán",
+        "english": "excess staff"
+      },
+      {
+        "chinese": "冗余",
+        "pinyin": "rǒngyú",
+        "english": "redundancy"
+      }
+    ],
+    "sentence": {
+      "chinese": "这个会议太冗长了，大家都累了。",
+      "pinyin": "Zhège huìyì tài rǒngcháng le, dàjiā dōu lèi le.",
+      "english": "This meeting is too long and tedious, and everyone is tired."
+    }
   },
   {
     "character": "凋",
@@ -127,7 +281,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "凋谢",
+        "pinyin": "diāoxiè",
+        "english": "to wither"
+      },
+      {
+        "chinese": "凋零",
+        "pinyin": "diāolíng",
+        "english": "to wither and fall"
+      },
+      {
+        "chinese": "凋落",
+        "pinyin": "diāoluò",
+        "english": "to fall off withered"
+      }
+    ],
+    "sentence": {
+      "chinese": "天气太冷，花都凋谢了。",
+      "pinyin": "Tiānqì tài lěng, huā dōu diāoxiè le.",
+      "english": "The weather is too cold, and the flowers have all withered."
+    }
   },
   {
     "character": "刁",
@@ -140,7 +315,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "刁难",
+        "pinyin": "diāonàn",
+        "english": "to make things difficult for"
+      },
+      {
+        "chinese": "刁钻",
+        "pinyin": "diāozuān",
+        "english": "crafty"
+      },
+      {
+        "chinese": "刁蛮",
+        "pinyin": "diāomán",
+        "english": "willful and unruly"
+      }
+    ],
+    "sentence": {
+      "chinese": "别故意刁难他，他才刚来。",
+      "pinyin": "Bié gùyì diāonàn tā, tā cái gāng lái.",
+      "english": "Don't deliberately make things hard for him, because he has only just arrived."
+    }
   },
   {
     "character": "刨",
@@ -153,7 +349,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "刨根问底",
+        "pinyin": "páogēnwèndǐ",
+        "english": "to get to the bottom of it"
+      },
+      {
+        "chinese": "刨根",
+        "pinyin": "páogēn",
+        "english": "to dig to the root"
+      }
+    ],
+    "sentence": {
+      "chinese": "小狗在院子里刨土。",
+      "pinyin": "Xiǎogǒu zài yuànzi lǐ páo tǔ.",
+      "english": "The puppy is digging at the soil in the yard."
+    }
   },
   {
     "character": "勺",
@@ -166,7 +378,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "勺子",
+        "pinyin": "sháozi",
+        "english": "spoon"
+      },
+      {
+        "chinese": "汤勺",
+        "pinyin": "tāngsháo",
+        "english": "soup ladle"
+      },
+      {
+        "chinese": "后脑勺",
+        "pinyin": "hòunǎosháo",
+        "english": "back of the head"
+      }
+    ],
+    "sentence": {
+      "chinese": "请给我一把勺子，我要喝汤。",
+      "pinyin": "Qǐng gěi wǒ yī bǎ sháozi, wǒ yào hē tāng.",
+      "english": "Please give me a spoon, because I want to have soup."
+    }
   },
   {
     "character": "卉",
@@ -178,7 +411,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "花卉",
+        "pinyin": "huāhuì",
+        "english": "flowers and plants"
+      }
+    ],
+    "sentence": {
+      "chinese": "公园里种了很多花卉。",
+      "pinyin": "Gōngyuán lǐ zhòng le hěn duō huāhuì.",
+      "english": "The park is planted with many flowers."
+    }
   },
   {
     "character": "卤",
@@ -191,7 +435,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "卤肉",
+        "pinyin": "lǔròu",
+        "english": "braised meat"
+      },
+      {
+        "chinese": "卤蛋",
+        "pinyin": "lǔdàn",
+        "english": "braised egg"
+      },
+      {
+        "chinese": "卤味",
+        "pinyin": "lǔwèi",
+        "english": "braised food"
+      }
+    ],
+    "sentence": {
+      "chinese": "妈妈做的卤肉特别好吃。",
+      "pinyin": "Māma zuò de lǔròu tèbié hǎochī.",
+      "english": "The braised meat my mother makes is especially delicious."
+    }
   },
   {
     "character": "厄",
@@ -204,7 +469,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "厄运",
+        "pinyin": "èyùn",
+        "english": "bad luck"
+      },
+      {
+        "chinese": "灾厄",
+        "pinyin": "zāi'è",
+        "english": "disaster"
+      },
+      {
+        "chinese": "厄尔尼诺",
+        "pinyin": "è'ěrnínuò",
+        "english": "a warm-ocean climate event"
+      }
+    ],
+    "sentence": {
+      "chinese": "他一直在努力，想摆脱厄运。",
+      "pinyin": "Tā yīzhí zài nǔlì, xiǎng bǎituō èyùn.",
+      "english": "He keeps working hard, hoping to escape his bad luck."
+    }
   },
   {
     "character": "叼",
@@ -216,7 +502,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "叼盘",
+        "pinyin": "diāopán",
+        "english": "to hold a frisbee in the mouth"
+      },
+      {
+        "chinese": "叼走",
+        "pinyin": "diāozǒu",
+        "english": "to carry off in the mouth"
+      }
+    ],
+    "sentence": {
+      "chinese": "小猫叼着一条小鱼跑了。",
+      "pinyin": "Xiǎomāo diāozhe yī tiáo xiǎoyú pǎo le.",
+      "english": "The kitten ran off with a little fish in its mouth."
+    }
   },
   {
     "character": "吏",
@@ -228,7 +530,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "官吏",
+        "pinyin": "guānlì",
+        "english": "official"
+      },
+      {
+        "chinese": "狱吏",
+        "pinyin": "yùlì",
+        "english": "prison guard"
+      },
+      {
+        "chinese": "吏治",
+        "pinyin": "lìzhì",
+        "english": "official administration"
+      }
+    ],
+    "sentence": {
+      "chinese": "古代的官吏要先通过考试。",
+      "pinyin": "Gǔdài de guānlì yào xiān tōngguò kǎoshì.",
+      "english": "In ancient times, officials first had to pass exams."
+    }
   },
   {
     "character": "吝",
@@ -241,7 +564,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "吝啬",
+        "pinyin": "lìnsè",
+        "english": "stingy"
+      },
+      {
+        "chinese": "吝惜",
+        "pinyin": "lìnxī",
+        "english": "to be sparing with"
+      },
+      {
+        "chinese": "吝啬鬼",
+        "pinyin": "lìnsèguǐ",
+        "english": "miser"
+      }
+    ],
+    "sentence": {
+      "chinese": "他对朋友一点也不吝啬。",
+      "pinyin": "Tā duì péngyou yīdiǎn yě bù lìnsè.",
+      "english": "He is not stingy at all with his friends."
+    }
   },
   {
     "character": "吭",
@@ -253,7 +597,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "吭声",
+        "pinyin": "kēngshēng",
+        "english": "to say a word"
+      },
+      {
+        "chinese": "一声不吭",
+        "pinyin": "yīshēngbùkēng",
+        "english": "to not say a word"
+      },
+      {
+        "chinese": "吭气",
+        "pinyin": "kēngqì",
+        "english": "to utter a sound"
+      }
+    ],
+    "sentence": {
+      "chinese": "他生气了，一直不吭声。",
+      "pinyin": "Tā shēngqì le, yīzhí bù kēngshēng.",
+      "english": "He got angry and has not said a word."
+    }
   },
   {
     "character": "咀",
@@ -266,7 +631,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "咀嚼",
+        "pinyin": "jǔjué",
+        "english": "to chew"
+      },
+      {
+        "chinese": "咀嚼肌",
+        "pinyin": "jǔjuéjī",
+        "english": "chewing muscle"
+      }
+    ],
+    "sentence": {
+      "chinese": "吃东西要慢慢咀嚼。",
+      "pinyin": "Chī dōngxi yào mànmàn jǔjué.",
+      "english": "You should chew your food slowly."
+    }
   },
   {
     "character": "哽",
@@ -279,7 +660,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "哽咽",
+        "pinyin": "gěngyè",
+        "english": "to choke with sobs"
+      },
+      {
+        "chinese": "哽噎",
+        "pinyin": "gěngyē",
+        "english": "to choke on food"
+      }
+    ],
+    "sentence": {
+      "chinese": "她说着说着，声音哽咽了。",
+      "pinyin": "Tā shuōzhe shuōzhe, shēngyīn gěngyè le.",
+      "english": "As she spoke, her voice choked up."
+    }
   },
   {
     "character": "唆",
@@ -291,7 +688,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "啰唆",
+        "pinyin": "luōsuo",
+        "english": "long-winded"
+      },
+      {
+        "chinese": "挑唆",
+        "pinyin": "tiǎosuō",
+        "english": "to stir up trouble"
+      },
+      {
+        "chinese": "教唆",
+        "pinyin": "jiàosuō",
+        "english": "to incite"
+      }
+    ],
+    "sentence": {
+      "chinese": "爸爸说话有点啰唆，但是很关心我。",
+      "pinyin": "Bàba shuōhuà yǒudiǎn luōsuo, dànshì hěn guānxīn wǒ.",
+      "english": "Dad is a bit long-winded, but he cares about me a lot."
+    }
   },
   {
     "character": "唠",
@@ -304,7 +722,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "唠叨",
+        "pinyin": "láodao",
+        "english": "to nag"
+      },
+      {
+        "chinese": "唠唠叨叨",
+        "pinyin": "láolaodāodāo",
+        "english": "to chatter on"
+      }
+    ],
+    "sentence": {
+      "chinese": "妈妈总是唠叨，要我早点睡觉。",
+      "pinyin": "Māma zǒngshì láodao, yào wǒ zǎodiǎn shuìjiào.",
+      "english": "Mom is always nagging me to go to bed early."
+    }
   },
   {
     "character": "唾",
@@ -317,7 +751,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "唾液",
+        "pinyin": "tuòyè",
+        "english": "saliva"
+      },
+      {
+        "chinese": "唾沫",
+        "pinyin": "tuòmo",
+        "english": "spittle"
+      },
+      {
+        "chinese": "唾手可得",
+        "pinyin": "tuòshǒukědé",
+        "english": "easily obtained"
+      }
+    ],
+    "sentence": {
+      "chinese": "他咽了一口唾沫。",
+      "pinyin": "Tā yàn le yī kǒu tuòmo.",
+      "english": "He swallowed."
+    }
   },
   {
     "character": "啃",
@@ -329,7 +784,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "啃书",
+        "pinyin": "kěnshū",
+        "english": "to study hard"
+      },
+      {
+        "chinese": "啃老",
+        "pinyin": "kěnlǎo",
+        "english": "to live off one's parents"
+      },
+      {
+        "chinese": "啃老族",
+        "pinyin": "kěnlǎozú",
+        "english": "adults who live off their parents"
+      }
+    ],
+    "sentence": {
+      "chinese": "弟弟一边看电视，一边啃苹果。",
+      "pinyin": "Dìdi yībiān kàn diànshì, yībiān kěn píngguǒ.",
+      "english": "My little brother is watching TV and munching an apple."
+    }
   },
   {
     "character": "啬",
@@ -342,7 +818,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "吝啬",
+        "pinyin": "lìnsè",
+        "english": "stingy"
+      },
+      {
+        "chinese": "吝啬鬼",
+        "pinyin": "lìnsèguǐ",
+        "english": "miser"
+      }
+    ],
+    "sentence": {
+      "chinese": "他很吝啬，从来不请朋友吃饭。",
+      "pinyin": "Tā hěn lìnsè, cónglái bù qǐng péngyou chīfàn.",
+      "english": "He is stingy and never treats his friends to a meal."
+    }
   },
   {
     "character": "嗦",
@@ -354,7 +846,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "哆嗦",
+        "pinyin": "duōsuo",
+        "english": "to tremble"
+      },
+      {
+        "chinese": "打哆嗦",
+        "pinyin": "dǎduōsuo",
+        "english": "to shiver"
+      },
+      {
+        "chinese": "啰嗦",
+        "pinyin": "luōsuo",
+        "english": "long-winded"
+      }
+    ],
+    "sentence": {
+      "chinese": "冬天的早上，他冻得直哆嗦。",
+      "pinyin": "Dōngtiān de zǎoshang, tā dòng de zhí duōsuo.",
+      "english": "On winter mornings, he shivers from the cold."
+    }
   },
   {
     "character": "嗯",
@@ -367,7 +880,12 @@
         ]
       }
     ],
-    "words": []
+    "words": [],
+    "sentence": {
+      "chinese": "嗯，我知道了。",
+      "pinyin": "Ǹg, wǒ zhīdào le.",
+      "english": "Mm, I understand."
+    }
   },
   {
     "character": "嘀",
@@ -380,7 +898,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "嘀咕",
+        "pinyin": "dígu",
+        "english": "to mutter"
+      },
+      {
+        "chinese": "犯嘀咕",
+        "pinyin": "fàndígu",
+        "english": "to have doubts"
+      }
+    ],
+    "sentence": {
+      "chinese": "同学们在教室里小声嘀咕。",
+      "pinyin": "Tóngxuémen zài jiàoshì lǐ xiǎoshēng dígu.",
+      "english": "The classmates are muttering quietly in the classroom."
+    }
   },
   {
     "character": "嘈",
@@ -392,7 +926,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "嘈杂",
+        "pinyin": "cáozá",
+        "english": "noisy"
+      },
+      {
+        "chinese": "嘈杂声",
+        "pinyin": "cáozáshēng",
+        "english": "noise"
+      }
+    ],
+    "sentence": {
+      "chinese": "街上太嘈杂了，我听不清。",
+      "pinyin": "Jiē shàng tài cáozá le, wǒ tīng bù qīng.",
+      "english": "The street is so noisy that I can't hear clearly."
+    }
   },
   {
     "character": "嚏",
@@ -404,7 +954,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "打喷嚏",
+        "pinyin": "dǎpēntì",
+        "english": "to sneeze"
+      },
+      {
+        "chinese": "喷嚏",
+        "pinyin": "pēntì",
+        "english": "sneeze"
+      }
+    ],
+    "sentence": {
+      "chinese": "我感冒了，一直打喷嚏。",
+      "pinyin": "Wǒ gǎnmào le, yīzhí dǎ pēntì.",
+      "english": "I have a cold and keep sneezing."
+    }
   },
   {
     "character": "嚷",
@@ -417,7 +983,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "叫嚷",
+        "pinyin": "jiàorǎng",
+        "english": "to shout"
+      },
+      {
+        "chinese": "吵嚷",
+        "pinyin": "chǎorǎng",
+        "english": "to make a racket"
+      }
+    ],
+    "sentence": {
+      "chinese": "邻居在楼下叫嚷，吵得我睡不着。",
+      "pinyin": "Línjū zài lóuxià jiàorǎng, chǎo de wǒ shuì bù zháo.",
+      "english": "The neighbor is shouting downstairs, and it's so loud that I can't sleep."
+    }
   },
   {
     "character": "囱",
@@ -429,7 +1011,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "烟囱",
+        "pinyin": "yāncōng",
+        "english": "chimney"
+      }
+    ],
+    "sentence": {
+      "chinese": "烟囱里冒出了白烟。",
+      "pinyin": "Yāncōng lǐ màochū le bái yān.",
+      "english": "White smoke is coming out of the chimney."
+    }
   },
   {
     "character": "坷",
@@ -441,7 +1034,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "坎坷",
+        "pinyin": "kǎnkě",
+        "english": "bumpy"
+      },
+      {
+        "chinese": "坎坷不平",
+        "pinyin": "kǎnkěbùpíng",
+        "english": "bumpy and uneven"
+      }
+    ],
+    "sentence": {
+      "chinese": "这条山路很坎坷，开车要小心。",
+      "pinyin": "Zhè tiáo shānlù hěn kǎnkě, kāichē yào xiǎoxīn.",
+      "english": "This mountain road is bumpy, so drive carefully."
+    }
   },
   {
     "character": "夯",
@@ -454,7 +1063,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "夯实",
+        "pinyin": "hāngshí",
+        "english": "to tamp down"
+      },
+      {
+        "chinese": "夯土",
+        "pinyin": "hāngtǔ",
+        "english": "rammed earth"
+      },
+      {
+        "chinese": "打夯",
+        "pinyin": "dǎhāng",
+        "english": "to ram the ground"
+      }
+    ],
+    "sentence": {
+      "chinese": "工人们正在夯实地基。",
+      "pinyin": "Gōngrénmen zhèngzài hāngshí dìjī.",
+      "english": "The workers are tamping down the foundation."
+    }
   },
   {
     "character": "奚",
@@ -466,7 +1096,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "奚落",
+        "pinyin": "xīluò",
+        "english": "to taunt"
+      }
+    ],
+    "sentence": {
+      "chinese": "同学们不该奚落别人。",
+      "pinyin": "Tóngxuémen bù gāi xīluò biérén.",
+      "english": "Classmates should not taunt others."
+    }
   },
   {
     "character": "媲",
@@ -479,7 +1120,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "媲美",
+        "pinyin": "pìměi",
+        "english": "to rival"
+      }
+    ],
+    "sentence": {
+      "chinese": "这家店的面条可以媲美大饭店。",
+      "pinyin": "Zhè jiā diàn de miàntiáo kěyǐ pìměi dà fàndiàn.",
+      "english": "The noodles at this shop can rival those of a big restaurant."
+    }
   },
   {
     "character": "嬉",
@@ -492,7 +1144,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "嬉戏",
+        "pinyin": "xīxì",
+        "english": "to frolic"
+      },
+      {
+        "chinese": "嬉笑",
+        "pinyin": "xīxiào",
+        "english": "to laugh and play"
+      }
+    ],
+    "sentence": {
+      "chinese": "孩子们在河边嬉戏。",
+      "pinyin": "Háizimen zài hébiān xīxì.",
+      "english": "The children are frolicking by the river."
+    }
   },
   {
     "character": "孪",
@@ -504,7 +1172,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "孪生",
+        "pinyin": "luánshēng",
+        "english": "twin"
+      },
+      {
+        "chinese": "孪生兄弟",
+        "pinyin": "luánshēngxiōngdì",
+        "english": "twin brothers"
+      },
+      {
+        "chinese": "孪生姐妹",
+        "pinyin": "luánshēngjiěmèi",
+        "english": "twin sisters"
+      }
+    ],
+    "sentence": {
+      "chinese": "我的两个姐姐是孪生姐妹。",
+      "pinyin": "Wǒ de liǎng ge jiějie shì luánshēng jiěmèi.",
+      "english": "My two older sisters are twins."
+    }
   },
   {
     "character": "寐",
@@ -516,7 +1205,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "梦寐以求",
+        "pinyin": "mèngmèiyǐqiú",
+        "english": "to long for even in dreams"
+      },
+      {
+        "chinese": "假寐",
+        "pinyin": "jiǎmèi",
+        "english": "to doze"
+      }
+    ],
+    "sentence": {
+      "chinese": "这是我梦寐以求的工作。",
+      "pinyin": "Zhè shì wǒ mèngmèiyǐqiú de gōngzuò.",
+      "english": "This is the job I have dreamed of."
+    }
   },
   {
     "character": "寥",
@@ -529,7 +1234,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "寥寥无几",
+        "pinyin": "liáoliáowújǐ",
+        "english": "very few"
+      },
+      {
+        "chinese": "寥寥",
+        "pinyin": "liáoliáo",
+        "english": "very few"
+      },
+      {
+        "chinese": "寥寥可数",
+        "pinyin": "liáoliáokěshǔ",
+        "english": "few enough to count"
+      }
+    ],
+    "sentence": {
+      "chinese": "今天来上课的人寥寥无几。",
+      "pinyin": "Jīntiān lái shàngkè de rén liáoliáowújǐ.",
+      "english": "Very few people came to class today."
+    }
   },
   {
     "character": "屉",
@@ -542,7 +1268,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "抽屉",
+        "pinyin": "chōuti",
+        "english": "drawer"
+      },
+      {
+        "chinese": "笼屉",
+        "pinyin": "lóngtì",
+        "english": "steamer basket"
+      }
+    ],
+    "sentence": {
+      "chinese": "钥匙在书桌的抽屉里。",
+      "pinyin": "Yàoshi zài shūzhuō de chōuti lǐ.",
+      "english": "The key is in the desk drawer."
+    }
   },
   {
     "character": "屹",
@@ -554,7 +1296,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "屹立",
+        "pinyin": "yìlì",
+        "english": "to stand tall"
+      },
+      {
+        "chinese": "巍然屹立",
+        "pinyin": "wēirányìlì",
+        "english": "to stand tall and firm"
+      }
+    ],
+    "sentence": {
+      "chinese": "山顶上屹立着一座古塔。",
+      "pinyin": "Shāndǐng shàng yìlìzhe yī zuò gǔtǎ.",
+      "english": "An ancient tower stands tall on the mountaintop."
+    }
   },
   {
     "character": "岂",
@@ -567,7 +1325,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "岂止",
+        "pinyin": "qǐzhǐ",
+        "english": "not only"
+      },
+      {
+        "chinese": "岂有此理",
+        "pinyin": "qǐyǒucǐlǐ",
+        "english": "outrageous"
+      },
+      {
+        "chinese": "岂料",
+        "pinyin": "qǐliào",
+        "english": "who would have thought"
+      }
+    ],
+    "sentence": {
+      "chinese": "岂止是我，大家都想去海边玩。",
+      "pinyin": "Qǐzhǐ shì wǒ, dàjiā dōu xiǎng qù hǎibiān wán.",
+      "english": "It's not just me; everyone wants to go play at the beach."
+    }
   },
   {
     "character": "岔",
@@ -580,7 +1359,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "岔路",
+        "pinyin": "chàlù",
+        "english": "fork in the road"
+      },
+      {
+        "chinese": "岔开",
+        "pinyin": "chàkāi",
+        "english": "to branch off"
+      },
+      {
+        "chinese": "分岔",
+        "pinyin": "fēnchà",
+        "english": "to fork"
+      }
+    ],
+    "sentence": {
+      "chinese": "前面是岔路，我们该走哪边？",
+      "pinyin": "Qiánmiàn shì chàlù, wǒmen gāi zǒu nǎbiān?",
+      "english": "There is a fork in the road ahead. Which way should we go?"
+    }
   },
   {
     "character": "岖",
@@ -592,7 +1392,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "崎岖",
+        "pinyin": "qíqū",
+        "english": "rugged"
+      }
+    ],
+    "sentence": {
+      "chinese": "山路崎岖，走起来很累。",
+      "pinyin": "Shānlù qíqū, zǒu qǐlái hěn lèi.",
+      "english": "The mountain path is rugged and tiring to walk."
+    }
   },
   {
     "character": "峙",
@@ -605,7 +1416,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "对峙",
+        "pinyin": "duìzhì",
+        "english": "to stand in opposition"
+      }
+    ],
+    "sentence": {
+      "chinese": "两座高山隔着河水对峙。",
+      "pinyin": "Liǎng zuò gāoshān gézhe héshuǐ duìzhì.",
+      "english": "Two tall mountains face each other across the river."
+    }
   },
   {
     "character": "峭",
@@ -617,7 +1439,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "陡峭",
+        "pinyin": "dǒuqiào",
+        "english": "steep"
+      },
+      {
+        "chinese": "峭壁",
+        "pinyin": "qiàobì",
+        "english": "cliff"
+      }
+    ],
+    "sentence": {
+      "chinese": "我们沿着陡峭的山路往上爬。",
+      "pinyin": "Wǒmen yánzhe dǒuqiào de shānlù wǎng shàng pá.",
+      "english": "We climb up along the steep mountain path."
+    }
   },
   {
     "character": "帚",
@@ -629,7 +1467,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "扫帚",
+        "pinyin": "sàozhou",
+        "english": "broom"
+      },
+      {
+        "chinese": "笤帚",
+        "pinyin": "tiáozhou",
+        "english": "small broom"
+      }
+    ],
+    "sentence": {
+      "chinese": "请把扫帚放在门后面。",
+      "pinyin": "Qǐng bǎ sàozhou fàng zài mén hòumiàn.",
+      "english": "Please put the broom behind the door."
+    }
   },
   {
     "character": "帷",
@@ -641,7 +1495,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "帷幕",
+        "pinyin": "wéimù",
+        "english": "heavy curtain"
+      },
+      {
+        "chinese": "窗帷",
+        "pinyin": "chuāngwéi",
+        "english": "window curtain"
+      },
+      {
+        "chinese": "帷幔",
+        "pinyin": "wéimàn",
+        "english": "drapes"
+      }
+    ],
+    "sentence": {
+      "chinese": "舞台上的帷幕慢慢拉开了。",
+      "pinyin": "Wǔtái shàng de wéimù mànmàn lākāi le.",
+      "english": "The curtain on the stage slowly opened."
+    }
   },
   {
     "character": "幄",
@@ -653,7 +1528,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "运筹帷幄",
+        "pinyin": "yùnchóuwéiwò",
+        "english": "to plan strategy"
+      }
+    ],
+    "sentence": {
+      "chinese": "这位教练善于运筹帷幄。",
+      "pinyin": "Zhè wèi jiàoliàn shànyú yùnchóuwéiwò.",
+      "english": "This coach is good at planning strategy."
+    }
   },
   {
     "character": "弈",
@@ -666,7 +1552,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "对弈",
+        "pinyin": "duìyì",
+        "english": "to play chess"
+      },
+      {
+        "chinese": "博弈",
+        "pinyin": "bóyì",
+        "english": "game"
+      },
+      {
+        "chinese": "博弈论",
+        "pinyin": "bóyìlùn",
+        "english": "game theory"
+      }
+    ],
+    "sentence": {
+      "chinese": "周末，叔叔在公园里和朋友对弈。",
+      "pinyin": "Zhōumò, shūshu zài gōngyuán lǐ hé péngyou duìyì.",
+      "english": "On the weekend, my uncle plays chess with friends in the park."
+    }
   },
   {
     "character": "弛",
@@ -679,7 +1586,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "松弛",
+        "pinyin": "sōngchí",
+        "english": "to relax"
+      },
+      {
+        "chinese": "弛缓",
+        "pinyin": "chíhuǎn",
+        "english": "to ease off"
+      },
+      {
+        "chinese": "张弛",
+        "pinyin": "zhāngchí",
+        "english": "tension and relaxation"
+      }
+    ],
+    "sentence": {
+      "chinese": "听着轻音乐，我的身体慢慢松弛下来。",
+      "pinyin": "Tīngzhe qīng yīnyuè, wǒ de shēntǐ mànmàn sōngchí xiàlái.",
+      "english": "Listening to soft music, my body slowly relaxes."
+    }
   },
   {
     "character": "彬",
@@ -692,7 +1620,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "彬彬有礼",
+        "pinyin": "bīnbīnyǒulǐ",
+        "english": "refined and polite"
+      },
+      {
+        "chinese": "文质彬彬",
+        "pinyin": "wénzhìbīnbīn",
+        "english": "gentle and refined"
+      },
+      {
+        "chinese": "彬彬",
+        "pinyin": "bīnbīn",
+        "english": "refined and gentle"
+      }
+    ],
+    "sentence": {
+      "chinese": "这位老师总是彬彬有礼。",
+      "pinyin": "Zhè wèi lǎoshī zǒngshì bīnbīnyǒulǐ.",
+      "english": "This teacher is always polite and refined."
+    }
   },
   {
     "character": "怂",
@@ -705,7 +1654,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "怂恿",
+        "pinyin": "sǒngyǒng",
+        "english": "to urge on"
+      }
+    ],
+    "sentence": {
+      "chinese": "哥哥怂恿我去爬山。",
+      "pinyin": "Gēge sǒngyǒng wǒ qù páshān.",
+      "english": "My older brother urged me to go hiking."
+    }
   },
   {
     "character": "怠",
@@ -718,7 +1678,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "怠慢",
+        "pinyin": "dàimàn",
+        "english": "to treat coldly"
+      },
+      {
+        "chinese": "懈怠",
+        "pinyin": "xièdài",
+        "english": "slack"
+      },
+      {
+        "chinese": "倦怠",
+        "pinyin": "juàndài",
+        "english": "worn out"
+      }
+    ],
+    "sentence": {
+      "chinese": "客人来了，我们不能怠慢。",
+      "pinyin": "Kèrén lái le, wǒmen bù néng dàimàn.",
+      "english": "Guests have arrived, and we must not neglect them."
+    }
   },
   {
     "character": "怯",
@@ -730,7 +1711,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "胆怯",
+        "pinyin": "dǎnqiè",
+        "english": "timid"
+      },
+      {
+        "chinese": "怯场",
+        "pinyin": "qièchǎng",
+        "english": "to have stage fright"
+      },
+      {
+        "chinese": "羞怯",
+        "pinyin": "xiūqiè",
+        "english": "shy"
+      }
+    ],
+    "sentence": {
+      "chinese": "上台的时候，他有点怯场。",
+      "pinyin": "Shàngtái de shíhou, tā yǒudiǎn qièchǎng.",
+      "english": "He gets a little stage fright when he goes on stage."
+    }
   },
   {
     "character": "恍",
@@ -743,7 +1745,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "恍然大悟",
+        "pinyin": "huǎngrándàwù",
+        "english": "to suddenly understand"
+      },
+      {
+        "chinese": "恍惚",
+        "pinyin": "huǎnghū",
+        "english": "absent-minded"
+      }
+    ],
+    "sentence": {
+      "chinese": "听了老师的话，我恍然大悟。",
+      "pinyin": "Tīng le lǎoshī de huà, wǒ huǎngrándàwù.",
+      "english": "After hearing the teacher's words, I suddenly understood."
+    }
   },
   {
     "character": "恿",
@@ -755,7 +1773,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "怂恿",
+        "pinyin": "sǒngyǒng",
+        "english": "to urge on"
+      }
+    ],
+    "sentence": {
+      "chinese": "同学怂恿他参加唱歌比赛。",
+      "pinyin": "Tóngxué sǒngyǒng tā cānjiā chànggē bǐsài.",
+      "english": "His classmates urged him to enter the singing contest."
+    }
   },
   {
     "character": "悴",
@@ -767,7 +1796,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "憔悴",
+        "pinyin": "qiáocuì",
+        "english": "haggard"
+      }
+    ],
+    "sentence": {
+      "chinese": "她熬夜太多，脸色很憔悴。",
+      "pinyin": "Tā áoyè tài duō, liǎnsè hěn qiáocuì.",
+      "english": "She stays up too late, and her face looks haggard."
+    }
   },
   {
     "character": "惋",
@@ -780,7 +1820,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "惋惜",
+        "pinyin": "wǎnxī",
+        "english": "to feel sorry about"
+      }
+    ],
+    "sentence": {
+      "chinese": "没看到那场球赛，我觉得很惋惜。",
+      "pinyin": "Méi kàn dào nà chǎng qiúsài, wǒ juéde hěn wǎnxī.",
+      "english": "I feel sorry that I missed that ball game."
+    }
   },
   {
     "character": "惦",
@@ -793,7 +1844,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "惦记",
+        "pinyin": "diànjì",
+        "english": "to keep thinking about"
+      },
+      {
+        "chinese": "惦念",
+        "pinyin": "diànniàn",
+        "english": "to keep in mind"
+      }
+    ],
+    "sentence": {
+      "chinese": "出门在外，我一直惦记着家人。",
+      "pinyin": "Chūmén zài wài, wǒ yīzhí diànjìzhe jiārén.",
+      "english": "While away from home, I always think of my family."
+    }
   },
   {
     "character": "惬",
@@ -806,7 +1873,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "惬意",
+        "pinyin": "qièyì",
+        "english": "pleasant"
+      }
+    ],
+    "sentence": {
+      "chinese": "周末躺在沙发上看书，真惬意！",
+      "pinyin": "Zhōumò tǎng zài shāfā shàng kàn shū, zhēn qièyì!",
+      "english": "Lying on the sofa reading on the weekend is so pleasant!"
+    }
   },
   {
     "character": "惮",
@@ -818,7 +1896,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "肆无忌惮",
+        "pinyin": "sìwújìdàn",
+        "english": "completely unrestrained"
+      },
+      {
+        "chinese": "忌惮",
+        "pinyin": "jìdàn",
+        "english": "to be afraid of"
+      }
+    ],
+    "sentence": {
+      "chinese": "他肆无忌惮地大声说话。",
+      "pinyin": "Tā sìwújìdàn de dàshēng shuōhuà.",
+      "english": "He talks loudly without any restraint."
+    }
   },
   {
     "character": "愣",
@@ -831,7 +1925,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "发愣",
+        "pinyin": "fālèng",
+        "english": "to stare blankly"
+      },
+      {
+        "chinese": "愣头青",
+        "pinyin": "lèngtóuqīng",
+        "english": "reckless young person"
+      },
+      {
+        "chinese": "傻愣愣",
+        "pinyin": "shǎlènglèng",
+        "english": "staring stupidly"
+      }
+    ],
+    "sentence": {
+      "chinese": "他坐在窗边发愣。",
+      "pinyin": "Tā zuò zài chuāngbiān fālèng.",
+      "english": "He sits by the window staring blankly."
+    }
   },
   {
     "character": "慑",
@@ -843,7 +1958,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "威慑",
+        "pinyin": "wēishè",
+        "english": "to deter"
+      },
+      {
+        "chinese": "震慑",
+        "pinyin": "zhènshè",
+        "english": "to awe"
+      },
+      {
+        "chinese": "慑服",
+        "pinyin": "shèfú",
+        "english": "to overawe"
+      }
+    ],
+    "sentence": {
+      "chinese": "大狗的叫声威慑了小偷。",
+      "pinyin": "Dàgǒu de jiàoshēng wēishè le xiǎotōu.",
+      "english": "The big dog's barking scared off the thief."
+    }
   },
   {
     "character": "憔",
@@ -855,7 +1991,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "憔悴",
+        "pinyin": "qiáocuì",
+        "english": "haggard"
+      }
+    ],
+    "sentence": {
+      "chinese": "几天没睡好，他看起来很憔悴。",
+      "pinyin": "Jǐ tiān méi shuì hǎo, tā kàn qǐlái hěn qiáocuì.",
+      "english": "After several nights of poor sleep, he looks haggard."
+    }
   },
   {
     "character": "憧",
@@ -867,7 +2014,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "憧憬",
+        "pinyin": "chōngjǐng",
+        "english": "to long for"
+      }
+    ],
+    "sentence": {
+      "chinese": "他从小就憧憬着当一名医生。",
+      "pinyin": "Tā cóngxiǎo jiù chōngjǐngzhe dāng yī míng yīshēng.",
+      "english": "Since childhood he has longed to become a doctor."
+    }
   },
   {
     "character": "憨",
@@ -880,7 +2038,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "憨厚",
+        "pinyin": "hānhou",
+        "english": "simple and honest"
+      },
+      {
+        "chinese": "憨直",
+        "pinyin": "hānzhí",
+        "english": "honest and straightforward"
+      },
+      {
+        "chinese": "憨态可掬",
+        "pinyin": "hāntàikějū",
+        "english": "adorably clumsy"
+      }
+    ],
+    "sentence": {
+      "chinese": "那个卖菜的大叔很憨厚。",
+      "pinyin": "Nàge mài cài de dàshū hěn hānhou.",
+      "english": "That uncle who sells vegetables is simple and honest."
+    }
   },
   {
     "character": "憬",
@@ -892,7 +2071,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "憧憬",
+        "pinyin": "chōngjǐng",
+        "english": "to long for"
+      }
+    ],
+    "sentence": {
+      "chinese": "我憧憬着暑假去旅行。",
+      "pinyin": "Wǒ chōngjǐngzhe shǔjià qù lǚxíng.",
+      "english": "I look forward to traveling in the summer vacation."
+    }
   },
   {
     "character": "抉",
@@ -904,7 +2094,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "抉择",
+        "pinyin": "juézé",
+        "english": "to choose"
+      }
+    ],
+    "sentence": {
+      "chinese": "面对两个机会，他很难抉择。",
+      "pinyin": "Miànduì liǎng ge jīhuì, tā hěn nán juézé.",
+      "english": "Faced with two opportunities, he finds it hard to choose."
+    }
   },
   {
     "character": "抠",
@@ -917,7 +2118,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "抠门",
+        "pinyin": "kōumén",
+        "english": "stingy"
+      },
+      {
+        "chinese": "抠门儿",
+        "pinyin": "kōuménr",
+        "english": "stingy"
+      },
+      {
+        "chinese": "抠字眼",
+        "pinyin": "kōuzìyǎn",
+        "english": "to nitpick over wording"
+      }
+    ],
+    "sentence": {
+      "chinese": "别抠门了，请我们吃顿饭吧！",
+      "pinyin": "Bié kōumén le, qǐng wǒmen chī dùn fàn ba!",
+      "english": "Don't be stingy, treat us to a meal!"
+    }
   },
   {
     "character": "抡",
@@ -930,7 +2152,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "抡起",
+        "pinyin": "lūnqǐ",
+        "english": "to swing up"
+      },
+      {
+        "chinese": "胡抡",
+        "pinyin": "húlūn",
+        "english": "to act rashly"
+      }
+    ],
+    "sentence": {
+      "chinese": "他抡起锤子，用力敲了下去。",
+      "pinyin": "Tā lūnqǐ chuízi, yònglì qiāo le xiàqù.",
+      "english": "He swung up the hammer and struck down hard."
+    }
   },
   {
     "character": "抨",
@@ -942,7 +2180,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "抨击",
+        "pinyin": "pēngjī",
+        "english": "to attack in words"
+      }
+    ],
+    "sentence": {
+      "chinese": "他在文章里抨击了乱扔垃圾的做法。",
+      "pinyin": "Tā zài wénzhāng lǐ pēngjī le luàn rēng lājī de zuòfǎ.",
+      "english": "In his article he criticized the practice of littering."
+    }
   },
   {
     "character": "拄",
@@ -954,7 +2203,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "拄拐",
+        "pinyin": "zhǔguǎi",
+        "english": "to walk with a cane"
+      }
+    ],
+    "sentence": {
+      "chinese": "他的腿受伤了，只好拄着拐杖走路。",
+      "pinyin": "Tā de tuǐ shòushāng le, zhǐhǎo zhǔzhe guǎizhàng zǒulù.",
+      "english": "His leg is hurt, so he has to walk with a cane."
+    }
   },
   {
     "character": "拎",
@@ -966,7 +2226,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "拎包",
+        "pinyin": "līnbāo",
+        "english": "handbag"
+      },
+      {
+        "chinese": "拎起",
+        "pinyin": "līnqǐ",
+        "english": "to pick up by hand"
+      }
+    ],
+    "sentence": {
+      "chinese": "她拎着一大袋蔬菜回家。",
+      "pinyin": "Tā līnzhe yī dà dài shūcài huí jiā.",
+      "english": "She carries a big bag of vegetables home."
+    }
   },
   {
     "character": "拙",
@@ -979,7 +2255,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "笨拙",
+        "pinyin": "bènzhuō",
+        "english": "clumsy"
+      },
+      {
+        "chinese": "拙劣",
+        "pinyin": "zhuōliè",
+        "english": "clumsy and poor"
+      },
+      {
+        "chinese": "弄巧成拙",
+        "pinyin": "nòngqiǎochéngzhuō",
+        "english": "to overreach oneself"
+      }
+    ],
+    "sentence": {
+      "chinese": "他的动作有点笨拙，但是很认真。",
+      "pinyin": "Tā de dòngzuò yǒudiǎn bènzhuō, dànshì hěn rènzhēn.",
+      "english": "His movements are a bit clumsy, but he takes it seriously."
+    }
   },
   {
     "character": "拣",
@@ -991,7 +2288,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "挑三拣四",
+        "pinyin": "tiāosānjiǎnsì",
+        "english": "to be picky"
+      },
+      {
+        "chinese": "挑拣",
+        "pinyin": "tiāojiǎn",
+        "english": "to pick and choose"
+      },
+      {
+        "chinese": "拣选",
+        "pinyin": "jiǎnxuǎn",
+        "english": "to select"
+      }
+    ],
+    "sentence": {
+      "chinese": "你吃饭别挑三拣四！",
+      "pinyin": "Nǐ chīfàn bié tiāosānjiǎnsì!",
+      "english": "Don't be picky about your food!"
+    }
   },
   {
     "character": "拧",
@@ -1004,7 +2322,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "拧干",
+        "pinyin": "nínggān",
+        "english": "to wring dry"
+      },
+      {
+        "chinese": "拧毛巾",
+        "pinyin": "níngmáojīn",
+        "english": "to wring out a towel"
+      }
+    ],
+    "sentence": {
+      "chinese": "洗完衣服，要把水拧干。",
+      "pinyin": "Xǐ wán yīfu, yào bǎ shuǐ nínggān.",
+      "english": "After washing clothes, wring the water out."
+    }
   },
   {
     "character": "拴",
@@ -1016,7 +2350,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "拴住",
+        "pinyin": "shuānzhù",
+        "english": "to tie up"
+      }
+    ],
+    "sentence": {
+      "chinese": "请把小狗拴在树上。",
+      "pinyin": "Qǐng bǎ xiǎogǒu shuān zài shù shàng.",
+      "english": "Please tie the puppy to the tree."
+    }
   },
   {
     "character": "挎",
@@ -1028,7 +2373,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "挎包",
+        "pinyin": "kuàbāo",
+        "english": "satchel"
+      },
+      {
+        "chinese": "斜挎包",
+        "pinyin": "xiékuàbāo",
+        "english": "crossbody bag"
+      }
+    ],
+    "sentence": {
+      "chinese": "她肩上挎着一个小包。",
+      "pinyin": "Tā jiānshàng kuàzhe yī ge xiǎobāo.",
+      "english": "She carries a small bag over her shoulder."
+    }
   },
   {
     "character": "捂",
@@ -1040,7 +2401,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "捂住",
+        "pinyin": "wǔzhù",
+        "english": "to cover with the hand"
+      },
+      {
+        "chinese": "捂脸",
+        "pinyin": "wǔliǎn",
+        "english": "to cover one's face"
+      }
+    ],
+    "sentence": {
+      "chinese": "外面太吵了，他捂住了耳朵。",
+      "pinyin": "Wàimiàn tài chǎo le, tā wǔzhù le ěrduo.",
+      "english": "It was too noisy outside, so he covered his ears."
+    }
   },
   {
     "character": "捎",
@@ -1052,7 +2429,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "捎来",
+        "pinyin": "shāolái",
+        "english": "to bring along"
+      },
+      {
+        "chinese": "捎信",
+        "pinyin": "shāoxìn",
+        "english": "to send word"
+      }
+    ],
+    "sentence": {
+      "chinese": "你去超市时，帮我捎一瓶水。",
+      "pinyin": "Nǐ qù chāoshì shí, bāng wǒ shāo yī píng shuǐ.",
+      "english": "When you go to the supermarket, bring me a bottle of water."
+    }
   },
   {
     "character": "捶",
@@ -1064,7 +2457,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "捶打",
+        "pinyin": "chuídǎ",
+        "english": "to pound"
+      },
+      {
+        "chinese": "捶背",
+        "pinyin": "chuíbèi",
+        "english": "to pound someone's back lightly"
+      }
+    ],
+    "sentence": {
+      "chinese": "周末我给爷爷捶背，他很高兴。",
+      "pinyin": "Zhōumò wǒ gěi yéye chuíbèi, tā hěn gāoxìng.",
+      "english": "On weekends I rub my grandpa's back, and he is very happy."
+    }
   },
   {
     "character": "掐",
@@ -1077,7 +2486,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "掐断",
+        "pinyin": "qiāduàn",
+        "english": "to nip off"
+      },
+      {
+        "chinese": "掐表",
+        "pinyin": "qiābiǎo",
+        "english": "to time with a stopwatch"
+      },
+      {
+        "chinese": "掐架",
+        "pinyin": "qiājià",
+        "english": "to fight"
+      }
+    ],
+    "sentence": {
+      "chinese": "姐姐轻轻掐了一下我的脸。",
+      "pinyin": "Jiějie qīngqīng qiā le yī xià wǒ de liǎn.",
+      "english": "My older sister gently pinched my cheek."
+    }
   },
   {
     "character": "揠",
@@ -1089,7 +2519,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "揠苗助长",
+        "pinyin": "yàmiáozhùzhǎng",
+        "english": "to spoil things by rushing"
+      }
+    ],
+    "sentence": {
+      "chinese": "学习不能揠苗助长，要慢慢来。",
+      "pinyin": "Xuéxí bù néng yàmiáozhùzhǎng, yào màn màn lái.",
+      "english": "Learning can't be rushed, so take it slowly."
+    }
   },
   {
     "character": "揣",
@@ -1099,9 +2540,38 @@
         "meanings": [
           "tuck inside clothes"
         ]
+      },
+      {
+        "pinyin": "chuǎi",
+        "meanings": [
+          "guess",
+          "ponder"
+        ],
+        "audioOverride": "揣测"
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "揣测",
+        "pinyin": "chuǎicè",
+        "english": "to guess"
+      },
+      {
+        "chinese": "揣摩",
+        "pinyin": "chuǎimó",
+        "english": "to ponder"
+      },
+      {
+        "chinese": "揣度",
+        "pinyin": "chuǎiduó",
+        "english": "to estimate"
+      }
+    ],
+    "sentence": {
+      "chinese": "他把手揣在口袋里。",
+      "pinyin": "Tā bǎ shǒu chuāi zài kǒudài lǐ.",
+      "english": "He tucks his hands in his pockets."
+    }
   },
   {
     "character": "搀",
@@ -1113,7 +2583,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "搀扶",
+        "pinyin": "chānfú",
+        "english": "to support by the arm"
+      },
+      {
+        "chinese": "搀杂",
+        "pinyin": "chānzá",
+        "english": "to mix in"
+      },
+      {
+        "chinese": "搀和",
+        "pinyin": "chānhuo",
+        "english": "to mix"
+      }
+    ],
+    "sentence": {
+      "chinese": "我搀扶着奶奶过马路。",
+      "pinyin": "Wǒ chānfúzhe nǎinai guò mǎlù.",
+      "english": "I hold my grandma by the arm as she crosses the road."
+    }
   },
   {
     "character": "搂",
@@ -1125,7 +2616,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "搂住",
+        "pinyin": "lǒuzhù",
+        "english": "to hold in one's arms"
+      },
+      {
+        "chinese": "搂抱",
+        "pinyin": "lǒubào",
+        "english": "to hug"
+      }
+    ],
+    "sentence": {
+      "chinese": "小男孩搂着他的小狗睡着了。",
+      "pinyin": "Xiǎo nánhái lǒuzhe tā de xiǎogǒu shuìzháo le.",
+      "english": "The little boy fell asleep hugging his puppy."
+    }
   },
   {
     "character": "搓",
@@ -1137,7 +2644,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "揉搓",
+        "pinyin": "róucuo",
+        "english": "to rub"
+      },
+      {
+        "chinese": "搓洗",
+        "pinyin": "cuōxǐ",
+        "english": "to scrub clean"
+      },
+      {
+        "chinese": "搓板",
+        "pinyin": "cuōbǎn",
+        "english": "washboard"
+      }
+    ],
+    "sentence": {
+      "chinese": "天很冷，他搓着手等车。",
+      "pinyin": "Tiān hěn lěng, tā cuōzhe shǒu děng chē.",
+      "english": "It was cold, so he rubbed his hands while waiting for the bus."
+    }
   },
   {
     "character": "撬",
@@ -1149,7 +2677,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "撬开",
+        "pinyin": "qiàokāi",
+        "english": "to pry open"
+      },
+      {
+        "chinese": "撬棍",
+        "pinyin": "qiàogùn",
+        "english": "crowbar"
+      },
+      {
+        "chinese": "撬锁",
+        "pinyin": "qiàosuǒ",
+        "english": "to pick a lock"
+      }
+    ],
+    "sentence": {
+      "chinese": "盒子太紧了，我用勺子把它撬开了。",
+      "pinyin": "Hézi tài jǐn le, wǒ yòng sháozi bǎ tā qiàokāi le.",
+      "english": "The box was too tight, so I pried it open with a spoon."
+    }
   },
   {
     "character": "撵",
@@ -1161,7 +2710,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "撵走",
+        "pinyin": "niǎnzǒu",
+        "english": "to drive away"
+      },
+      {
+        "chinese": "撵出",
+        "pinyin": "niǎnchū",
+        "english": "to throw out"
+      }
+    ],
+    "sentence": {
+      "chinese": "他把院子里的小狗撵走了。",
+      "pinyin": "Tā bǎ yuànzi lǐ de xiǎogǒu niǎnzǒu le.",
+      "english": "He chased the puppy out of the yard."
+    }
   },
   {
     "character": "攒",
@@ -1173,7 +2738,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "攒钱",
+        "pinyin": "zǎnqián",
+        "english": "to save up money"
+      },
+      {
+        "chinese": "积攒",
+        "pinyin": "jīzǎn",
+        "english": "to save bit by bit"
+      }
+    ],
+    "sentence": {
+      "chinese": "我在攒钱，想买一部新手机。",
+      "pinyin": "Wǒ zài zǎn qián, xiǎng mǎi yī bù xīn shǒujī.",
+      "english": "I am saving up to buy a new phone."
+    }
   },
   {
     "character": "攘",
@@ -1185,7 +2766,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "熙熙攘攘",
+        "pinyin": "xīxīrǎngrǎng",
+        "english": "bustling with people"
+      },
+      {
+        "chinese": "熙攘",
+        "pinyin": "xīrǎng",
+        "english": "bustling"
+      },
+      {
+        "chinese": "扰攘",
+        "pinyin": "rǎorǎng",
+        "english": "bustling and noisy"
+      }
+    ],
+    "sentence": {
+      "chinese": "周末的市场里人来人往，熙熙攘攘。",
+      "pinyin": "Zhōumò de shìchǎng lǐ rén lái rén wǎng, xīxīrǎngrǎng.",
+      "english": "The market is crowded and bustling on weekends."
+    }
   },
   {
     "character": "斟",
@@ -1198,7 +2800,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "斟酒",
+        "pinyin": "zhēnjiǔ",
+        "english": "to pour wine"
+      },
+      {
+        "chinese": "斟酌",
+        "pinyin": "zhēnzhuó",
+        "english": "to think over carefully"
+      }
+    ],
+    "sentence": {
+      "chinese": "他给客人斟了一杯茶。",
+      "pinyin": "Tā gěi kèrén zhēn le yī bēi chá.",
+      "english": "He poured the guest a cup of tea."
+    }
   },
   {
     "character": "旷",
@@ -1211,7 +2829,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "旷课",
+        "pinyin": "kuàngkè",
+        "english": "to skip class"
+      },
+      {
+        "chinese": "空旷",
+        "pinyin": "kōngkuàng",
+        "english": "spacious and empty"
+      },
+      {
+        "chinese": "旷工",
+        "pinyin": "kuànggōng",
+        "english": "to skip work"
+      }
+    ],
+    "sentence": {
+      "chinese": "这片草地又大又空旷。",
+      "pinyin": "Zhè piàn cǎodì yòu dà yòu kōngkuàng.",
+      "english": "This stretch of grass is big and wide open."
+    }
   },
   {
     "character": "昼",
@@ -1223,7 +2862,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "白昼",
+        "pinyin": "báizhòu",
+        "english": "daytime"
+      },
+      {
+        "chinese": "昼夜",
+        "pinyin": "zhòuyè",
+        "english": "day and night"
+      }
+    ],
+    "sentence": {
+      "chinese": "夏天的白昼很长，天黑得很晚。",
+      "pinyin": "Xiàtiān de báizhòu hěn cháng, tiān hēi de hěn wǎn.",
+      "english": "The days are long in summer, and it gets dark late."
+    }
   },
   {
     "character": "晤",
@@ -1235,7 +2890,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "会晤",
+        "pinyin": "huìwù",
+        "english": "to meet formally"
+      },
+      {
+        "chinese": "晤面",
+        "pinyin": "wùmiàn",
+        "english": "to meet in person"
+      },
+      {
+        "chinese": "晤谈",
+        "pinyin": "wùtán",
+        "english": "to talk face to face"
+      }
+    ],
+    "sentence": {
+      "chinese": "我们约好明天在车站晤面。",
+      "pinyin": "Wǒmen yuē hǎo míngtiān zài chēzhàn wùmiàn.",
+      "english": "We have agreed to meet at the station tomorrow."
+    }
   },
   {
     "character": "晾",
@@ -1248,7 +2924,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "晾干",
+        "pinyin": "liànggān",
+        "english": "to air-dry"
+      },
+      {
+        "chinese": "晾晒",
+        "pinyin": "liàngshài",
+        "english": "to dry in the sun"
+      },
+      {
+        "chinese": "晾衣架",
+        "pinyin": "liàngyījià",
+        "english": "clothes drying rack"
+      }
+    ],
+    "sentence": {
+      "chinese": "衣服洗好了，快把它晾在阳台上。",
+      "pinyin": "Yīfu xǐ hǎo le, kuài bǎ tā liàng zài yángtái shàng.",
+      "english": "The clothes are washed, so hurry and hang them out on the balcony."
+    }
   },
   {
     "character": "暄",
@@ -1260,7 +2957,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "寒暄",
+        "pinyin": "hánxuān",
+        "english": "to exchange greetings"
+      },
+      {
+        "chinese": "风和日暄",
+        "pinyin": "fēnghérìxuān",
+        "english": "mild wind and warm sun"
+      }
+    ],
+    "sentence": {
+      "chinese": "他们见面后先寒暄了几句。",
+      "pinyin": "Tāmen jiànmiàn hòu xiān hánxuān le jǐ jù.",
+      "english": "After they met, they first exchanged a few polite words."
+    }
   },
   {
     "character": "暧",
@@ -1273,7 +2986,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "暧昧",
+        "pinyin": "àimèi",
+        "english": "vague"
+      }
+    ],
+    "sentence": {
+      "chinese": "他的回答很暧昧，我不太明白。",
+      "pinyin": "Tā de huídá hěn àimèi, wǒ bù tài míngbai.",
+      "english": "His answer was vague and I did not quite understand."
+    }
   },
   {
     "character": "暨",
@@ -1285,7 +3009,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "暨今",
+        "pinyin": "jìjīn",
+        "english": "up to now"
+      }
+    ],
+    "sentence": {
+      "chinese": "他是这家店的老板暨厨师。",
+      "pinyin": "Tā shì zhè jiā diàn de lǎobǎn jì chúshī.",
+      "english": "He is both the owner and the cook of this shop."
+    }
   },
   {
     "character": "曰",
@@ -1297,7 +3032,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "美其名曰",
+        "pinyin": "měiqímíngyuē",
+        "english": "to call by a fine name"
+      },
+      {
+        "chinese": "子曰",
+        "pinyin": "zǐyuē",
+        "english": "the master said"
+      },
+      {
+        "chinese": "诗曰",
+        "pinyin": "shīyuē",
+        "english": "a poem says"
+      }
+    ],
+    "sentence": {
+      "chinese": "他美其名曰散步，其实是去买吃的。",
+      "pinyin": "Tā měiqímíngyuē sànbù, qíshí shì qù mǎi chī de.",
+      "english": "He called it a walk, but he was really going to buy food."
+    }
   },
   {
     "character": "朦",
@@ -1309,7 +3065,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "朦胧",
+        "pinyin": "ménglóng",
+        "english": "hazy"
+      },
+      {
+        "chinese": "朦胧诗",
+        "pinyin": "ménglóngshī",
+        "english": "misty poetry"
+      }
+    ],
+    "sentence": {
+      "chinese": "清晨的湖面上有一层朦胧的雾。",
+      "pinyin": "Qīngchén de húmiàn shàng yǒu yī céng ménglóng de wù.",
+      "english": "A hazy layer of mist lay over the lake in the early morning."
+    }
   },
   {
     "character": "桨",
@@ -1322,7 +3094,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "船桨",
+        "pinyin": "chuánjiǎng",
+        "english": "oar"
+      },
+      {
+        "chinese": "划桨",
+        "pinyin": "huájiǎng",
+        "english": "to paddle"
+      },
+      {
+        "chinese": "螺旋桨",
+        "pinyin": "luóxuánjiǎng",
+        "english": "propeller"
+      }
+    ],
+    "sentence": {
+      "chinese": "他拿着一把船桨站在河边。",
+      "pinyin": "Tā názhe yī bǎ chuánjiǎng zhàn zài hébiān.",
+      "english": "He stood by the river holding an oar."
+    }
   },
   {
     "character": "梢",
@@ -1334,7 +3127,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "树梢",
+        "pinyin": "shùshāo",
+        "english": "treetop"
+      },
+      {
+        "chinese": "发梢",
+        "pinyin": "fàshāo",
+        "english": "hair ends"
+      },
+      {
+        "chinese": "眉梢",
+        "pinyin": "méishāo",
+        "english": "tip of the eyebrow"
+      }
+    ],
+    "sentence": {
+      "chinese": "一只小鸟站在高高的树梢上。",
+      "pinyin": "Yī zhī xiǎoniǎo zhàn zài gāogāo de shùshāo shàng.",
+      "english": "A little bird is perched on the top of the tall tree."
+    }
   },
   {
     "character": "椰",
@@ -1347,7 +3161,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "椰子",
+        "pinyin": "yēzi",
+        "english": "coconut"
+      },
+      {
+        "chinese": "花椰菜",
+        "pinyin": "huāyēcài",
+        "english": "cauliflower"
+      },
+      {
+        "chinese": "椰汁",
+        "pinyin": "yēzhī",
+        "english": "coconut juice"
+      }
+    ],
+    "sentence": {
+      "chinese": "海边有很多椰子树。",
+      "pinyin": "Hǎibiān yǒu hěn duō yēzishù.",
+      "english": "There are many coconut trees by the sea."
+    }
   },
   {
     "character": "楷",
@@ -1360,7 +3195,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "楷书",
+        "pinyin": "kǎishū",
+        "english": "regular script"
+      },
+      {
+        "chinese": "正楷",
+        "pinyin": "zhèngkǎi",
+        "english": "neat regular script"
+      },
+      {
+        "chinese": "楷模",
+        "pinyin": "kǎimó",
+        "english": "role model"
+      }
+    ],
+    "sentence": {
+      "chinese": "请把名字用正楷写在这里。",
+      "pinyin": "Qǐng bǎ míngzi yòng zhèngkǎi xiě zài zhèlǐ.",
+      "english": "Please write your name here in neat block script."
+    }
   },
   {
     "character": "槐",
@@ -1372,7 +3228,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "槐树",
+        "pinyin": "huáishù",
+        "english": "locust tree"
+      },
+      {
+        "chinese": "国槐",
+        "pinyin": "guóhuái",
+        "english": "scholar tree"
+      },
+      {
+        "chinese": "洋槐",
+        "pinyin": "yánghuái",
+        "english": "black locust tree"
+      }
+    ],
+    "sentence": {
+      "chinese": "院子里有一棵老槐树。",
+      "pinyin": "Yuànzi lǐ yǒu yī kē lǎo huáishù.",
+      "english": "There is an old locust tree in the yard."
+    }
   },
   {
     "character": "檐",
@@ -1385,7 +3262,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "屋檐",
+        "pinyin": "wūyán",
+        "english": "eaves"
+      },
+      {
+        "chinese": "房檐",
+        "pinyin": "fángyán",
+        "english": "eaves of a house"
+      },
+      {
+        "chinese": "帽檐",
+        "pinyin": "màoyán",
+        "english": "brim of a hat"
+      }
+    ],
+    "sentence": {
+      "chinese": "雨水顺着屋檐往下滴。",
+      "pinyin": "Yǔshuǐ shùnzhe wūyán wǎng xià dī.",
+      "english": "Rainwater drips down from the eaves."
+    }
   },
   {
     "character": "殃",
@@ -1398,7 +3296,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "遭殃",
+        "pinyin": "zāoyāng",
+        "english": "to suffer a disaster"
+      },
+      {
+        "chinese": "灾殃",
+        "pinyin": "zāiyāng",
+        "english": "disaster"
+      },
+      {
+        "chinese": "殃及",
+        "pinyin": "yāngjí",
+        "english": "to bring harm to"
+      }
+    ],
+    "sentence": {
+      "chinese": "大风一来，院子里的花都遭殃了。",
+      "pinyin": "Dà fēng yī lái, yuànzi lǐ de huā dōu zāoyāng le.",
+      "english": "When the strong wind came, all the flowers in the yard suffered."
+    }
   },
   {
     "character": "汛",
@@ -1410,7 +3329,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "汛期",
+        "pinyin": "xùnqī",
+        "english": "flood season"
+      },
+      {
+        "chinese": "防汛",
+        "pinyin": "fángxùn",
+        "english": "flood control"
+      },
+      {
+        "chinese": "春汛",
+        "pinyin": "chūnxùn",
+        "english": "spring flood"
+      }
+    ],
+    "sentence": {
+      "chinese": "夏天是汛期，河水涨得很快。",
+      "pinyin": "Xiàtiān shì xùnqī, héshuǐ zhǎng de hěn kuài.",
+      "english": "Summer is the flood season, and the river rises fast."
+    }
   },
   {
     "character": "汲",
@@ -1423,7 +3363,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "汲取",
+        "pinyin": "jíqǔ",
+        "english": "to draw from"
+      },
+      {
+        "chinese": "汲水",
+        "pinyin": "jíshuǐ",
+        "english": "to draw water"
+      }
+    ],
+    "sentence": {
+      "chinese": "我们要从失败中汲取经验。",
+      "pinyin": "Wǒmen yào cóng shībài zhōng jíqǔ jīngyàn.",
+      "english": "We should learn lessons from failure."
+    }
   },
   {
     "character": "汹",
@@ -1435,7 +3391,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "汹涌",
+        "pinyin": "xiōngyǒng",
+        "english": "to surge"
+      },
+      {
+        "chinese": "波涛汹涌",
+        "pinyin": "bōtāoxiōngyǒng",
+        "english": "with waves surging"
+      },
+      {
+        "chinese": "气势汹汹",
+        "pinyin": "qìshìxiōngxiōng",
+        "english": "fierce and aggressive"
+      }
+    ],
+    "sentence": {
+      "chinese": "暴雨过后，河水汹涌地向前流。",
+      "pinyin": "Bàoyǔ guòhòu, héshuǐ xiōngyǒng de xiàng qián liú.",
+      "english": "After the downpour, the river surged forward."
+    }
   },
   {
     "character": "沏",
@@ -1447,7 +3424,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "沏茶",
+        "pinyin": "qīchá",
+        "english": "to brew tea"
+      }
+    ],
+    "sentence": {
+      "chinese": "妈妈给客人沏了一杯热茶。",
+      "pinyin": "Māma gěi kèrén qī le yī bēi rè chá.",
+      "english": "Mom made the guest a cup of hot tea."
+    }
   },
   {
     "character": "泞",
@@ -1459,7 +3447,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "泥泞",
+        "pinyin": "nínìng",
+        "english": "muddy"
+      }
+    ],
+    "sentence": {
+      "chinese": "下了一夜的雨，路上全是泥泞。",
+      "pinyin": "Xià le yī yè de yǔ, lù shàng quán shì nínìng.",
+      "english": "It rained all night, and the road is full of mud."
+    }
   },
   {
     "character": "浊",
@@ -1472,7 +3471,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "浑浊",
+        "pinyin": "húnzhuó",
+        "english": "muddy"
+      },
+      {
+        "chinese": "污浊",
+        "pinyin": "wūzhuó",
+        "english": "dirty"
+      },
+      {
+        "chinese": "混浊",
+        "pinyin": "hùnzhuó",
+        "english": "cloudy"
+      }
+    ],
+    "sentence": {
+      "chinese": "下雨以后，河水变得很浑浊。",
+      "pinyin": "Xià yǔ yǐhòu, héshuǐ biàn de hěn húnzhuó.",
+      "english": "After the rain, the river water turned muddy."
+    }
   },
   {
     "character": "涕",
@@ -1485,7 +3505,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "鼻涕",
+        "pinyin": "bítì",
+        "english": "snot"
+      },
+      {
+        "chinese": "流鼻涕",
+        "pinyin": "liúbítì",
+        "english": "to have a runny nose"
+      },
+      {
+        "chinese": "破涕为笑",
+        "pinyin": "pòtìwéixiào",
+        "english": "to smile through tears"
+      }
+    ],
+    "sentence": {
+      "chinese": "我感冒了，一直流鼻涕。",
+      "pinyin": "Wǒ gǎnmào le, yīzhí liú bítì.",
+      "english": "I have a cold and my nose keeps running."
+    }
   },
   {
     "character": "涝",
@@ -1498,7 +3539,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "洪涝",
+        "pinyin": "hónglào",
+        "english": "flood"
+      },
+      {
+        "chinese": "内涝",
+        "pinyin": "nèilào",
+        "english": "waterlogging"
+      },
+      {
+        "chinese": "排涝",
+        "pinyin": "páilào",
+        "english": "to drain flooded fields"
+      }
+    ],
+    "sentence": {
+      "chinese": "下大雨，低处的街道容易内涝。",
+      "pinyin": "Xià dàyǔ, dī chù de jiēdào róngyì nèilào.",
+      "english": "When it rains hard, streets in low places flood easily."
+    }
   },
   {
     "character": "涤",
@@ -1510,7 +3572,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "洗涤",
+        "pinyin": "xǐdí",
+        "english": "to wash"
+      },
+      {
+        "chinese": "洗涤剂",
+        "pinyin": "xǐdíjì",
+        "english": "detergent"
+      },
+      {
+        "chinese": "涤纶",
+        "pinyin": "dílún",
+        "english": "polyester"
+      }
+    ],
+    "sentence": {
+      "chinese": "请用洗涤剂把碗洗干净。",
+      "pinyin": "Qǐng yòng xǐdíjì bǎ wǎn xǐ gānjìng.",
+      "english": "Please wash the bowls clean with detergent."
+    }
   },
   {
     "character": "涮",
@@ -1523,7 +3606,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "涮羊肉",
+        "pinyin": "shuànyángròu",
+        "english": "mutton hot pot"
+      },
+      {
+        "chinese": "涮涮锅",
+        "pinyin": "shuànshuànguō",
+        "english": "shabu-shabu"
+      },
+      {
+        "chinese": "涮锅子",
+        "pinyin": "shuànguōzi",
+        "english": "to eat hot pot"
+      }
+    ],
+    "sentence": {
+      "chinese": "冬天我们全家一起涮羊肉。",
+      "pinyin": "Dōngtiān wǒmen quánjiā yīqǐ shuàn yángròu.",
+      "english": "In winter our whole family eats mutton hot pot together."
+    }
   },
   {
     "character": "淌",
@@ -1536,7 +3640,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "流淌",
+        "pinyin": "liútǎng",
+        "english": "to flow"
+      },
+      {
+        "chinese": "淌泪",
+        "pinyin": "tǎnglèi",
+        "english": "to shed tears"
+      },
+      {
+        "chinese": "淌口水",
+        "pinyin": "tǎngkǒushuǐ",
+        "english": "to drool"
+      }
+    ],
+    "sentence": {
+      "chinese": "汗水顺着他的脸往下淌。",
+      "pinyin": "Hànshuǐ shùnzhe tā de liǎn wǎng xià tǎng.",
+      "english": "Sweat ran down his face."
+    }
   },
   {
     "character": "淤",
@@ -1549,7 +3674,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "淤青",
+        "pinyin": "yūqīng",
+        "english": "bruise"
+      },
+      {
+        "chinese": "淤泥",
+        "pinyin": "yūní",
+        "english": "silt"
+      },
+      {
+        "chinese": "淤积",
+        "pinyin": "yūjī",
+        "english": "to silt up"
+      }
+    ],
+    "sentence": {
+      "chinese": "他摔了一跤，腿上有一块淤青。",
+      "pinyin": "Tā shuāi le yī jiāo, tuǐ shàng yǒu yī kuài yūqīng.",
+      "english": "He fell down and has a bruise on his leg."
+    }
   },
   {
     "character": "淳",
@@ -1561,7 +3707,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "淳朴",
+        "pinyin": "chúnpǔ",
+        "english": "simple and honest"
+      },
+      {
+        "chinese": "淳厚",
+        "pinyin": "chúnhòu",
+        "english": "honest and kind"
+      }
+    ],
+    "sentence": {
+      "chinese": "这个小村子里的人都很淳朴。",
+      "pinyin": "Zhège xiǎo cūnzi lǐ de rén dōu hěn chúnpǔ.",
+      "english": "The people in this little village are all simple and honest."
+    }
   },
   {
     "character": "渺",
@@ -1574,7 +3736,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "渺小",
+        "pinyin": "miǎoxiǎo",
+        "english": "tiny"
+      },
+      {
+        "chinese": "渺茫",
+        "pinyin": "miǎománg",
+        "english": "uncertain"
+      },
+      {
+        "chinese": "浩渺",
+        "pinyin": "hàomiǎo",
+        "english": "vast"
+      }
+    ],
+    "sentence": {
+      "chinese": "站在大山面前，人显得很渺小。",
+      "pinyin": "Zhàn zài dàshān miànqián, rén xiǎnde hěn miǎoxiǎo.",
+      "english": "Standing before a big mountain, people look very small."
+    }
   },
   {
     "character": "湃",
@@ -1586,7 +3769,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "澎湃",
+        "pinyin": "péngpài",
+        "english": "surging"
+      },
+      {
+        "chinese": "心潮澎湃",
+        "pinyin": "xīncháopéngpài",
+        "english": "to be filled with emotion"
+      }
+    ],
+    "sentence": {
+      "chinese": "听到好消息，他心潮澎湃。",
+      "pinyin": "Tīngdào hǎo xiāoxi, tā xīncháopéngpài.",
+      "english": "On hearing the good news, he was filled with excitement."
+    }
   },
   {
     "character": "湛",
@@ -1599,7 +3798,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "湛蓝",
+        "pinyin": "zhànlán",
+        "english": "deep blue"
+      },
+      {
+        "chinese": "精湛",
+        "pinyin": "jīngzhàn",
+        "english": "highly skilled"
+      }
+    ],
+    "sentence": {
+      "chinese": "今天天空湛蓝，一朵云也没有。",
+      "pinyin": "Jīntiān tiānkōng zhànlán, yī duǒ yún yě méiyǒu.",
+      "english": "The sky is deep blue today, without a single cloud."
+    }
   },
   {
     "character": "溅",
@@ -1611,7 +3826,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "飞溅",
+        "pinyin": "fēijiàn",
+        "english": "to splash"
+      },
+      {
+        "chinese": "四溅",
+        "pinyin": "sìjiàn",
+        "english": "to splash everywhere"
+      },
+      {
+        "chinese": "喷溅",
+        "pinyin": "pēnjiàn",
+        "english": "to spurt"
+      }
+    ],
+    "sentence": {
+      "chinese": "汽车开过，泥水溅了我一身。",
+      "pinyin": "Qìchē kāiguò, níshuǐ jiàn le wǒ yī shēn.",
+      "english": "A car drove by and splashed muddy water all over me."
+    }
   },
   {
     "character": "滔",
@@ -1623,7 +3859,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "滔滔",
+        "pinyin": "tāotāo",
+        "english": "torrential"
+      },
+      {
+        "chinese": "滔滔不绝",
+        "pinyin": "tāotāobùjué",
+        "english": "talking without stopping"
+      },
+      {
+        "chinese": "滔天",
+        "pinyin": "tāotiān",
+        "english": "overwhelming"
+      }
+    ],
+    "sentence": {
+      "chinese": "一说到旅行，她就滔滔不绝。",
+      "pinyin": "Yī shuō dào lǚxíng, tā jiù tāotāobùjué.",
+      "english": "Once she talks about travel, she never stops."
+    }
   },
   {
     "character": "漱",
@@ -1635,7 +3892,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "漱口",
+        "pinyin": "shùkǒu",
+        "english": "to rinse the mouth"
+      },
+      {
+        "chinese": "洗漱",
+        "pinyin": "xǐshù",
+        "english": "to wash up"
+      },
+      {
+        "chinese": "漱口水",
+        "pinyin": "shùkǒushuǐ",
+        "english": "mouthwash"
+      }
+    ],
+    "sentence": {
+      "chinese": "每天早上我先洗漱，再吃早饭。",
+      "pinyin": "Měi tiān zǎoshang wǒ xiān xǐshù, zài chī zǎofàn.",
+      "english": "Every morning I wash up first and then eat breakfast."
+    }
   },
   {
     "character": "漾",
@@ -1648,7 +3926,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "荡漾",
+        "pinyin": "dàngyàng",
+        "english": "to ripple"
+      }
+    ],
+    "sentence": {
+      "chinese": "风一吹，湖水轻轻荡漾。",
+      "pinyin": "Fēng yī chuī, húshuǐ qīngqīng dàngyàng.",
+      "english": "When the wind blows, the lake water ripples gently."
+    }
   },
   {
     "character": "潦",
@@ -1661,7 +3950,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "潦草",
+        "pinyin": "liáocǎo",
+        "english": "sloppy"
+      },
+      {
+        "chinese": "潦倒",
+        "pinyin": "liáodǎo",
+        "english": "down and out"
+      }
+    ],
+    "sentence": {
+      "chinese": "他的字写得很潦草，不太好认。",
+      "pinyin": "Tā de zì xiě de hěn liáocǎo, bù tài hǎo rèn.",
+      "english": "His handwriting is very sloppy and hard to read."
+    }
   },
   {
     "character": "澈",
@@ -1673,7 +3978,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "清澈",
+        "pinyin": "qīngchè",
+        "english": "clear"
+      },
+      {
+        "chinese": "澄澈",
+        "pinyin": "chéngchè",
+        "english": "clear and still"
+      },
+      {
+        "chinese": "清澈见底",
+        "pinyin": "qīngchèjiàndǐ",
+        "english": "clear to the bottom"
+      }
+    ],
+    "sentence": {
+      "chinese": "山里的河水很清澈，能看见小鱼。",
+      "pinyin": "Shān lǐ de héshuǐ hěn qīngchè, néng kànjiàn xiǎo yú.",
+      "english": "The mountain stream is so clear that you can see little fish."
+    }
   },
   {
     "character": "澎",
@@ -1686,7 +4012,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "澎湃",
+        "pinyin": "péngpài",
+        "english": "surging"
+      },
+      {
+        "chinese": "心潮澎湃",
+        "pinyin": "xīncháopéngpài",
+        "english": "to be filled with emotion"
+      }
+    ],
+    "sentence": {
+      "chinese": "海浪澎湃，声音传得很远。",
+      "pinyin": "Hǎilàng péngpài, shēngyīn chuán de hěn yuǎn.",
+      "english": "The waves surge, and the sound carries far."
+    }
   },
   {
     "character": "瀚",
@@ -1698,7 +4040,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "浩瀚",
+        "pinyin": "hàohàn",
+        "english": "vast"
+      }
+    ],
+    "sentence": {
+      "chinese": "站在海边，我看着浩瀚的大海。",
+      "pinyin": "Zhàn zài hǎibiān, wǒ kànzhe hàohàn de dàhǎi.",
+      "english": "Standing by the sea, I looked at the vast ocean."
+    }
   },
   {
     "character": "灶",
@@ -1710,7 +4063,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "炉灶",
+        "pinyin": "lúzào",
+        "english": "stove"
+      },
+      {
+        "chinese": "灶台",
+        "pinyin": "zàotái",
+        "english": "stovetop"
+      },
+      {
+        "chinese": "灶具",
+        "pinyin": "zàojù",
+        "english": "cooking stove"
+      }
+    ],
+    "sentence": {
+      "chinese": "妈妈在灶台上煮着一锅汤。",
+      "pinyin": "Māma zài zàotái shàng zhǔzhe yī guō tāng.",
+      "english": "Mom is cooking a pot of soup on the stove."
+    }
   },
   {
     "character": "灸",
@@ -1722,7 +4096,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "针灸",
+        "pinyin": "zhēnjiǔ",
+        "english": "acupuncture"
+      },
+      {
+        "chinese": "艾灸",
+        "pinyin": "àijiǔ",
+        "english": "moxibustion"
+      }
+    ],
+    "sentence": {
+      "chinese": "奶奶腰疼，常去医院做针灸。",
+      "pinyin": "Nǎinai yāo téng, cháng qù yīyuàn zuò zhēnjiǔ.",
+      "english": "Grandma has a sore back and often goes to the hospital for acupuncture."
+    }
   },
   {
     "character": "灼",
@@ -1735,7 +4125,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "灼伤",
+        "pinyin": "zhuóshāng",
+        "english": "a burn"
+      },
+      {
+        "chinese": "灼热",
+        "pinyin": "zhuórè",
+        "english": "scorching hot"
+      },
+      {
+        "chinese": "灼烧",
+        "pinyin": "zhuóshāo",
+        "english": "to burn"
+      }
+    ],
+    "sentence": {
+      "chinese": "他的手被热水灼伤了。",
+      "pinyin": "Tā de shǒu bèi rèshuǐ zhuóshāng le.",
+      "english": "His hand was scalded by hot water."
+    }
   },
   {
     "character": "炊",
@@ -1747,7 +4158,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "野炊",
+        "pinyin": "yěchuī",
+        "english": "to cook outdoors"
+      },
+      {
+        "chinese": "炊烟",
+        "pinyin": "chuīyān",
+        "english": "kitchen smoke"
+      },
+      {
+        "chinese": "炊具",
+        "pinyin": "chuījù",
+        "english": "cooking utensils"
+      }
+    ],
+    "sentence": {
+      "chinese": "周末我们去郊外野炊。",
+      "pinyin": "Zhōumò wǒmen qù jiāowài yěchuī.",
+      "english": "On the weekend we are going to cook a meal outdoors."
+    }
   },
   {
     "character": "炖",
@@ -1759,7 +4191,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "炖肉",
+        "pinyin": "dùnròu",
+        "english": "to stew meat"
+      },
+      {
+        "chinese": "炖菜",
+        "pinyin": "dùncài",
+        "english": "stew"
+      },
+      {
+        "chinese": "炖锅",
+        "pinyin": "dùnguō",
+        "english": "stew pot"
+      }
+    ],
+    "sentence": {
+      "chinese": "妈妈用小火炖了一锅排骨汤。",
+      "pinyin": "Māma yòng xiǎohuǒ dùn le yī guō páigǔ tāng.",
+      "english": "Mom stewed a pot of pork rib soup over low heat."
+    }
   },
   {
     "character": "烁",
@@ -1772,7 +4225,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "闪烁",
+        "pinyin": "shǎnshuò",
+        "english": "to twinkle"
+      },
+      {
+        "chinese": "烁烁",
+        "pinyin": "shuòshuò",
+        "english": "flickering"
+      }
+    ],
+    "sentence": {
+      "chinese": "远处的灯光在夜里闪烁。",
+      "pinyin": "Yuǎnchù de dēngguāng zài yèlǐ shǎnshuò.",
+      "english": "Lights twinkle in the distance at night."
+    }
   },
   {
     "character": "焙",
@@ -1785,7 +4254,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "烘焙",
+        "pinyin": "hōngbèi",
+        "english": "to bake"
+      },
+      {
+        "chinese": "焙烤",
+        "pinyin": "bèikǎo",
+        "english": "to bake"
+      },
+      {
+        "chinese": "深焙",
+        "pinyin": "shēnbèi",
+        "english": "dark roast"
+      }
+    ],
+    "sentence": {
+      "chinese": "周末我喜欢在家烘焙面包。",
+      "pinyin": "Zhōumò wǒ xǐhuan zài jiā hōngbèi miànbāo.",
+      "english": "On weekends I like to bake bread at home."
+    }
   },
   {
     "character": "煲",
@@ -1798,7 +4288,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "电饭煲",
+        "pinyin": "diànfànbāo",
+        "english": "electric rice cooker"
+      },
+      {
+        "chinese": "煲汤",
+        "pinyin": "bāotāng",
+        "english": "to simmer soup"
+      },
+      {
+        "chinese": "煲饭",
+        "pinyin": "bāofàn",
+        "english": "to cook rice in a pot"
+      }
+    ],
+    "sentence": {
+      "chinese": "奶奶煲的汤特别好喝。",
+      "pinyin": "Nǎinai bāo de tāng tèbié hǎohē.",
+      "english": "The soup Grandma simmers tastes especially good."
+    }
   },
   {
     "character": "熨",
@@ -1810,7 +4321,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "熨斗",
+        "pinyin": "yùndǒu",
+        "english": "clothes iron"
+      },
+      {
+        "chinese": "熨烫",
+        "pinyin": "yùntàng",
+        "english": "to iron clothes"
+      }
+    ],
+    "sentence": {
+      "chinese": "出门前，爸爸用熨斗熨了衬衫。",
+      "pinyin": "Chūmén qián, bàba yòng yùndǒu yùn le chènshān.",
+      "english": "Before going out, Dad ironed his shirt."
+    }
   },
   {
     "character": "狈",
@@ -1822,7 +4349,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "狼狈",
+        "pinyin": "lángbèi",
+        "english": "in a sorry state"
+      },
+      {
+        "chinese": "狼狈不堪",
+        "pinyin": "lángbèibùkān",
+        "english": "in a terrible mess"
+      }
+    ],
+    "sentence": {
+      "chinese": "他被雨淋得很狼狈。",
+      "pinyin": "Tā bèi yǔ lín de hěn lángbèi.",
+      "english": "He was drenched by the rain and looked a mess."
+    }
   },
   {
     "character": "猖",
@@ -1834,7 +4377,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "猖狂",
+        "pinyin": "chāngkuáng",
+        "english": "wild and arrogant"
+      },
+      {
+        "chinese": "猖獗",
+        "pinyin": "chāngjué",
+        "english": "rampant"
+      }
+    ],
+    "sentence": {
+      "chinese": "夏天到了，院子里的蚊子很猖獗。",
+      "pinyin": "Xiàtiān dào le, yuànzi lǐ de wénzi hěn chāngjué.",
+      "english": "Summer is here, and mosquitoes are rampant in the yard."
+    }
   },
   {
     "character": "猾",
@@ -1846,7 +4405,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "狡猾",
+        "pinyin": "jiǎohuá",
+        "english": "cunning"
+      },
+      {
+        "chinese": "奸猾",
+        "pinyin": "jiānhuá",
+        "english": "sly"
+      }
+    ],
+    "sentence": {
+      "chinese": "那只狐狸又聪明又狡猾。",
+      "pinyin": "Nà zhī húli yòu cōngming yòu jiǎohuá.",
+      "english": "That fox is both clever and cunning."
+    }
   },
   {
     "character": "琢",
@@ -1858,7 +4433,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "琢磨",
+        "pinyin": "zuómo",
+        "english": "to ponder"
+      }
+    ],
+    "sentence": {
+      "chinese": "我琢磨了半天，还是不明白。",
+      "pinyin": "Wǒ zuómo le bàntiān, hái shì bù míngbai.",
+      "english": "I thought about it for a long time and still do not understand."
+    }
   },
   {
     "character": "瑕",
@@ -1870,7 +4456,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "瑕疵",
+        "pinyin": "xiácī",
+        "english": "flaw"
+      },
+      {
+        "chinese": "无瑕",
+        "pinyin": "wúxiá",
+        "english": "flawless"
+      },
+      {
+        "chinese": "完美无瑕",
+        "pinyin": "wánměiwúxiá",
+        "english": "absolutely perfect"
+      }
+    ],
+    "sentence": {
+      "chinese": "这块玉很漂亮，没有一点瑕疵。",
+      "pinyin": "Zhè kuài yù hěn piàoliang, méiyǒu yīdiǎn xiácī.",
+      "english": "This piece of jade is beautiful, without a single flaw."
+    }
   },
   {
     "character": "璀",
@@ -1882,7 +4489,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "璀璨",
+        "pinyin": "cuǐcàn",
+        "english": "dazzling"
+      },
+      {
+        "chinese": "璀璨夺目",
+        "pinyin": "cuǐcànduómù",
+        "english": "dazzlingly bright"
+      }
+    ],
+    "sentence": {
+      "chinese": "夜晚的城市灯火璀璨。",
+      "pinyin": "Yèwǎn de chéngshì dēnghuǒ cuǐcàn.",
+      "english": "The city lights sparkle at night."
+    }
   },
   {
     "character": "璨",
@@ -1894,7 +4517,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "璀璨",
+        "pinyin": "cuǐcàn",
+        "english": "dazzling"
+      },
+      {
+        "chinese": "璨璨",
+        "pinyin": "càncàn",
+        "english": "very bright"
+      }
+    ],
+    "sentence": {
+      "chinese": "夜空中的星星特别璀璨。",
+      "pinyin": "Yèkōng zhōng de xīngxing tèbié cuǐcàn.",
+      "english": "The stars in the night sky are especially brilliant."
+    }
   },
   {
     "character": "甥",
@@ -1906,7 +4545,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "外甥",
+        "pinyin": "wàishēng",
+        "english": "sister's son"
+      },
+      {
+        "chinese": "外甥女",
+        "pinyin": "wàishengnǚ",
+        "english": "sister's daughter"
+      },
+      {
+        "chinese": "甥女",
+        "pinyin": "shēngnǚ",
+        "english": "niece"
+      }
+    ],
+    "sentence": {
+      "chinese": "我的外甥今年上小学了。",
+      "pinyin": "Wǒ de wàisheng jīnnián shàng xiǎoxué le.",
+      "english": "My nephew started primary school this year."
+    }
   },
   {
     "character": "疙",
@@ -1918,7 +4578,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "疙瘩",
+        "pinyin": "gēda",
+        "english": "lump on the skin"
+      },
+      {
+        "chinese": "鸡皮疙瘩",
+        "pinyin": "jīpígēda",
+        "english": "goose bumps"
+      },
+      {
+        "chinese": "疙瘩汤",
+        "pinyin": "gēdatāng",
+        "english": "dough-drop soup"
+      }
+    ],
+    "sentence": {
+      "chinese": "听到那个故事，我起了一身鸡皮疙瘩。",
+      "pinyin": "Tīngdào nàge gùshi, wǒ qǐ le yī shēn jīpígēda.",
+      "english": "Hearing that story gave me goose bumps all over."
+    }
   },
   {
     "character": "疵",
@@ -1930,7 +4611,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "瑕疵",
+        "pinyin": "xiácī",
+        "english": "flaw"
+      },
+      {
+        "chinese": "吹毛求疵",
+        "pinyin": "chuīmáoqiúcī",
+        "english": "to nitpick"
+      }
+    ],
+    "sentence": {
+      "chinese": "这件衣服有一点小瑕疵。",
+      "pinyin": "Zhè jiàn yīfu yǒu yīdiǎn xiǎo xiácī.",
+      "english": "This piece of clothing has a small flaw."
+    }
   },
   {
     "character": "痰",
@@ -1942,7 +4639,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "吐痰",
+        "pinyin": "tǔtán",
+        "english": "to spit"
+      },
+      {
+        "chinese": "咳痰",
+        "pinyin": "kétán",
+        "english": "to cough up phlegm"
+      },
+      {
+        "chinese": "化痰",
+        "pinyin": "huàtán",
+        "english": "to loosen phlegm"
+      }
+    ],
+    "sentence": {
+      "chinese": "请不要随地吐痰。",
+      "pinyin": "Qǐng bùyào suídì tǔtán.",
+      "english": "Please do not spit on the ground."
+    }
   },
   {
     "character": "痹",
@@ -1955,7 +4673,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "麻痹",
+        "pinyin": "mábì",
+        "english": "paralysis"
+      },
+      {
+        "chinese": "麻痹大意",
+        "pinyin": "mábìdàyì",
+        "english": "to be careless"
+      },
+      {
+        "chinese": "小儿麻痹",
+        "pinyin": "xiǎo'érmábì",
+        "english": "polio"
+      }
+    ],
+    "sentence": {
+      "chinese": "开车时不能麻痹大意。",
+      "pinyin": "Kāichē shí bù néng mábìdàyì.",
+      "english": "You must not be careless when driving."
+    }
   },
   {
     "character": "瘩",
@@ -1967,7 +4706,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "疙瘩",
+        "pinyin": "gēda",
+        "english": "lump on the skin"
+      },
+      {
+        "chinese": "鸡皮疙瘩",
+        "pinyin": "jīpígēda",
+        "english": "goose bumps"
+      }
+    ],
+    "sentence": {
+      "chinese": "孩子脸上被蚊子咬出了几个疙瘩。",
+      "pinyin": "Háizi liǎn shàng bèi wénzi yǎo chū le jǐ ge gēda.",
+      "english": "Mosquitoes bit the child's face and left a few bumps."
+    }
   },
   {
     "character": "瘸",
@@ -1979,7 +4734,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "一瘸一拐",
+        "pinyin": "yīquéyīguǎi",
+        "english": "to limp"
+      },
+      {
+        "chinese": "瘸腿",
+        "pinyin": "quétuǐ",
+        "english": "lame in the leg"
+      }
+    ],
+    "sentence": {
+      "chinese": "他的脚受伤了，走路一瘸一拐的。",
+      "pinyin": "Tā de jiǎo shòushāng le, zǒulù yīquéyīguǎi de.",
+      "english": "His foot is hurt, and he limps when he walks."
+    }
   },
   {
     "character": "盏",
@@ -1992,7 +4763,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "灯盏",
+        "pinyin": "dēngzhǎn",
+        "english": "lamp"
+      },
+      {
+        "chinese": "推杯换盏",
+        "pinyin": "tuībēihuànzhǎn",
+        "english": "to drink together cheerfully"
+      }
+    ],
+    "sentence": {
+      "chinese": "桌子上放着一盏小台灯。",
+      "pinyin": "Zhuōzi shàng fàngzhe yī zhǎn xiǎo táidēng.",
+      "english": "A small desk lamp sits on the table."
+    }
   },
   {
     "character": "盹",
@@ -2004,7 +4791,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "打盹",
+        "pinyin": "dǎdǔn",
+        "english": "to doze off"
+      },
+      {
+        "chinese": "打盹儿",
+        "pinyin": "dǎdǔnr",
+        "english": "to doze off"
+      }
+    ],
+    "sentence": {
+      "chinese": "爷爷坐在沙发上打盹。",
+      "pinyin": "Yéye zuò zài shāfā shàng dǎdǔn.",
+      "english": "Grandpa is dozing on the sofa."
+    }
   },
   {
     "character": "眯",
@@ -2017,7 +4820,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "笑眯眯",
+        "pinyin": "xiàomīmī",
+        "english": "smiling with narrowed eyes"
+      },
+      {
+        "chinese": "眯眼",
+        "pinyin": "mīyǎn",
+        "english": "to narrow the eyes"
+      },
+      {
+        "chinese": "眯缝",
+        "pinyin": "mīfeng",
+        "english": "to squint"
+      }
+    ],
+    "sentence": {
+      "chinese": "阳光太亮，我只好眯起眼睛。",
+      "pinyin": "Yángguāng tài liàng, wǒ zhǐhǎo mī qǐ yǎnjing.",
+      "english": "The sunlight was so bright that I had to narrow my eyes."
+    }
   },
   {
     "character": "眶",
@@ -2029,7 +4853,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "眼眶",
+        "pinyin": "yǎnkuàng",
+        "english": "eye socket"
+      },
+      {
+        "chinese": "热泪盈眶",
+        "pinyin": "rèlèiyíngkuàng",
+        "english": "eyes brimming with tears"
+      }
+    ],
+    "sentence": {
+      "chinese": "听到这个消息，她的眼眶红了。",
+      "pinyin": "Tīngdào zhège xiāoxi, tā de yǎnkuàng hóng le.",
+      "english": "When she heard the news, her eyes turned red."
+    }
   },
   {
     "character": "眺",
@@ -2041,7 +4881,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "远眺",
+        "pinyin": "yuǎntiào",
+        "english": "to gaze into the distance"
+      },
+      {
+        "chinese": "眺望",
+        "pinyin": "tiàowàng",
+        "english": "to look far away"
+      }
+    ],
+    "sentence": {
+      "chinese": "我们站在山顶远眺，景色很美。",
+      "pinyin": "Wǒmen zhàn zài shāndǐng yuǎntiào, jǐngsè hěn měi.",
+      "english": "We stood on the mountaintop looking far away, and the view was beautiful."
+    }
   },
   {
     "character": "睬",
@@ -2053,7 +4909,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "理睬",
+        "pinyin": "lǐcǎi",
+        "english": "to pay attention to"
+      },
+      {
+        "chinese": "不理不睬",
+        "pinyin": "bùlǐbùcǎi",
+        "english": "to completely ignore"
+      }
+    ],
+    "sentence": {
+      "chinese": "他生气了，谁也不理睬。",
+      "pinyin": "Tā shēngqì le, shéi yě bù lǐcǎi.",
+      "english": "He is angry and ignores everyone."
+    }
   },
   {
     "character": "瞅",
@@ -2065,7 +4937,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "瞅见",
+        "pinyin": "chǒujiàn",
+        "english": "to see"
+      },
+      {
+        "chinese": "瞅睬",
+        "pinyin": "chǒucǎi",
+        "english": "to pay attention to"
+      }
+    ],
+    "sentence": {
+      "chinese": "我瞅见他往那边走了。",
+      "pinyin": "Wǒ chǒujiàn tā wǎng nàbiān zǒu le.",
+      "english": "I saw him go that way."
+    }
   },
   {
     "character": "矗",
@@ -2077,7 +4965,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "矗立",
+        "pinyin": "chùlì",
+        "english": "to stand tall"
+      },
+      {
+        "chinese": "高矗",
+        "pinyin": "gāochù",
+        "english": "towering"
+      }
+    ],
+    "sentence": {
+      "chinese": "一座高塔矗立在城市中心。",
+      "pinyin": "Yī zuò gāo tǎ chùlì zài chéngshì zhōngxīn.",
+      "english": "A tall tower stands in the center of the city."
+    }
   },
   {
     "character": "矢",
@@ -2090,7 +4994,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "矢口否认",
+        "pinyin": "shǐkǒufǒurèn",
+        "english": "to flatly deny"
+      },
+      {
+        "chinese": "有的放矢",
+        "pinyin": "yǒudìfàngshǐ",
+        "english": "to aim at a target"
+      },
+      {
+        "chinese": "箭矢",
+        "pinyin": "jiànshǐ",
+        "english": "arrow"
+      }
+    ],
+    "sentence": {
+      "chinese": "他矢口否认打破了杯子。",
+      "pinyin": "Tā shǐkǒu fǒurèn dǎpò le bēizi.",
+      "english": "He flatly denied breaking the cup."
+    }
   },
   {
     "character": "矣",
@@ -2102,7 +5027,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "往事已矣",
+        "pinyin": "wǎngshìyǐyǐ",
+        "english": "the past is gone"
+      },
+      {
+        "chinese": "命不久矣",
+        "pinyin": "mìngbùjiǔyǐ",
+        "english": "at death's door"
+      }
+    ],
+    "sentence": {
+      "chinese": "往事已矣，我们向前看吧。",
+      "pinyin": "Wǎngshì yǐyǐ, wǒmen xiàng qián kàn ba.",
+      "english": "The past is gone, so let us look ahead."
+    }
   },
   {
     "character": "砌",
@@ -2115,7 +5056,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "砌砖",
+        "pinyin": "qìzhuān",
+        "english": "to lay bricks"
+      },
+      {
+        "chinese": "堆砌",
+        "pinyin": "duīqì",
+        "english": "to pile up"
+      },
+      {
+        "chinese": "铺砌",
+        "pinyin": "pūqì",
+        "english": "to pave"
+      }
+    ],
+    "sentence": {
+      "chinese": "工人正在用砖砌一堵墙。",
+      "pinyin": "Gōngrén zhèngzài yòng zhuān qì yī dǔ qiáng.",
+      "english": "The workers are building a wall with bricks."
+    }
   },
   {
     "character": "磊",
@@ -2128,7 +5090,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "光明磊落",
+        "pinyin": "guāngmínglěiluò",
+        "english": "open and honest"
+      },
+      {
+        "chinese": "磊落",
+        "pinyin": "lěiluò",
+        "english": "upright"
+      }
+    ],
+    "sentence": {
+      "chinese": "他做事光明磊落，大家都信任他。",
+      "pinyin": "Tā zuòshì guāngmínglěiluò, dàjiā dōu xìnrèn tā.",
+      "english": "He acts openly and honestly, so everyone trusts him."
+    }
   },
   {
     "character": "磋",
@@ -2141,7 +5119,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "切磋",
+        "pinyin": "qiēcuō",
+        "english": "to learn from each other"
+      },
+      {
+        "chinese": "磋商",
+        "pinyin": "cuōshāng",
+        "english": "to negotiate"
+      }
+    ],
+    "sentence": {
+      "chinese": "我和同学常在一起切磋棋艺。",
+      "pinyin": "Wǒ hé tóngxué cháng zài yīqǐ qiēcuō qíyì.",
+      "english": "My classmates and I often practice chess together and learn from each other."
+    }
   },
   {
     "character": "秤",
@@ -2153,7 +5147,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "杆秤",
+        "pinyin": "gǎnchèng",
+        "english": "steelyard scale"
+      },
+      {
+        "chinese": "磅秤",
+        "pinyin": "bàngchèng",
+        "english": "platform scale"
+      },
+      {
+        "chinese": "秤杆",
+        "pinyin": "chènggǎn",
+        "english": "beam of a scale"
+      }
+    ],
+    "sentence": {
+      "chinese": "菜农用秤称了一下白菜。",
+      "pinyin": "Càinóng yòng chèng chēng le yīxià báicài.",
+      "english": "The vegetable farmer weighed the cabbage on a scale."
+    }
   },
   {
     "character": "秧",
@@ -2165,7 +5180,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "插秧",
+        "pinyin": "chāyāng",
+        "english": "to plant rice seedlings"
+      },
+      {
+        "chinese": "秧苗",
+        "pinyin": "yāngmiáo",
+        "english": "seedling"
+      },
+      {
+        "chinese": "秧歌",
+        "pinyin": "yāngge",
+        "english": "rural folk dance"
+      }
+    ],
+    "sentence": {
+      "chinese": "春天农民在田里插秧。",
+      "pinyin": "Chūntiān nóngmín zài tián lǐ chāyāng.",
+      "english": "In spring the farmers plant rice seedlings in the fields."
+    }
   },
   {
     "character": "稠",
@@ -2178,7 +5214,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "稠密",
+        "pinyin": "chóumì",
+        "english": "dense"
+      },
+      {
+        "chinese": "浓稠",
+        "pinyin": "nóngchóu",
+        "english": "thick"
+      },
+      {
+        "chinese": "粘稠",
+        "pinyin": "niánchóu",
+        "english": "thick and sticky"
+      }
+    ],
+    "sentence": {
+      "chinese": "这碗粥太稠了，再加点水吧。",
+      "pinyin": "Zhè wǎn zhōu tài chóu le, zài jiā diǎn shuǐ ba.",
+      "english": "This porridge is too thick, so add some more water."
+    }
   },
   {
     "character": "稼",
@@ -2190,7 +5247,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "庄稼",
+        "pinyin": "zhuāngjia",
+        "english": "crops"
+      },
+      {
+        "chinese": "庄稼地",
+        "pinyin": "zhuāngjiadì",
+        "english": "crop field"
+      },
+      {
+        "chinese": "庄稼人",
+        "pinyin": "zhuāngjiarén",
+        "english": "farmer"
+      }
+    ],
+    "sentence": {
+      "chinese": "今年雨水多，庄稼长得很好。",
+      "pinyin": "Jīnnián yǔshuǐ duō, zhuāngjia zhǎng de hěn hǎo.",
+      "english": "There was plenty of rain this year, so the crops are growing well."
+    }
   },
   {
     "character": "窘",
@@ -2203,7 +5281,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "窘境",
+        "pinyin": "jiǒngjìng",
+        "english": "awkward situation"
+      },
+      {
+        "chinese": "窘迫",
+        "pinyin": "jiǒngpò",
+        "english": "in distress"
+      },
+      {
+        "chinese": "发窘",
+        "pinyin": "fājiǒng",
+        "english": "to feel embarrassed"
+      }
+    ],
+    "sentence": {
+      "chinese": "他忘了带钱，觉得非常窘迫。",
+      "pinyin": "Tā wàng le dài qián, juéde fēicháng jiǒngpò.",
+      "english": "He forgot to bring money and felt very embarrassed."
+    }
   },
   {
     "character": "窿",
@@ -2215,7 +5314,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "窟窿",
+        "pinyin": "kūlong",
+        "english": "hole"
+      },
+      {
+        "chinese": "窟窿眼",
+        "pinyin": "kūlongyǎn",
+        "english": "small hole"
+      }
+    ],
+    "sentence": {
+      "chinese": "我的袜子上破了一个窟窿。",
+      "pinyin": "Wǒ de wàzi shàng pò le yī gè kūlong.",
+      "english": "There is a hole in my sock."
+    }
   },
   {
     "character": "竿",
@@ -2227,7 +5342,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "鱼竿",
+        "pinyin": "yúgān",
+        "english": "fishing rod"
+      },
+      {
+        "chinese": "竹竿",
+        "pinyin": "zhúgān",
+        "english": "bamboo pole"
+      },
+      {
+        "chinese": "钓竿",
+        "pinyin": "diàogān",
+        "english": "fishing rod"
+      }
+    ],
+    "sentence": {
+      "chinese": "爸爸带着鱼竿去河边钓鱼。",
+      "pinyin": "Bàba dàizhe yúgān qù hébiān diàoyú.",
+      "english": "Dad took his fishing rod to the river to fish."
+    }
   },
   {
     "character": "筐",
@@ -2239,7 +5375,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "车筐",
+        "pinyin": "chēkuāng",
+        "english": "bicycle basket"
+      },
+      {
+        "chinese": "箩筐",
+        "pinyin": "luókuāng",
+        "english": "large wicker basket"
+      },
+      {
+        "chinese": "篮筐",
+        "pinyin": "lánkuāng",
+        "english": "basket"
+      }
+    ],
+    "sentence": {
+      "chinese": "她把苹果放进了自行车的车筐里。",
+      "pinyin": "Tā bǎ píngguǒ fàng jìn le zìxíngchē de chēkuāng lǐ.",
+      "english": "She put the apples into the basket of her bicycle."
+    }
   },
   {
     "character": "筷",
@@ -2251,7 +5408,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "筷子",
+        "pinyin": "kuàizi",
+        "english": "chopsticks"
+      },
+      {
+        "chinese": "碗筷",
+        "pinyin": "wǎnkuài",
+        "english": "bowls and chopsticks"
+      },
+      {
+        "chinese": "公筷",
+        "pinyin": "gōngkuài",
+        "english": "serving chopsticks"
+      }
+    ],
+    "sentence": {
+      "chinese": "请给我一双筷子。",
+      "pinyin": "Qǐng gěi wǒ yī shuāng kuàizi.",
+      "english": "Please give me a pair of chopsticks."
+    }
   },
   {
     "character": "簇",
@@ -2264,7 +5442,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "簇拥",
+        "pinyin": "cùyōng",
+        "english": "to crowd around"
+      },
+      {
+        "chinese": "簇新",
+        "pinyin": "cùxīn",
+        "english": "brand-new"
+      },
+      {
+        "chinese": "花簇",
+        "pinyin": "huācù",
+        "english": "bunch of flowers"
+      }
+    ],
+    "sentence": {
+      "chinese": "花园里开着一簇红花。",
+      "pinyin": "Huāyuán lǐ kāizhe yī cù hóng huā.",
+      "english": "A cluster of red flowers is blooming in the garden."
+    }
   },
   {
     "character": "簸",
@@ -2277,7 +5476,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "颠簸",
+        "pinyin": "diānbǒ",
+        "english": "to be jolted around"
+      },
+      {
+        "chinese": "簸扬",
+        "pinyin": "bǒyáng",
+        "english": "to winnow"
+      }
+    ],
+    "sentence": {
+      "chinese": "路不平，车颠簸得很厉害。",
+      "pinyin": "Lù bù píng, chē diānbǒ de hěn lìhai.",
+      "english": "The road is uneven and the car is jolting badly."
+    }
   },
   {
     "character": "籽",
@@ -2289,7 +5504,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "菜籽油",
+        "pinyin": "càizǐyóu",
+        "english": "rapeseed oil"
+      },
+      {
+        "chinese": "菜籽",
+        "pinyin": "càizǐ",
+        "english": "vegetable seeds"
+      },
+      {
+        "chinese": "草籽",
+        "pinyin": "cǎozǐ",
+        "english": "grass seed"
+      }
+    ],
+    "sentence": {
+      "chinese": "这种西瓜没有籽。",
+      "pinyin": "Zhè zhǒng xīguā méiyǒu zǐ.",
+      "english": "This kind of watermelon has no seeds."
+    }
   },
   {
     "character": "粕",
@@ -2301,7 +5537,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "糟粕",
+        "pinyin": "zāopò",
+        "english": "worthless leftovers"
+      },
+      {
+        "chinese": "豆粕",
+        "pinyin": "dòupò",
+        "english": "soybean meal"
+      }
+    ],
+    "sentence": {
+      "chinese": "我们要取其精华，去其糟粕。",
+      "pinyin": "Wǒmen yào qǔ qí jīnghuá, qù qí zāopò.",
+      "english": "We should keep the best and discard the worthless."
+    }
   },
   {
     "character": "粽",
@@ -2313,7 +5565,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "粽子",
+        "pinyin": "zòngzi",
+        "english": "sticky rice dumpling"
+      },
+      {
+        "chinese": "粽叶",
+        "pinyin": "zòngyè",
+        "english": "leaf for wrapping dumplings"
+      }
+    ],
+    "sentence": {
+      "chinese": "端午节我们一起包粽子。",
+      "pinyin": "Duānwǔjié wǒmen yīqǐ bāo zòngzi.",
+      "english": "At the Dragon Boat Festival we make rice dumplings together."
+    }
   },
   {
     "character": "紊",
@@ -2325,7 +5593,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "紊乱",
+        "pinyin": "wěnluàn",
+        "english": "disorder"
+      },
+      {
+        "chinese": "有条不紊",
+        "pinyin": "yǒutiáobùwěn",
+        "english": "orderly and methodical"
+      }
+    ],
+    "sentence": {
+      "chinese": "他的房间收拾得有条不紊。",
+      "pinyin": "Tā de fángjiān shōushi de yǒutiáobùwěn.",
+      "english": "His room is kept neat and orderly."
+    }
   },
   {
     "character": "絮",
@@ -2338,7 +5622,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "柳絮",
+        "pinyin": "liǔxù",
+        "english": "willow catkin"
+      },
+      {
+        "chinese": "棉絮",
+        "pinyin": "miánxù",
+        "english": "cotton wadding"
+      },
+      {
+        "chinese": "絮叨",
+        "pinyin": "xùdao",
+        "english": "long-winded"
+      }
+    ],
+    "sentence": {
+      "chinese": "春天，柳絮在空中飘来飘去。",
+      "pinyin": "Chūntiān, liǔxù zài kōngzhōng piāo lái piāo qù.",
+      "english": "In spring, willow fluff drifts about in the air."
+    }
   },
   {
     "character": "绯",
@@ -2350,7 +5655,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "绯红",
+        "pinyin": "fēihóng",
+        "english": "crimson"
+      }
+    ],
+    "sentence": {
+      "chinese": "夕阳把天空染得绯红。",
+      "pinyin": "Xīyáng bǎ tiānkōng rǎn de fēihóng.",
+      "english": "The setting sun dyed the sky crimson."
+    }
   },
   {
     "character": "缕",
@@ -2363,7 +5679,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "千丝万缕",
+        "pinyin": "qiānsīwànlǚ",
+        "english": "intricately interconnected"
+      },
+      {
+        "chinese": "丝缕",
+        "pinyin": "sīlǚ",
+        "english": "silk thread"
+      }
+    ],
+    "sentence": {
+      "chinese": "一缕阳光照进了房间。",
+      "pinyin": "Yī lǚ yángguāng zhào jìn le fángjiān.",
+      "english": "A ray of sunlight shone into the room."
+    }
   },
   {
     "character": "缤",
@@ -2375,7 +5707,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "缤纷",
+        "pinyin": "bīnfēn",
+        "english": "colorful and varied"
+      },
+      {
+        "chinese": "五彩缤纷",
+        "pinyin": "wǔcǎibīnfēn",
+        "english": "dazzlingly colorful"
+      }
+    ],
+    "sentence": {
+      "chinese": "公园里的花五彩缤纷。",
+      "pinyin": "Gōngyuán lǐ de huā wǔcǎibīnfēn.",
+      "english": "The flowers in the park are dazzlingly colorful."
+    }
   },
   {
     "character": "耘",
@@ -2387,7 +5735,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "耕耘",
+        "pinyin": "gēngyún",
+        "english": "to plow and weed"
+      }
+    ],
+    "sentence": {
+      "chinese": "农民在田里辛勤耕耘。",
+      "pinyin": "Nóngmín zài tián lǐ xīnqín gēngyún.",
+      "english": "The farmers work hard in the fields."
+    }
   },
   {
     "character": "胧",
@@ -2399,7 +5758,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "朦胧",
+        "pinyin": "ménglóng",
+        "english": "hazy"
+      },
+      {
+        "chinese": "朦胧诗",
+        "pinyin": "ménglóngshī",
+        "english": "hazy modern poetry"
+      }
+    ],
+    "sentence": {
+      "chinese": "晨雾中，远处的山很朦胧。",
+      "pinyin": "Chénwù zhōng, yuǎnchù de shān hěn ménglóng.",
+      "english": "In the morning mist, the distant hills look hazy."
+    }
   },
   {
     "character": "腆",
@@ -2411,7 +5786,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "腼腆",
+        "pinyin": "miǎntiǎn",
+        "english": "shy"
+      }
+    ],
+    "sentence": {
+      "chinese": "弟弟见了生人有点儿腼腆。",
+      "pinyin": "Dìdi jiàn le shēngrén yǒudiǎnr miǎntiǎn.",
+      "english": "My younger brother is a bit shy around strangers."
+    }
   },
   {
     "character": "腼",
@@ -2423,7 +5809,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "腼腆",
+        "pinyin": "miǎntiǎn",
+        "english": "shy"
+      }
+    ],
+    "sentence": {
+      "chinese": "她站在台上，笑得很腼腆。",
+      "pinyin": "Tā zhàn zài tái shàng, xiào de hěn miǎntiǎn.",
+      "english": "She stood on the stage and smiled shyly."
+    }
   },
   {
     "character": "膳",
@@ -2435,7 +5832,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "膳食",
+        "pinyin": "shànshí",
+        "english": "meals"
+      },
+      {
+        "chinese": "用膳",
+        "pinyin": "yòngshàn",
+        "english": "to dine"
+      },
+      {
+        "chinese": "药膳",
+        "pinyin": "yàoshàn",
+        "english": "medicinal cuisine"
+      }
+    ],
+    "sentence": {
+      "chinese": "学校的膳食很好，有菜也有肉。",
+      "pinyin": "Xuéxiào de shànshí hěn hǎo, yǒu cài yě yǒu ròu.",
+      "english": "The school meals are good, with both vegetables and meat."
+    }
   },
   {
     "character": "舵",
@@ -2447,7 +5865,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "掌舵",
+        "pinyin": "zhǎngduò",
+        "english": "to steer a ship"
+      },
+      {
+        "chinese": "舵手",
+        "pinyin": "duòshǒu",
+        "english": "helmsman"
+      },
+      {
+        "chinese": "船舵",
+        "pinyin": "chuánduò",
+        "english": "rudder"
+      }
+    ],
+    "sentence": {
+      "chinese": "爸爸坐在船尾掌舵。",
+      "pinyin": "Bàba zuò zài chuánwěi zhǎngduò.",
+      "english": "Dad sits at the stern and steers."
+    }
   },
   {
     "character": "苟",
@@ -2459,7 +5898,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "一丝不苟",
+        "pinyin": "yīsībùgǒu",
+        "english": "meticulous"
+      },
+      {
+        "chinese": "苟且",
+        "pinyin": "gǒuqiě",
+        "english": "to muddle along"
+      },
+      {
+        "chinese": "不敢苟同",
+        "pinyin": "bùgǎngǒutóng",
+        "english": "to beg to differ"
+      }
+    ],
+    "sentence": {
+      "chinese": "他做事一丝不苟。",
+      "pinyin": "Tā zuòshì yīsībùgǒu.",
+      "english": "He is meticulous in his work."
+    }
   },
   {
     "character": "茁",
@@ -2472,7 +5932,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "茁壮",
+        "pinyin": "zhuózhuàng",
+        "english": "healthy and strong"
+      }
+    ],
+    "sentence": {
+      "chinese": "小树苗在春雨中茁壮成长。",
+      "pinyin": "Xiǎo shùmiáo zài chūnyǔ zhōng zhuózhuàng chéngzhǎng.",
+      "english": "The little sapling grows strong in the spring rain."
+    }
   },
   {
     "character": "荤",
@@ -2485,7 +5956,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "荤菜",
+        "pinyin": "hūncài",
+        "english": "meat dish"
+      },
+      {
+        "chinese": "荤素",
+        "pinyin": "hūnsù",
+        "english": "meat and vegetables"
+      },
+      {
+        "chinese": "荤腥",
+        "pinyin": "hūnxīng",
+        "english": "meat and fish"
+      }
+    ],
+    "sentence": {
+      "chinese": "今天的菜有荤有素。",
+      "pinyin": "Jīntiān de cài yǒu hūn yǒu sù.",
+      "english": "Today's dishes include both meat and vegetables."
+    }
   },
   {
     "character": "荧",
@@ -2498,7 +5990,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "荧光",
+        "pinyin": "yíngguāng",
+        "english": "fluorescent light"
+      },
+      {
+        "chinese": "荧幕",
+        "pinyin": "yíngmù",
+        "english": "television screen"
+      },
+      {
+        "chinese": "荧屏",
+        "pinyin": "yíngpíng",
+        "english": "fluorescent screen"
+      }
+    ],
+    "sentence": {
+      "chinese": "我用荧光笔画出重点。",
+      "pinyin": "Wǒ yòng yíngguāngbǐ huà chū zhòngdiǎn.",
+      "english": "I mark the key points with a highlighter."
+    }
   },
   {
     "character": "莅",
@@ -2511,7 +6024,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "莅临",
+        "pinyin": "lìlín",
+        "english": "to arrive as a guest"
+      },
+      {
+        "chinese": "莅会",
+        "pinyin": "lìhuì",
+        "english": "to attend a meeting"
+      }
+    ],
+    "sentence": {
+      "chinese": "欢迎各位莅临我们的学校。",
+      "pinyin": "Huānyíng gèwèi lìlín wǒmen de xuéxiào.",
+      "english": "Welcome, everyone, to our school."
+    }
   },
   {
     "character": "莉",
@@ -2523,7 +6052,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "茉莉花",
+        "pinyin": "mòlihuā",
+        "english": "jasmine"
+      },
+      {
+        "chinese": "茉莉",
+        "pinyin": "mòlì",
+        "english": "jasmine"
+      }
+    ],
+    "sentence": {
+      "chinese": "我喜欢喝热的茉莉花茶。",
+      "pinyin": "Wǒ xǐhuan hē rè de mòlihuāchá.",
+      "english": "I like drinking hot jasmine tea."
+    }
   },
   {
     "character": "莹",
@@ -2535,7 +6080,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "晶莹",
+        "pinyin": "jīngyíng",
+        "english": "sparkling and translucent"
+      },
+      {
+        "chinese": "清莹",
+        "pinyin": "qīngyíng",
+        "english": "clear and glistening"
+      }
+    ],
+    "sentence": {
+      "chinese": "草叶上挂着晶莹的露珠。",
+      "pinyin": "Cǎoyè shàng guàzhe jīngyíng de lùzhū.",
+      "english": "Sparkling dewdrops hang on the blades of grass."
+    }
   },
   {
     "character": "萍",
@@ -2548,7 +6109,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "浮萍",
+        "pinyin": "fúpíng",
+        "english": "duckweed"
+      },
+      {
+        "chinese": "萍水相逢",
+        "pinyin": "píngshuǐxiāngféng",
+        "english": "to meet by chance"
+      }
+    ],
+    "sentence": {
+      "chinese": "池塘里漂着一层绿绿的浮萍。",
+      "pinyin": "Chítáng lǐ piāozhe yī céng lǜlǜ de fúpíng.",
+      "english": "Green duckweed floats on the pond."
+    }
   },
   {
     "character": "萨",
@@ -2560,7 +6137,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "披萨",
+        "pinyin": "pīsà",
+        "english": "pizza"
+      },
+      {
+        "chinese": "比萨",
+        "pinyin": "bǐsà",
+        "english": "pizza"
+      },
+      {
+        "chinese": "比萨饼",
+        "pinyin": "bǐsàbǐng",
+        "english": "pizza"
+      }
+    ],
+    "sentence": {
+      "chinese": "晚饭我想吃一块披萨。",
+      "pinyin": "Wǎnfàn wǒ xiǎng chī yī kuài pīsà.",
+      "english": "I would like a slice of pizza for dinner."
+    }
   },
   {
     "character": "蒂",
@@ -2572,7 +6170,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "根深蒂固",
+        "pinyin": "gēnshēndìgù",
+        "english": "deep-rooted"
+      },
+      {
+        "chinese": "瓜熟蒂落",
+        "pinyin": "guāshúdìluò",
+        "english": "things happen when the time is ripe"
+      },
+      {
+        "chinese": "芥蒂",
+        "pinyin": "jièdì",
+        "english": "hard feelings"
+      }
+    ],
+    "sentence": {
+      "chinese": "她摘掉草莓的蒂，洗了洗就吃了。",
+      "pinyin": "Tā zhāidiào cǎoméi de dì, xǐ le xǐ jiù chī le.",
+      "english": "She pulled off the strawberry stem, rinsed it and ate it."
+    }
   },
   {
     "character": "蔚",
@@ -2585,7 +6204,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "蔚蓝",
+        "pinyin": "wèilán",
+        "english": "azure"
+      },
+      {
+        "chinese": "蔚然成风",
+        "pinyin": "wèiránchéngfēng",
+        "english": "to become common practice"
+      },
+      {
+        "chinese": "蔚为大观",
+        "pinyin": "wèiwéidàguān",
+        "english": "a magnificent sight"
+      }
+    ],
+    "sentence": {
+      "chinese": "海水和天空都是蔚蓝色的。",
+      "pinyin": "Hǎishuǐ hé tiānkōng dōu shì wèilánsè de.",
+      "english": "Both the sea and the sky are azure."
+    }
   },
   {
     "character": "蔼",
@@ -2597,7 +6237,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "和蔼",
+        "pinyin": "hé'ǎi",
+        "english": "kindly"
+      },
+      {
+        "chinese": "和蔼可亲",
+        "pinyin": "hé'ǎikěqīn",
+        "english": "warm and friendly"
+      }
+    ],
+    "sentence": {
+      "chinese": "我们的老师说话很和蔼。",
+      "pinyin": "Wǒmen de lǎoshī shuōhuà hěn hé'ǎi.",
+      "english": "Our teacher speaks very kindly."
+    }
   },
   {
     "character": "藐",
@@ -2609,7 +6265,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "藐视",
+        "pinyin": "miǎoshì",
+        "english": "to look down on"
+      },
+      {
+        "chinese": "藐法",
+        "pinyin": "miǎofǎ",
+        "english": "to disregard the law"
+      }
+    ],
+    "sentence": {
+      "chinese": "我们不应该藐视任何人。",
+      "pinyin": "Wǒmen bù yīnggāi miǎoshì rènhé rén.",
+      "english": "We should not look down on anyone."
+    }
   },
   {
     "character": "蘸",
@@ -2621,7 +6293,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "蘸酱",
+        "pinyin": "zhànjiàng",
+        "english": "to dip in sauce"
+      }
+    ],
+    "sentence": {
+      "chinese": "饺子蘸点儿醋更好吃。",
+      "pinyin": "Jiǎozi zhàn diǎnr cù gèng hǎochī.",
+      "english": "Dumplings taste better dipped in a little vinegar."
+    }
   },
   {
     "character": "虔",
@@ -2633,7 +6316,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "虔诚",
+        "pinyin": "qiánchéng",
+        "english": "devout"
+      },
+      {
+        "chinese": "虔敬",
+        "pinyin": "qiánjìng",
+        "english": "reverent"
+      }
+    ],
+    "sentence": {
+      "chinese": "她虔诚地许了一个愿。",
+      "pinyin": "Tā qiánchéng de xǔ le yī gè yuàn.",
+      "english": "She made a wish with all her heart."
+    }
   },
   {
     "character": "蛀",
@@ -2646,7 +6345,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "蛀牙",
+        "pinyin": "zhùyá",
+        "english": "tooth decay"
+      },
+      {
+        "chinese": "蛀虫",
+        "pinyin": "zhùchóng",
+        "english": "wood-boring insect"
+      },
+      {
+        "chinese": "虫蛀",
+        "pinyin": "chóngzhù",
+        "english": "damaged by worms"
+      }
+    ],
+    "sentence": {
+      "chinese": "糖吃多了容易长蛀牙。",
+      "pinyin": "Táng chī duō le róngyì zhǎng zhùyá.",
+      "english": "Eating too much sugar easily gives you cavities."
+    }
   },
   {
     "character": "螃",
@@ -2658,7 +6378,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "螃蟹",
+        "pinyin": "pángxiè",
+        "english": "crab"
+      }
+    ],
+    "sentence": {
+      "chinese": "螃蟹在沙滩上横着走。",
+      "pinyin": "Pángxiè zài shātān shàng héngzhe zǒu.",
+      "english": "A crab walks sideways on the beach."
+    }
   },
   {
     "character": "袱",
@@ -2670,7 +6401,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "包袱",
+        "pinyin": "bāofu",
+        "english": "bundle in a cloth wrapper"
+      },
+      {
+        "chinese": "思想包袱",
+        "pinyin": "sīxiǎngbāofu",
+        "english": "mental burden"
+      }
+    ],
+    "sentence": {
+      "chinese": "他背着一个大包袱上了火车。",
+      "pinyin": "Tā bēizhe yī gè dà bāofu shàng le huǒchē.",
+      "english": "He boarded the train carrying a big bundle on his back."
+    }
   },
   {
     "character": "裔",
@@ -2682,7 +6429,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "后裔",
+        "pinyin": "hòuyì",
+        "english": "descendant"
+      },
+      {
+        "chinese": "族裔",
+        "pinyin": "zúyì",
+        "english": "ethnic group"
+      },
+      {
+        "chinese": "少数族裔",
+        "pinyin": "shǎoshùzúyì",
+        "english": "ethnic minority"
+      }
+    ],
+    "sentence": {
+      "chinese": "她是中国移民的后裔，在美国长大。",
+      "pinyin": "Tā shì Zhōngguó yímín de hòuyì, zài Měiguó zhǎngdà.",
+      "english": "She is a descendant of Chinese immigrants and grew up in the United States."
+    }
   },
   {
     "character": "裳",
@@ -2694,7 +6462,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "衣裳",
+        "pinyin": "yīshang",
+        "english": "clothes"
+      }
+    ],
+    "sentence": {
+      "chinese": "外面下雨了，快把衣裳收进来。",
+      "pinyin": "Wàimiàn xià yǔ le, kuài bǎ yīshang shōu jìnlai.",
+      "english": "It is raining outside, so quickly bring the clothes in."
+    }
   },
   {
     "character": "褒",
@@ -2706,7 +6485,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "褒扬",
+        "pinyin": "bāoyáng",
+        "english": "to praise"
+      },
+      {
+        "chinese": "褒义词",
+        "pinyin": "bāoyìcí",
+        "english": "word with a positive tone"
+      },
+      {
+        "chinese": "褒贬",
+        "pinyin": "bāobiǎn",
+        "english": "to praise or criticize"
+      }
+    ],
+    "sentence": {
+      "chinese": "老师在班上褒扬了他的努力。",
+      "pinyin": "Lǎoshī zài bān shàng bāoyáng le tā de nǔlì.",
+      "english": "The teacher praised his effort in front of the class."
+    }
   },
   {
     "character": "讥",
@@ -2718,7 +6518,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "讥笑",
+        "pinyin": "jīxiào",
+        "english": "to sneer at"
+      },
+      {
+        "chinese": "讥讽",
+        "pinyin": "jīfěng",
+        "english": "to mock"
+      }
+    ],
+    "sentence": {
+      "chinese": "不要讥笑别人的错误。",
+      "pinyin": "Bù yào jīxiào biérén de cuòwù.",
+      "english": "Do not laugh at other people's mistakes."
+    }
   },
   {
     "character": "讹",
@@ -2731,7 +6547,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "讹传",
+        "pinyin": "échuán",
+        "english": "false rumor"
+      },
+      {
+        "chinese": "讹诈",
+        "pinyin": "ézhà",
+        "english": "to extort"
+      },
+      {
+        "chinese": "以讹传讹",
+        "pinyin": "yǐ'échuán'é",
+        "english": "to spread falsehoods"
+      }
+    ],
+    "sentence": {
+      "chinese": "网上的消息有些是讹传，别轻易相信。",
+      "pinyin": "Wǎngshàng de xiāoxi yǒuxiē shì échuán, bié qīngyì xiāngxìn.",
+      "english": "Some news online is false, so do not believe it too easily."
+    }
   },
   {
     "character": "诠",
@@ -2743,7 +6580,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "诠释",
+        "pinyin": "quánshì",
+        "english": "to interpret"
+      },
+      {
+        "chinese": "诠解",
+        "pinyin": "quánjiě",
+        "english": "to explain a text"
+      }
+    ],
+    "sentence": {
+      "chinese": "每个人对这首歌的诠释都不一样。",
+      "pinyin": "Měi gè rén duì zhè shǒu gē de quánshì dōu bù yīyàng.",
+      "english": "Everyone interprets this song differently."
+    }
   },
   {
     "character": "诧",
@@ -2755,7 +6608,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "诧异",
+        "pinyin": "chàyì",
+        "english": "astonished"
+      },
+      {
+        "chinese": "惊诧",
+        "pinyin": "jīngchà",
+        "english": "to be surprised"
+      }
+    ],
+    "sentence": {
+      "chinese": "看到他突然回来，我们都很诧异。",
+      "pinyin": "Kàndào tā tūrán huílái, wǒmen dōu hěn chàyì.",
+      "english": "We were all astonished to see him suddenly come back."
+    }
   },
   {
     "character": "贾",
@@ -2767,7 +6636,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "商贾",
+        "pinyin": "shānggǔ",
+        "english": "merchant"
+      },
+      {
+        "chinese": "富商大贾",
+        "pinyin": "fùshāngdàgǔ",
+        "english": "wealthy merchants"
+      }
+    ],
+    "sentence": {
+      "chinese": "古代的商贾常常走很远的路。",
+      "pinyin": "Gǔdài de shānggǔ chángcháng zǒu hěn yuǎn de lù.",
+      "english": "Merchants in ancient times often traveled long distances."
+    }
   },
   {
     "character": "赃",
@@ -2779,7 +6664,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "赃物",
+        "pinyin": "zāngwù",
+        "english": "stolen goods"
+      },
+      {
+        "chinese": "赃款",
+        "pinyin": "zāngkuǎn",
+        "english": "stolen money"
+      },
+      {
+        "chinese": "栽赃",
+        "pinyin": "zāizāng",
+        "english": "to frame someone"
+      }
+    ],
+    "sentence": {
+      "chinese": "警察找到了小偷藏起来的赃物。",
+      "pinyin": "Jǐngchá zhǎodào le xiǎotōu cáng qǐlai de zāngwù.",
+      "english": "The police found the stolen goods the thief had hidden."
+    }
   },
   {
     "character": "赘",
@@ -2792,7 +6698,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "累赘",
+        "pinyin": "léizhui",
+        "english": "burdensome"
+      },
+      {
+        "chinese": "赘肉",
+        "pinyin": "zhuìròu",
+        "english": "excess body fat"
+      },
+      {
+        "chinese": "赘述",
+        "pinyin": "zhuìshù",
+        "english": "to say more than needed"
+      }
+    ],
+    "sentence": {
+      "chinese": "我想减掉肚子上的赘肉。",
+      "pinyin": "Wǒ xiǎng jiǎndiào dùzi shàng de zhuìròu.",
+      "english": "I want to lose the extra fat on my belly."
+    }
   },
   {
     "character": "赡",
@@ -2804,7 +6731,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "赡养",
+        "pinyin": "shànyǎng",
+        "english": "to support one's parents"
+      },
+      {
+        "chinese": "赡养费",
+        "pinyin": "shànyǎngfèi",
+        "english": "alimony"
+      }
+    ],
+    "sentence": {
+      "chinese": "子女有责任赡养父母。",
+      "pinyin": "Zǐnǚ yǒu zérèn shànyǎng fùmǔ.",
+      "english": "Children have a duty to support their parents."
+    }
   },
   {
     "character": "跷",
@@ -2817,7 +6760,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "跷跷板",
+        "pinyin": "qiāoqiāobǎn",
+        "english": "seesaw"
+      },
+      {
+        "chinese": "高跷",
+        "pinyin": "gāoqiāo",
+        "english": "stilts"
+      },
+      {
+        "chinese": "蹊跷",
+        "pinyin": "qīqiāo",
+        "english": "odd"
+      }
+    ],
+    "sentence": {
+      "chinese": "孩子们在公园里玩跷跷板。",
+      "pinyin": "Háizimen zài gōngyuán lǐ wán qiāoqiāobǎn.",
+      "english": "The children play on the seesaw in the park."
+    }
   },
   {
     "character": "踊",
@@ -2829,7 +6793,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "踊跃",
+        "pinyin": "yǒngyuè",
+        "english": "enthusiastic"
+      }
+    ],
+    "sentence": {
+      "chinese": "同学们踊跃报名参加比赛。",
+      "pinyin": "Tóngxuémen yǒngyuè bàomíng cānjiā bǐsài.",
+      "english": "The classmates eagerly signed up for the contest."
+    }
   },
   {
     "character": "踹",
@@ -2841,7 +6816,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "踹门",
+        "pinyin": "chuàimén",
+        "english": "to kick a door"
+      },
+      {
+        "chinese": "踹开",
+        "pinyin": "chuàikāi",
+        "english": "to kick open"
+      }
+    ],
+    "sentence": {
+      "chinese": "他一脚踹开了卡住的门。",
+      "pinyin": "Tā yī jiǎo chuàikāi le kǎzhù de mén.",
+      "english": "He kicked open the stuck door with one kick."
+    }
   },
   {
     "character": "蹊",
@@ -2853,7 +6844,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "蹊跷",
+        "pinyin": "qīqiāo",
+        "english": "odd"
+      }
+    ],
+    "sentence": {
+      "chinese": "这件事听起来很蹊跷，我们得问清楚。",
+      "pinyin": "Zhè jiàn shì tīng qǐlai hěn qīqiāo, wǒmen děi wèn qīngchu.",
+      "english": "This sounds odd, so we need to ask for details."
+    }
   },
   {
     "character": "蹋",
@@ -2865,7 +6867,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "糟蹋",
+        "pinyin": "zāotà",
+        "english": "to waste"
+      }
+    ],
+    "sentence": {
+      "chinese": "不要糟蹋粮食。",
+      "pinyin": "Bù yào zāotà liángshi.",
+      "english": "Do not waste food."
+    }
   },
   {
     "character": "蹬",
@@ -2878,7 +6891,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "脚蹬",
+        "pinyin": "jiǎodēng",
+        "english": "pedal"
+      },
+      {
+        "chinese": "蹬腿",
+        "pinyin": "dēngtuǐ",
+        "english": "to kick one's legs"
+      },
+      {
+        "chinese": "蹬脚",
+        "pinyin": "dēngjiǎo",
+        "english": "to stamp one's foot"
+      }
+    ],
+    "sentence": {
+      "chinese": "他用力蹬着自行车上坡。",
+      "pinyin": "Tā yònglì dēngzhe zìxíngchē shàng pō.",
+      "english": "He pedaled his bike hard up the slope."
+    }
   },
   {
     "character": "蹭",
@@ -2891,7 +6925,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "磨蹭",
+        "pinyin": "móceng",
+        "english": "to dawdle"
+      },
+      {
+        "chinese": "蹭饭",
+        "pinyin": "cèngfàn",
+        "english": "to freeload a meal"
+      },
+      {
+        "chinese": "蹭吃蹭喝",
+        "pinyin": "cèngchīcènghē",
+        "english": "to cadge meals and drinks"
+      }
+    ],
+    "sentence": {
+      "chinese": "小猫在我的腿上蹭来蹭去。",
+      "pinyin": "Xiǎomāo zài wǒ de tuǐ shàng cèng lái cèng qù.",
+      "english": "The kitten rubs against my leg again and again."
+    }
   },
   {
     "character": "躬",
@@ -2904,7 +6959,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "鞠躬",
+        "pinyin": "jūgōng",
+        "english": "to bow"
+      },
+      {
+        "chinese": "躬身",
+        "pinyin": "gōngshēn",
+        "english": "to bend over"
+      },
+      {
+        "chinese": "躬亲",
+        "pinyin": "gōngqīn",
+        "english": "to do personally"
+      }
+    ],
+    "sentence": {
+      "chinese": "他躬身捡起了地上的笔。",
+      "pinyin": "Tā gōngshēn jiǎnqǐ le dìshang de bǐ.",
+      "english": "He bent over and picked up the pen from the floor."
+    }
   },
   {
     "character": "辕",
@@ -2916,7 +6992,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "南辕北辙",
+        "pinyin": "nányuánběizhé",
+        "english": "to defeat one's own purpose"
+      },
+      {
+        "chinese": "车辕",
+        "pinyin": "chēyuán",
+        "english": "cart shaft"
+      },
+      {
+        "chinese": "驾辕",
+        "pinyin": "jiàyuán",
+        "english": "to pull a cart"
+      }
+    ],
+    "sentence": {
+      "chinese": "农夫把马套在车辕上。",
+      "pinyin": "Nóngfū bǎ mǎ tào zài chēyuán shàng.",
+      "english": "The farmer hitched the horse to the cart shafts."
+    }
   },
   {
     "character": "辗",
@@ -2928,7 +7025,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "辗转",
+        "pinyin": "zhǎnzhuǎn",
+        "english": "to toss in bed"
+      },
+      {
+        "chinese": "辗转反侧",
+        "pinyin": "zhǎnzhuǎnfǎncè",
+        "english": "to toss and turn restlessly"
+      }
+    ],
+    "sentence": {
+      "chinese": "他心里有事，在床上辗转反侧。",
+      "pinyin": "Tā xīnli yǒu shì, zài chuáng shàng zhǎnzhuǎnfǎncè.",
+      "english": "He has something on his mind and tosses and turns in bed."
+    }
   },
   {
     "character": "辫",
@@ -2940,7 +7053,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "辫子",
+        "pinyin": "biànzi",
+        "english": "braid"
+      },
+      {
+        "chinese": "马尾辫",
+        "pinyin": "mǎwěibiàn",
+        "english": "ponytail"
+      },
+      {
+        "chinese": "小辫子",
+        "pinyin": "xiǎobiànzi",
+        "english": "pigtail"
+      }
+    ],
+    "sentence": {
+      "chinese": "她梳着两条长长的辫子。",
+      "pinyin": "Tā shūzhe liǎng tiáo chángcháng de biànzi.",
+      "english": "She wears two long braids."
+    }
   },
   {
     "character": "迸",
@@ -2952,7 +7086,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "迸发",
+        "pinyin": "bèngfā",
+        "english": "to burst forth"
+      },
+      {
+        "chinese": "迸裂",
+        "pinyin": "bèngliè",
+        "english": "to split open"
+      }
+    ],
+    "sentence": {
+      "chinese": "听到好消息，大家迸发出欢呼声。",
+      "pinyin": "Tīngdào hǎo xiāoxi, dàjiā bèngfā chū huānhūshēng.",
+      "english": "On hearing the good news, everyone burst into cheers."
+    }
   },
   {
     "character": "遛",
@@ -2965,7 +7115,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "遛狗",
+        "pinyin": "liùgǒu",
+        "english": "to walk a dog"
+      },
+      {
+        "chinese": "遛弯",
+        "pinyin": "liùwān",
+        "english": "to take a stroll"
+      },
+      {
+        "chinese": "遛娃",
+        "pinyin": "liùwá",
+        "english": "to take a child out"
+      }
+    ],
+    "sentence": {
+      "chinese": "每天晚饭后，爷爷都去遛狗。",
+      "pinyin": "Měitiān wǎnfàn hòu, yéye dōu qù liùgǒu.",
+      "english": "Every day after dinner, Grandpa goes to walk the dog."
+    }
   },
   {
     "character": "邃",
@@ -2977,7 +7148,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "深邃",
+        "pinyin": "shēnsuì",
+        "english": "deep and profound"
+      },
+      {
+        "chinese": "幽邃",
+        "pinyin": "yōusuì",
+        "english": "deep and secluded"
+      }
+    ],
+    "sentence": {
+      "chinese": "深邃的夜空里挂着许多星星。",
+      "pinyin": "Shēnsuì de yèkōng lǐ guàzhe xǔduō xīngxing.",
+      "english": "Many stars hang in the deep night sky."
+    }
   },
   {
     "character": "郑",
@@ -2989,7 +7176,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "郑重",
+        "pinyin": "zhèngzhòng",
+        "english": "solemn"
+      },
+      {
+        "chinese": "郑重其事",
+        "pinyin": "zhèngzhòngqíshì",
+        "english": "in a serious manner"
+      }
+    ],
+    "sentence": {
+      "chinese": "他郑重地向大家道谢。",
+      "pinyin": "Tā zhèngzhòng de xiàng dàjiā dàoxiè.",
+      "english": "He solemnly thanked everyone."
+    }
   },
   {
     "character": "酌",
@@ -3002,7 +7205,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "斟酌",
+        "pinyin": "zhēnzhuó",
+        "english": "to consider carefully"
+      },
+      {
+        "chinese": "酌情",
+        "pinyin": "zhuóqíng",
+        "english": "to use discretion"
+      }
+    ],
+    "sentence": {
+      "chinese": "这封信的用词需要再斟酌一下。",
+      "pinyin": "Zhè fēng xìn de yòngcí xūyào zài zhēnzhuó yīxià.",
+      "english": "The wording of this letter needs more thought."
+    }
   },
   {
     "character": "酗",
@@ -3014,7 +7233,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "酗酒",
+        "pinyin": "xùjiǔ",
+        "english": "heavy drinking"
+      }
+    ],
+    "sentence": {
+      "chinese": "医生劝他不要酗酒。",
+      "pinyin": "Yīshēng quàn tā bù yào xùjiǔ.",
+      "english": "The doctor urged him not to drink heavily."
+    }
   },
   {
     "character": "酝",
@@ -3026,7 +7256,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "酝酿",
+        "pinyin": "yùnniàng",
+        "english": "to brew"
+      }
+    ],
+    "sentence": {
+      "chinese": "我正在酝酿一个新计划。",
+      "pinyin": "Wǒ zhèngzài yùnniàng yī gè xīn jìhuà.",
+      "english": "I am working out a new plan."
+    }
   },
   {
     "character": "酣",
@@ -3039,7 +7280,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "酣睡",
+        "pinyin": "hānshuì",
+        "english": "to sleep soundly"
+      },
+      {
+        "chinese": "酣畅",
+        "pinyin": "hānchàng",
+        "english": "unrestrained"
+      },
+      {
+        "chinese": "酣眠",
+        "pinyin": "hānmián",
+        "english": "to sleep soundly"
+      }
+    ],
+    "sentence": {
+      "chinese": "孩子玩累了，很快就酣睡起来。",
+      "pinyin": "Háizi wán lèi le, hěn kuài jiù hānshuì qǐlai.",
+      "english": "The child was tired from playing and soon fell fast asleep."
+    }
   },
   {
     "character": "钧",
@@ -3052,7 +7314,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "千钧一发",
+        "pinyin": "qiānjūnyīfà",
+        "english": "hanging by a thread"
+      }
+    ],
+    "sentence": {
+      "chinese": "千钧一发之际，他拉住了孩子。",
+      "pinyin": "Qiānjūnyīfà zhī jì, tā lā zhù le háizi.",
+      "english": "At the critical moment, he pulled the child back."
+    }
   },
   {
     "character": "锄",
@@ -3065,7 +7338,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "锄头",
+        "pinyin": "chútou",
+        "english": "hoe"
+      },
+      {
+        "chinese": "锄草",
+        "pinyin": "chúcǎo",
+        "english": "to hoe weeds"
+      },
+      {
+        "chinese": "锄地",
+        "pinyin": "chúdì",
+        "english": "to hoe the ground"
+      }
+    ],
+    "sentence": {
+      "chinese": "爷爷扛着锄头去地里干活。",
+      "pinyin": "Yéye kángzhe chútou qù dì lǐ gànhuó.",
+      "english": "Grandpa carries his hoe to work in the fields."
+    }
   },
   {
     "character": "锲",
@@ -3077,7 +7371,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "锲而不舍",
+        "pinyin": "qiè'érbùshě",
+        "english": "to persevere"
+      }
+    ],
+    "sentence": {
+      "chinese": "只要锲而不舍，你一定能成功。",
+      "pinyin": "Zhǐyào qiè'érbùshě, nǐ yīdìng néng chénggōng.",
+      "english": "As long as you persevere, you will surely succeed."
+    }
   },
   {
     "character": "阂",
@@ -3089,7 +7394,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "隔阂",
+        "pinyin": "géhé",
+        "english": "estrangement"
+      }
+    ],
+    "sentence": {
+      "chinese": "一次长谈消除了他们的隔阂。",
+      "pinyin": "Yī cì chángtán xiāochú le tāmen de géhé.",
+      "english": "One long talk cleared up the distance between them."
+    }
   },
   {
     "character": "阎",
@@ -3101,7 +7417,12 @@
         ]
       }
     ],
-    "words": []
+    "words": [],
+    "sentence": {
+      "chinese": "阎先生住在我家隔壁。",
+      "pinyin": "Yán xiānsheng zhù zài wǒ jiā gébì.",
+      "english": "Mr. Yan lives next door to my family."
+    }
   },
   {
     "character": "阱",
@@ -3113,7 +7434,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "陷阱",
+        "pinyin": "xiànjǐng",
+        "english": "pitfall"
+      },
+      {
+        "chinese": "气阱",
+        "pinyin": "qìjǐng",
+        "english": "air pocket"
+      }
+    ],
+    "sentence": {
+      "chinese": "猎人在路边挖了一个陷阱。",
+      "pinyin": "Lièrén zài lù biān wā le yī gè xiànjǐng.",
+      "english": "The hunter dug a trap by the road."
+    }
   },
   {
     "character": "陡",
@@ -3126,7 +7463,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "陡峭",
+        "pinyin": "dǒuqiào",
+        "english": "steep"
+      },
+      {
+        "chinese": "陡坡",
+        "pinyin": "dǒupō",
+        "english": "steep slope"
+      },
+      {
+        "chinese": "陡然",
+        "pinyin": "dǒurán",
+        "english": "suddenly"
+      }
+    ],
+    "sentence": {
+      "chinese": "这条山路又陡又窄，走起来很累。",
+      "pinyin": "Zhè tiáo shānlù yòu dǒu yòu zhǎi, zǒu qǐlai hěn lèi.",
+      "english": "This mountain path is steep and narrow, so walking it is tiring."
+    }
   },
   {
     "character": "雁",
@@ -3138,7 +7496,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "大雁",
+        "pinyin": "dàyàn",
+        "english": "wild goose"
+      },
+      {
+        "chinese": "鸿雁",
+        "pinyin": "hóngyàn",
+        "english": "swan goose"
+      },
+      {
+        "chinese": "雪雁",
+        "pinyin": "xuěyàn",
+        "english": "snow goose"
+      }
+    ],
+    "sentence": {
+      "chinese": "秋天，大雁成群结队地飞向南方。",
+      "pinyin": "Qiūtiān, dàyàn chéngqúnjiéduì de fēi xiàng nánfāng.",
+      "english": "In autumn, wild geese fly south in flocks."
+    }
   },
   {
     "character": "雹",
@@ -3150,7 +7529,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "冰雹",
+        "pinyin": "bīngbáo",
+        "english": "hail"
+      },
+      {
+        "chinese": "雹子",
+        "pinyin": "báozi",
+        "english": "hail"
+      },
+      {
+        "chinese": "雹灾",
+        "pinyin": "báozāi",
+        "english": "hail damage"
+      }
+    ],
+    "sentence": {
+      "chinese": "昨天下了一场冰雹。",
+      "pinyin": "Zuótiān xià le yī chǎng bīngbáo.",
+      "english": "It hailed yesterday."
+    }
   },
   {
     "character": "鞠",
@@ -3162,7 +7562,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "鞠躬",
+        "pinyin": "jūgōng",
+        "english": "to bow"
+      },
+      {
+        "chinese": "蹴鞠",
+        "pinyin": "cùjū",
+        "english": "ancient Chinese football"
+      }
+    ],
+    "sentence": {
+      "chinese": "比赛结束后，两位选手互相鞠躬。",
+      "pinyin": "Bǐsài jiéshù hòu, liǎng wèi xuǎnshǒu hùxiāng jūgōng.",
+      "english": "After the match, the two players bowed to each other."
+    }
   },
   {
     "character": "颓",
@@ -3175,7 +7591,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "颓废",
+        "pinyin": "tuífèi",
+        "english": "decadent"
+      },
+      {
+        "chinese": "颓丧",
+        "pinyin": "tuísàng",
+        "english": "dejected"
+      },
+      {
+        "chinese": "颓势",
+        "pinyin": "tuíshì",
+        "english": "decline"
+      }
+    ],
+    "sentence": {
+      "chinese": "考试没考好，他整天都很颓丧。",
+      "pinyin": "Kǎoshì méi kǎohǎo, tā zhěngtiān dōu hěn tuísàng.",
+      "english": "He did badly on the exam and felt dejected all day."
+    }
   },
   {
     "character": "飙",
@@ -3188,7 +7625,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "飙升",
+        "pinyin": "biāoshēng",
+        "english": "to shoot up"
+      },
+      {
+        "chinese": "飙车",
+        "pinyin": "biāochē",
+        "english": "to race recklessly"
+      },
+      {
+        "chinese": "狂飙",
+        "pinyin": "kuángbiāo",
+        "english": "hurricane"
+      }
+    ],
+    "sentence": {
+      "chinese": "夏天，电费一路飙升。",
+      "pinyin": "Xiàtiān, diànfèi yīlù biāoshēng.",
+      "english": "In summer, the electricity bill shoots up all the way."
+    }
   },
   {
     "character": "饪",
@@ -3200,7 +7658,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "烹饪",
+        "pinyin": "pēngrèn",
+        "english": "cooking"
+      },
+      {
+        "chinese": "烹饪法",
+        "pinyin": "pēngrènfǎ",
+        "english": "cooking method"
+      }
+    ],
+    "sentence": {
+      "chinese": "我哥哥在学校学烹饪。",
+      "pinyin": "Wǒ gēge zài xuéxiào xué pēngrèn.",
+      "english": "My older brother studies cooking at school."
+    }
   },
   {
     "character": "饵",
@@ -3212,7 +7686,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "诱饵",
+        "pinyin": "yòu'ěr",
+        "english": "bait"
+      },
+      {
+        "chinese": "鱼饵",
+        "pinyin": "yú'ěr",
+        "english": "fish bait"
+      }
+    ],
+    "sentence": {
+      "chinese": "爸爸在鱼钩上挂了鱼饵。",
+      "pinyin": "Bàba zài yúgōu shàng guà le yú'ěr.",
+      "english": "Dad put bait on the fish hook."
+    }
   },
   {
     "character": "馁",
@@ -3224,7 +7714,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "气馁",
+        "pinyin": "qìněi",
+        "english": "to be discouraged"
+      },
+      {
+        "chinese": "自馁",
+        "pinyin": "zìněi",
+        "english": "to lose confidence"
+      }
+    ],
+    "sentence": {
+      "chinese": "失败了也不要气馁。",
+      "pinyin": "Shībài le yě bù yào qìněi.",
+      "english": "Do not lose heart even if you fail."
+    }
   },
   {
     "character": "馅",
@@ -3236,7 +7742,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "馅饼",
+        "pinyin": "xiànbǐng",
+        "english": "meat pie"
+      },
+      {
+        "chinese": "肉馅",
+        "pinyin": "ròuxiàn",
+        "english": "ground meat filling"
+      },
+      {
+        "chinese": "馅料",
+        "pinyin": "xiànliào",
+        "english": "filling"
+      }
+    ],
+    "sentence": {
+      "chinese": "妈妈包的饺子是猪肉馅的。",
+      "pinyin": "Māma bāo de jiǎozi shì zhūròu xiàn de.",
+      "english": "The dumplings Mom made have a pork filling."
+    }
   },
   {
     "character": "馋",
@@ -3249,7 +7776,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "嘴馋",
+        "pinyin": "zuǐchán",
+        "english": "to crave food"
+      },
+      {
+        "chinese": "馋嘴",
+        "pinyin": "chánzuǐ",
+        "english": "gluttonous"
+      },
+      {
+        "chinese": "解馋",
+        "pinyin": "jiěchán",
+        "english": "to satisfy a craving"
+      }
+    ],
+    "sentence": {
+      "chinese": "看到蛋糕，我就嘴馋了。",
+      "pinyin": "Kàndào dàngāo, wǒ jiù zuǐchán le.",
+      "english": "Seeing the cake made my mouth water."
+    }
   },
   {
     "character": "驭",
@@ -3262,7 +7810,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "驾驭",
+        "pinyin": "jiàyù",
+        "english": "to control"
+      },
+      {
+        "chinese": "驭手",
+        "pinyin": "yùshǒu",
+        "english": "animal handler"
+      }
+    ],
+    "sentence": {
+      "chinese": "骑手熟练地驾驭着那匹马。",
+      "pinyin": "Qíshǒu shúliàn de jiàyù zhe nà pǐ mǎ.",
+      "english": "The rider skillfully controls the horse."
+    }
   },
   {
     "character": "驮",
@@ -3274,7 +7838,28 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "驮马",
+        "pinyin": "tuómǎ",
+        "english": "pack horse"
+      },
+      {
+        "chinese": "驮运",
+        "pinyin": "tuóyùn",
+        "english": "to carry on pack animals"
+      },
+      {
+        "chinese": "驮兽",
+        "pinyin": "tuóshòu",
+        "english": "beast of burden"
+      }
+    ],
+    "sentence": {
+      "chinese": "骆驼驮着很多行李走过沙漠。",
+      "pinyin": "Luòtuo tuó zhe hěn duō xíngli zǒuguò shāmò.",
+      "english": "The camel carries lots of luggage across the desert."
+    }
   },
   {
     "character": "骏",
@@ -3286,7 +7871,18 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "骏马",
+        "pinyin": "jùnmǎ",
+        "english": "fine horse"
+      }
+    ],
+    "sentence": {
+      "chinese": "草原上，一匹骏马在飞奔。",
+      "pinyin": "Cǎoyuán shàng, yī pǐ jùnmǎ zài fēibēn.",
+      "english": "On the grassland, a fine horse gallops."
+    }
   },
   {
     "character": "骼",
@@ -3298,7 +7894,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "骨骼",
+        "pinyin": "gǔgé",
+        "english": "skeleton"
+      },
+      {
+        "chinese": "外骨骼",
+        "pinyin": "wàigǔgé",
+        "english": "exoskeleton"
+      }
+    ],
+    "sentence": {
+      "chinese": "多喝牛奶能让骨骼更强壮。",
+      "pinyin": "Duō hē niúnǎi néng ràng gǔgé gèng qiángzhuàng.",
+      "english": "Drinking more milk helps make your bones stronger."
+    }
   },
   {
     "character": "髦",
@@ -3310,7 +7922,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "时髦",
+        "pinyin": "shímáo",
+        "english": "fashionable"
+      },
+      {
+        "chinese": "赶时髦",
+        "pinyin": "gǎnshímáo",
+        "english": "to follow fashion"
+      }
+    ],
+    "sentence": {
+      "chinese": "她今天穿得很时髦。",
+      "pinyin": "Tā jīntiān chuān de hěn shímáo.",
+      "english": "She is dressed very fashionably today."
+    }
   },
   {
     "character": "麟",
@@ -3322,7 +7950,23 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "麒麟",
+        "pinyin": "qílín",
+        "english": "qilin"
+      },
+      {
+        "chinese": "凤毛麟角",
+        "pinyin": "fèngmáolínjiǎo",
+        "english": "extremely rare"
+      }
+    ],
+    "sentence": {
+      "chinese": "传说中麒麟是一种神奇的动物。",
+      "pinyin": "Chuánshuō zhōng qílín shì yī zhǒng shénqí de dòngwù.",
+      "english": "In legend, the qilin is a magical animal."
+    }
   },
   {
     "character": "黏",
@@ -3335,6 +7979,27 @@
         ]
       }
     ],
-    "words": []
+    "words": [
+      {
+        "chinese": "黏土",
+        "pinyin": "niántǔ",
+        "english": "clay"
+      },
+      {
+        "chinese": "黏性",
+        "pinyin": "niánxìng",
+        "english": "stickiness"
+      },
+      {
+        "chinese": "黏液",
+        "pinyin": "niányè",
+        "english": "mucus"
+      }
+    ],
+    "sentence": {
+      "chinese": "孩子们用黏土捏了一只小兔子。",
+      "pinyin": "Háizimen yòng niántǔ niē le yī zhī xiǎo tùzi.",
+      "english": "The children made a little rabbit out of clay."
+    }
   }
 ]

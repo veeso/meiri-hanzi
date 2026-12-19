@@ -99,6 +99,12 @@ characters or fewer, including surrounding whitespace, and word meanings to
 48 characters or fewer after trimming. To test website sample generation
 without downloading the graphics, run `python3 -m unittest tools.test_strokes`.
 
+Words and sentences are prepared in the batches recorded in
+`data/examples/batches.json`. `just examples check` verifies the record and
+that every word and sentence uses a reading its lesson teaches. Run
+`python3 -m unittest tools.test_examples` for the tool's unit tests. See
+[docs/examples.md](docs/examples.md).
+
 `just schedule build` generates `ios/Shared/lessons.json` from the two data
 catalogs and writes `ios/Shared/schedules.json` from the seeds recorded in
 `data/schedule/seeds.json`. Each collection's dated orders live there. A

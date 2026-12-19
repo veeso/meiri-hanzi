@@ -145,6 +145,15 @@ class EverydayTests(unittest.TestCase):
                 problems = everyday.consistency_problems(**f)
                 self.assertTrue(any(message in p for p in problems), problems)
 
+    def test_build_candidates_records_gaps(self):
+        built = everyday.build_candidates("学龘", ENTRIES, FREQS)
+        self.assertEqual([w["chinese"] for w in built["学"]["words"]], ["学习", "学生", "学校"])
+        self.assertNotIn("gap", built["学"])
+        self.assertEqual(built["龘"], {
+            "words": [],
+            "gap": "no CC-CEDICT word with frequency of at least one per million",
+        })
+
     def test_candidates_rank_common_words(self):
         self.assertEqual(everyday.candidate_words("学", ENTRIES, FREQS), [
             {"chinese": "学习", "pinyin": "xuéxí", "english": "to learn"},
