@@ -7,14 +7,16 @@ development. Learn one simplified Chinese character per day, starting on
 the Lock Screen.
 
 - The rectangular widget shows a Hanzi, pinyin and up to two English meanings.
+- Settings picks Everyday Chinese or an HSK level, stroke playback and
+  appearance.
 - Tap to open Today, listen to Mandarin and watch each stroke drawn in
   order.
 - History keeps the last 30 calendar days available, including today.
 
 The app and widget use the same local calendar date and a curated set of
 3,000 Everyday Chinese characters in a shuffled order. Lessons and diagrams
-ship with the app, including those for the seven HSK collections that a later
-picker will offer. Speech uses an iOS Mandarin voice. No account or server is required.
+ship with the app, including those for the seven HSK collections you can
+choose in Settings. Speech uses an iOS Mandarin voice. No account or server is required.
 
 ![Meiri Hanzi website with an interactive sample lesson](site/assets/preview.jpg)
 
@@ -22,7 +24,7 @@ picker will offer. Speech uses an iOS Mandarin voice. No account or server is re
 
 The features above describe the starter build. The approved release targets
 3,000 everyday characters, seven HSK 3.0 collections covering levels
-1 through 9, alternative readings, a History grid, settings and a small
+1 through 9, alternative readings, a History grid and a small
 Home Screen widget. The HSK collections follow the November 2025 exam syllabus.
 
 Each lesson will show [Common words](docs/spec.md#common-words) and an
@@ -37,6 +39,8 @@ the six stages and their linked [GitHub issues][issues].
 Use macOS, Xcode 16 or newer and an installed iPhone simulator with iOS 17
 or newer. Open `ios/Meiri Hanzi.xcodeproj`, select the **Meiri Hanzi** scheme
 and run it. For a physical device, choose a signing team for both targets.
+The device also needs the `group.dev.veeso.meirihanzi` App Group, which
+automatic signing registers.
 
 The checked-in project builds without XcodeGen. Regenerate it with
 `just project` after changing target membership or `ios/project.yml`.

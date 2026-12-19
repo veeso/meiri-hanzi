@@ -144,6 +144,25 @@ struct ScheduleTests {
         #expect(fixture.recent(at: june, collection: "hsk7", zone: utc).map(\.lesson) == everyday.map(\.lesson))
     }
 
+    @Test(arguments: [
+        (String?.none, "everyday"),
+        ("hsk1", "hsk1"),
+        ("hsk7", "everyday"),
+        ("", "everyday"),
+    ])
+    func savedCollectionFallsBackToTheDefault(saved: String?, expected: String) {
+        #expect(fixture.collection(saved: saved) == expected)
+    }
+
+    @Test func collectionChoicesListEveryBundledCollectionInOrder() {
+        #expect(Schedule.collectionNames.map(\.id) == ["everyday", "hsk1", "hsk2", "hsk3", "hsk4", "hsk5", "hsk6", "hsk7-9"])
+        #expect(Schedule.collectionNames.map(\.name) == [
+            "Everyday Chinese", "HSK 1", "HSK 2", "HSK 3",
+            "HSK 4", "HSK 5", "HSK 6", "HSK 7–9",
+        ])
+        #expect(Set(Schedule.collectionNames.map(\.id)) == Set(schedule.collections.keys))
+    }
+
     @Test(arguments: ["2026-03-08T06:59:59Z", "2026-11-01T05:59:59Z"])
     func widgetMatchesHomeAcrossDST(instant: String) throws {
         let plugIns = try #require(Bundle.main.builtInPlugInsURL)

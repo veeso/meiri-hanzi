@@ -90,7 +90,7 @@ serves only the latest release, so the release is not archived here.
   fields.
 - Sentences and translations are written for Meiri Hanzi, under the same
   terms as the readings: Elastic License 2.0.
-- The app bundles the unmodified CC BY-SA 4.0 text. **Licenses** offers the
+- The app bundles the unmodified CC BY-SA 4.0 text. **Settings**, then **Credits and licenses** offers the
   catalog and the license for export, and each release tag keeps the data
   downloadable.
 - The owner accepted the App Store risk of CC BY-SA 4.0's ban on technical

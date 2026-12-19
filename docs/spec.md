@@ -14,9 +14,10 @@ out of this release.
 ## Current build and release target
 
 The current build rotates 3,000 Everyday Chinese characters and bundles the
-HSK lessons for the later picker. It ships one reading with up to two English
-meanings per character, directional stroke playback, a History list and a
-rectangular Lock Screen widget. Today and History share the lesson view.
+HSK lessons. Settings picks the collection, stroke playback and appearance.
+It ships one reading with up to two English meanings per character,
+directional stroke playback, a History list and a rectangular Lock Screen
+widget. Today and History share the lesson view.
 Each lesson also bundles an example sentence and, unless a gap is recorded,
 one to three common words. The lesson screen shows them from [#12][12].
 The site already uses the supplied artwork and has an interactive preview.
@@ -255,10 +256,11 @@ navigation and accessible controls available.
 
 Open a sheet from the top right of Today. Keep the two existing tabs.
 
-- Collection defaults to Everyday Chinese. Offer HSK 3.0 levels
-  1 through 6 and a combined 7–9.
+- Collection defaults to Everyday Chinese. Offer HSK 1 through 6
+  and a combined HSK 7–9, labeled without "3.0" as learners know them.
 - Stroke speed defaults to Normal. Automatic playback defaults to off.
-- Appearance defaults to System and also offers Light and Dark.
+- Appearance defaults to System and also offers Light and Dark. It applies
+  to the open Settings sheet at once.
 - Include About, data sources, licenses and privacy. Preserve access to
   the stroke data export with its license.
 
@@ -302,13 +304,14 @@ Application source is licensed under the [Elastic License 2.0][license].
 External content keeps its own terms. [NOTICE.md][notice] records the
 source, modifications and reuse rights of every bundled item. Add HSK data,
 readings, examples, recordings and graphics there before bundling them.
-The app's Licenses sheet and the website footer link to both files.
+The app's **Credits and licenses** page in Settings and the website footer link to both files.
 Follow the notice's App Store precautions for every release.
 
 The notice records the [CC-CEDICT][cedict] release, attribution and changes
 for the bundled words. The words are shared under [CC BY-SA 4.0][cc], and
 its terms stay distinct from the app license. The license text ships in the
-app, and the Licenses sheet offers the catalog and the license for export.
+app, and **Credits and licenses** in Settings offers the catalog and the license
+for export.
 Frequency data keeps the terms recorded in the notice. [Words and
 sentences](examples.md) records the batches, sources and review status.
 

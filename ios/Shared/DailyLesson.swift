@@ -64,6 +64,22 @@ struct Schedule {
 
     static let shared = Schedule()
     static let defaultCollection = "everyday"
+    /// The App Group that the app and the widget share.
+    static let appGroup = "group.dev.veeso.meirihanzi"
+    static let collectionKey = "collection"
+    /// Saved collection store, shared with the widget; standard defaults when the group is unavailable.
+    static let preferences = UserDefaults(suiteName: appGroup) ?? .standard
+    /// Every collection a learner can choose, in menu order.
+    static let collectionNames: [(id: String, name: String)] = [
+        (defaultCollection, "Everyday Chinese"),
+        ("hsk1", "HSK 1"),
+        ("hsk2", "HSK 2"),
+        ("hsk3", "HSK 3"),
+        ("hsk4", "HSK 4"),
+        ("hsk5", "HSK 5"),
+        ("hsk6", "HSK 6"),
+        ("hsk7-9", "HSK 7–9"),
+    ]
 
     /// Every lesson, independent of the order in which collections show them.
     let lessons: [Lesson]
@@ -88,6 +104,15 @@ struct Schedule {
             lessons: catalog.isEmpty ? [.sample] : catalog,
             collections: decode("schedules", as: [String: [Version]].self) ?? [:]
         )
+    }
+
+    /// The saved collection ID when it still ships, otherwise the default.
+    func collection(saved id: String?) -> String {
+        id.flatMap { collections[$0] == nil ? nil : $0 } ?? Schedule.defaultCollection
+    }
+
+    var savedCollection: String {
+        collection(saved: Schedule.preferences.string(forKey: Schedule.collectionKey))
     }
 
     /// Use civil days in the local time zone, including on 23/25-hour days.
