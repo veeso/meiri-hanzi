@@ -8,6 +8,15 @@ example, "Fixes #123").
 
 Fixes #
 
+## Screenshots
+
+<!--
+Required when the app or a widget looks or behaves differently on screen.
+Show before and after for existing screens. Include light and dark mode when
+colors or layout change. If a screen cannot be captured, say which and why.
+For changes with no visible effect, write "No visible changes".
+-->
+
 ## Checklist
 
 - [ ] I have read the [AI Policy](https://github.com/veeso/esp-agent/blob/main/AI_POLICY.md).
