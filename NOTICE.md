@@ -92,7 +92,7 @@ terms shown here, and the Elastic License 2.0 does not change them.
 - Sentences and their translations: written for Meiri Hanzi. Copyright
   2026 veeso.dev di Christian Visintin, under the Elastic License 2.0.
 - The app bundles the unmodified license as `CC-BY-SA-4.0.txt` and offers
-  the catalog and license under **Licenses**.
+  the catalog and license under **Settings**, then **Credits and licenses**.
 - Batches, content rules and review status: [Words and sentences][examples].
 
 ### Name and artwork
@@ -126,7 +126,8 @@ The modified outlines stay freely available with their license:
   repository.
 - [Website samples][site-samples] and the
   [Arphic Public License][site-apl] on the website.
-- In the app, open **Licenses** and choose **Share data and license**.
+- In the app, open **Settings**, then **Credits and licenses**, and choose
+  **Share data and license**.
 
 Run `just strokes` to rebuild both files from the pinned source. Update the
 dated description in `tools/strokes.py` when the selection or the transform
@@ -145,7 +146,8 @@ residual risk.
 Keep these precautions for every release:
 
 - Bundle the outlines as a separate file with the unmodified license.
-- Show the license and the data export in the app's Licenses sheet.
+- Show the license and the data export in the app's **Credits and
+  licenses** page in Settings.
 - State that the App Store terms do not restrict the outlines.
 - Tag each release so the exact outlines it ships stay downloadable from
   this repository without DRM.
@@ -153,8 +155,8 @@ Keep these precautions for every release:
 The owner accepted on 2026-12-19 the same residual risk for the CC BY-SA 4.0
 words: the license forbids technological measures that restrict its rights,
 and App Store distribution applies DRM. The precautions above apply to them
-too: the license text is bundled unmodified, the Licenses sheet offers the
-catalog and license, and each release tag keeps the exact catalog
+too: the license text is bundled unmodified, **Credits and licenses** in Settings
+offers the catalog and license, and each release tag keeps the exact catalog
 downloadable from this repository.
 
 Record the source, changes and reuse terms of any new content in this file

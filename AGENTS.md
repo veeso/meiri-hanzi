@@ -21,6 +21,21 @@ Start with [the lesson format][first] for the data work.
 - Keep the spec and README in sync with shipped behavior. Record remaining
   device checks or dependencies at handoff.
 
+## Settings
+
+- Settings is a sheet opened from the gear at the top right of Today. Keep
+  two tabs. Add preferences as rows in `ios/App/SettingsView.swift`.
+- Store values a widget reads in the App Group through
+  `Schedule.preferences`. Keep app-only values in standard defaults with
+  `@AppStorage`. Define each key as a constant on the type that owns it.
+- Read saved values through a function that falls back to the default for
+  missing or obsolete values, as `Schedule.collection(saved:)` does.
+- Reload widget timelines after changing anything a widget shows.
+- About, credits, licenses, data exports and privacy live only in Settings.
+  Record new bundled content in **Credits and licenses** and in NOTICE.md.
+- Settings UI tests start from defaults with `UITEST_SETTINGS=clear` and
+  reset the same way in teardown.
+
 ## Pull request screenshots
 
 Every pull request that changes how the app or a widget looks or behaves on

@@ -17,6 +17,12 @@ struct MeiriHanziApp: App {
             default:
                 break
             }
+            if ProcessInfo.processInfo.environment["UITEST_SETTINGS"] == "clear" {
+                Schedule.preferences.removeObject(forKey: Schedule.collectionKey)
+                for key in [Appearance.key, StrokePlayback.speedKey, StrokePlayback.autoPlayKey] {
+                    defaults.removeObject(forKey: key)
+                }
+            }
         }
     #endif
 
@@ -34,10 +40,12 @@ extension Color {
 
 struct HomeView: View {
     @Environment(\.scenePhase) private var phase
-    @State private var days = Self.schedule.recent(at: Self.lessonTime)
+    @AppStorage(Schedule.collectionKey, store: Schedule.preferences) private var collection = Schedule.defaultCollection
+    @State private var days = Self.schedule.recent(at: Self.lessonTime, collection: Self.schedule.savedCollection)
     @State private var showingHistory = false
     @State private var historyPath: [Date] = []
-    @State private var showingCredits = false
+    @AppStorage(Appearance.key) private var appearance = Appearance.system
+    @State private var showingSettings = false
 
     private static var lessonTime: Date {
         #if DEBUG
@@ -76,11 +84,14 @@ struct HomeView: View {
             NavigationStack {
                 if let today = days.first {
                     LessonView(day: today)
-                        .id(today.date)
+                        // A new collection can show another character on the same date.
+                        .id("\(today.date.timeIntervalSince1970)-\(today.lesson.character)")
                         .navigationTitle("Meiri Hanzi")
                         .navigationBarTitleDisplayMode(.inline)
                         .toolbar {
-                            Button("Licenses", systemImage: "info.circle") { showingCredits = true }
+                            ToolbarItem(placement: .topBarTrailing) {
+                                Button("Settings", systemImage: "gearshape") { showingSettings = true }
+                            }
                         }
                 }
             }
@@ -105,6 +116,7 @@ struct HomeView: View {
                 .navigationDestination(for: Date.self) { date in
                     if let day = days.first(where: { $0.date == date }) {
                         LessonView(day: day)
+                            .id("\(day.date.timeIntervalSince1970)-\(day.lesson.character)")
                             .navigationBarTitleDisplayMode(.inline)
                     }
                 }
@@ -113,9 +125,15 @@ struct HomeView: View {
             .tag(true)
         }
         #if DEBUG
-        .preferredColorScheme(Self.testColorScheme)
+        .preferredColorScheme(Self.testColorScheme ?? appearance.colorScheme)
+        #else
+        .preferredColorScheme(appearance.colorScheme)
         #endif
-        .sheet(isPresented: $showingCredits) { CreditsView() }
+        .sheet(isPresented: $showingSettings) { SettingsView(collection: $collection) }
+        .onChange(of: collection) {
+            refresh()
+            WidgetCenter.shared.reloadAllTimelines()
+        }
         .onChange(of: phase) { _, value in
             if value == .active { refresh() }
         }
@@ -125,7 +143,7 @@ struct HomeView: View {
         }
         .onOpenURL { url in
             guard url == DailyLesson.homeURL else { return }
-            showingCredits = false
+            showingSettings = false
             historyPath = []
             showingHistory = false
             refresh()
@@ -133,52 +151,9 @@ struct HomeView: View {
     }
 
     private func refresh() {
-        days = Self.schedule.recent(at: Self.lessonTime)
+        days = Self.schedule.recent(at: Self.lessonTime, collection: Self.schedule.collection(saved: collection))
         if let selected = historyPath.last, !days.contains(where: { $0.date == selected }) {
             historyPath = []
-        }
-    }
-}
-
-struct CreditsView: View {
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text("Meiri Hanzi source code is licensed under the Elastic License 2.0. Bundled content keeps its own terms.")
-                    Link("Elastic License 2.0", destination: URL(string: "https://github.com/veeso-dev/meiri-hanzi/blob/main/LICENSE")!)
-                    Link("Third-party notices", destination: URL(string: "https://github.com/veeso-dev/meiri-hanzi/blob/main/NOTICE.md")!)
-                    Divider()
-                    Link("Make Me a Hanzi", destination: URL(string: "https://github.com/skishore/makemeahanzi")!)
-                    Text(StrokeBook.shared?.notice ?? "Stroke data unavailable.")
-                    Text("The App Store license terms do not apply to the stroke data. You may copy, modify and redistribute it under the Arphic Public License.")
-                    if let url = Bundle.main.url(forResource: "ARPHICPL", withExtension: "TXT"),
-                       let license = try? String(contentsOf: url, encoding: .utf8)
-                    {
-                        if let data = Bundle.main.url(forResource: "strokes", withExtension: "json") {
-                            ShareLink(items: [data, url]) { Label("Share data and license", systemImage: "square.and.arrow.up") }
-                        }
-                        Text(license).font(.footnote).textSelection(.enabled)
-                    }
-                    Divider()
-                    Link("CC-CEDICT", destination: URL(string: "https://cc-cedict.org/wiki/")!)
-                    Text("Common words are adapted from CC-CEDICT, maintained by MDBG and its contributors, and shared under the Creative Commons Attribution-ShareAlike 4.0 license. The App Store license terms do not apply to them. Example sentences are written for Meiri Hanzi.")
-                    if let url = Bundle.main.url(forResource: "CC-BY-SA-4.0", withExtension: "txt"),
-                       let license = try? String(contentsOf: url, encoding: .utf8)
-                    {
-                        if let data = Bundle.main.url(forResource: "lessons", withExtension: "json") {
-                            ShareLink(items: [data, url]) { Label("Share words and license", systemImage: "square.and.arrow.up") }
-                        }
-                        Text(license).font(.footnote).textSelection(.enabled)
-                    }
-                }
-                .padding()
-            }
-            .navigationTitle("Licenses")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { Button("Done") { dismiss() } }
         }
     }
 }

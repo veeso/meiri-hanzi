@@ -9,11 +9,11 @@ struct Provider: TimelineProvider {
     }
 
     func getSnapshot(in context: Context, completion: @escaping (DailyLesson) -> Void) {
-        completion(Schedule.shared.upcoming(at: .now).first ?? placeholder(in: context))
+        completion(Schedule.shared.upcoming(at: .now, collection: Schedule.shared.savedCollection).first ?? placeholder(in: context))
     }
 
     func getTimeline(in _: Context, completion: @escaping (Timeline<DailyLesson>) -> Void) {
-        completion(Timeline(entries: Schedule.shared.upcoming(at: .now), policy: .atEnd))
+        completion(Timeline(entries: Schedule.shared.upcoming(at: .now, collection: Schedule.shared.savedCollection), policy: .atEnd))
     }
 }
 
