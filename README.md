@@ -93,6 +93,11 @@ characters or fewer, including surrounding whitespace, and word meanings to
 48 characters or fewer after trimming. To test website sample generation
 without downloading the graphics, run `python3 -m unittest tools.test_strokes`.
 
+`ios/Shared/lessons.json` is the catalog. `ios/Shared/schedules.json` holds
+each collection's dated orders. A change in membership or order adds a
+version with a future start date instead of editing a past one, and
+`just test` checks the schedules.
+
 Read the [implementation spec](docs/spec.md) before changing lessons, date
 selection, targets or release settings.
 

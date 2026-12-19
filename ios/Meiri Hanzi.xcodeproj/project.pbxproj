@@ -12,6 +12,7 @@
 		18AF6A6E443DCB4583A4EB4E /* catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = 0F4A8086AB852D52B45CE162 /* catalog.json */; };
 		1E6B0E0FAEFF5C855614D26D /* DailyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E14DBB0EB00F452E600DB79 /* DailyWidget.swift */; };
 		244D391DD1DBABC899EB108A /* LessonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27CBF07F263E7FF51E806FA8 /* LessonView.swift */; };
+		3575792000C7106EF19D7F29 /* schedules.json in Resources */ = {isa = PBXBuildFile; fileRef = 4F71ACCC705D2D41AFB2EA7F /* schedules.json */; };
 		367E0B9F5FC4C103DFA1FCDC /* DailyWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A64CF150A6A70BD2A6E8A85F /* DailyWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		37A6DB8B1141E20205C4AEEA /* ScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F0357501EE042048890D60E /* ScheduleTests.swift */; };
 		3E437DEC0C174029EB700366 /* lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = CE86BF5F85EF06553B8735A9 /* lessons.json */; };
@@ -21,6 +22,7 @@
 		6F091D40F3F8D41295D1B473 /* curation.json in Resources */ = {isa = PBXBuildFile; fileRef = 012A13871AE8142E1DD88900 /* curation.json */; };
 		6F8C416CE9F0BBE328022513 /* ARPHICPL.TXT in Resources */ = {isa = PBXBuildFile; fileRef = B92443C35372A9FA0672D4BC /* ARPHICPL.TXT */; };
 		727232983571659FC01D8C6B /* StrokePlayback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99F542A08EB0BA0624CA5E59 /* StrokePlayback.swift */; };
+		745D44C80EECAB3B26E317DC /* schedules.json in Resources */ = {isa = PBXBuildFile; fileRef = 4F71ACCC705D2D41AFB2EA7F /* schedules.json */; };
 		76D14163583E9DA6093956EC /* DailyLesson.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5A0408B49CC3B1E2A4B292 /* DailyLesson.swift */; };
 		7FE8AF6851F3E5F4B338DD20 /* DailyLesson.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5A0408B49CC3B1E2A4B292 /* DailyLesson.swift */; };
 		86518AE6E8988470F99C1574 /* LessonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD8D92E889A7F6B9A2566D48 /* LessonTests.swift */; };
@@ -84,6 +86,7 @@
 		3A6BC4106F341B9E33747E4F /* StrokePlaybackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokePlaybackTests.swift; sourceTree = "<group>"; };
 		47616941238EC105DDB273C0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4F0357501EE042048890D60E /* ScheduleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleTests.swift; sourceTree = "<group>"; };
+		4F71ACCC705D2D41AFB2EA7F /* schedules.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = schedules.json; sourceTree = "<group>"; };
 		5698E00A48B88F44FD2F46A6 /* MeiriHanziTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MeiriHanziTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6921AADC97D37ABCF6F352D2 /* hsk-catalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "hsk-catalog.json"; sourceTree = "<group>"; };
 		9233C4AE42FA622B539972FE /* HSKCollectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HSKCollectionTests.swift; sourceTree = "<group>"; };
@@ -150,6 +153,7 @@
 			children = (
 				9F5A0408B49CC3B1E2A4B292 /* DailyLesson.swift */,
 				CE86BF5F85EF06553B8735A9 /* lessons.json */,
+				4F71ACCC705D2D41AFB2EA7F /* schedules.json */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -365,6 +369,7 @@
 				6F8C416CE9F0BBE328022513 /* ARPHICPL.TXT in Resources */,
 				C69296F99AEBEDE9479CCDB6 /* Assets.xcassets in Resources */,
 				3E437DEC0C174029EB700366 /* lessons.json in Resources */,
+				3575792000C7106EF19D7F29 /* schedules.json in Resources */,
 				F9E951ACF66C0E8C57AC1025 /* strokes.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -374,6 +379,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				DAE5562F90934826B3886DE6 /* lessons.json in Resources */,
+				745D44C80EECAB3B26E317DC /* schedules.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

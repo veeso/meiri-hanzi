@@ -45,40 +45,80 @@ struct DailyLesson: Identifiable {
 }
 
 struct Schedule {
+    /// One ordered list of characters that applies from a local start date.
+    struct Version: Codable, Equatable {
+        /// A local Gregorian date written `YYYY-MM-DD`.
+        let start: String
+        let order: [String]
+
+        /// The start of the local day, or `nil` when `start` is not a real date such as `2026-02-30`.
+        func startDate(in calendar: Calendar) -> Date? {
+            guard start.range(of: #"\A[0-9]{4}-[0-9]{2}-[0-9]{2}\z"#, options: .regularExpression) != nil else { return nil }
+            let parts = start.split(separator: "-").compactMap { Int($0) }
+            guard let date = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])) else { return nil }
+            let day = calendar.dateComponents([.year, .month, .day], from: date)
+            guard [day.year, day.month, day.day] == parts else { return nil }
+            return calendar.startOfDay(for: date)
+        }
+    }
+
     static let shared = Schedule()
+    static let defaultCollection = "everyday"
+
+    /// Every lesson, independent of the order in which collections show them.
     let lessons: [Lesson]
+    /// Collection ID to its versions, oldest first.
+    let collections: [String: [Version]]
+    private let lessonsByCharacter: [String: Lesson]
+
+    init(lessons: [Lesson], collections: [String: [Version]]) {
+        self.lessons = lessons
+        self.collections = collections
+        lessonsByCharacter = Dictionary(lessons.map { ($0.character, $0) }, uniquingKeysWith: { first, _ in first })
+    }
 
     init(bundle: Bundle = .main) {
-        guard let url = bundle.url(forResource: "lessons", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let entries = try? JSONDecoder().decode([Lesson].self, from: data),
-              !entries.isEmpty
-        else {
-            lessons = [.sample]
-            return
+        func decode<T: Decodable>(_ name: String, as type: T.Type) -> T? {
+            bundle.url(forResource: name, withExtension: "json")
+                .flatMap { try? Data(contentsOf: $0) }
+                .flatMap { try? JSONDecoder().decode(type, from: $0) }
         }
-        lessons = entries
+        let catalog = decode("lessons", as: [Lesson].self) ?? []
+        self.init(
+            lessons: catalog.isEmpty ? [.sample] : catalog,
+            collections: decode("schedules", as: [String: [Version]].self) ?? [:]
+        )
     }
 
     /// Use civil days in the local time zone, including on 23/25-hour days.
-    func days(from now: Date, offsets: [Int], zone: TimeZone = .current) -> [DailyLesson] {
+    /// Unknown collection IDs use the default collection.
+    func days(from now: Date, offsets: [Int], collection: String = Schedule.defaultCollection, zone: TimeZone = .current) -> [DailyLesson] {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = zone
-        let epoch = calendar.date(from: DateComponents(year: 2026, month: 1, day: 1))!
+        let versions = (collections[collection] ?? collections[Schedule.defaultCollection] ?? []).compactMap { version -> (start: Date, order: [String])? in
+            guard !version.order.isEmpty, let start = version.startDate(in: calendar) else { return nil }
+            return (start: start, order: version.order)
+        }
         let today = calendar.startOfDay(for: now)
         return offsets.compactMap { offset in
-            guard let date = calendar.date(byAdding: .day, value: offset, to: today),
-                  let day = calendar.dateComponents([.day], from: epoch, to: date).day else { return nil }
-            let index = (day % lessons.count + lessons.count) % lessons.count
-            return DailyLesson(date: calendar.startOfDay(for: date), lesson: lessons[index])
+            guard let date = calendar.date(byAdding: .day, value: offset, to: today) else { return nil }
+            let day = calendar.startOfDay(for: date)
+            guard let version = versions.last(where: { $0.start <= day }) ?? versions.first,
+                  // Count from noon to noon: a day that skips midnight starts at 01:00.
+                  let from = calendar.date(bySettingHour: 12, minute: 0, second: 0, of: version.start),
+                  let to = calendar.date(bySettingHour: 12, minute: 0, second: 0, of: day),
+                  let elapsed = calendar.dateComponents([.day], from: from, to: to).day
+            else { return DailyLesson(date: day, lesson: .sample) }
+            let index = (elapsed % version.order.count + version.order.count) % version.order.count
+            return DailyLesson(date: day, lesson: lessonsByCharacter[version.order[index]] ?? .sample)
         }
     }
 
-    func recent(at now: Date, zone: TimeZone = .current) -> [DailyLesson] {
-        days(from: now, offsets: (0 ..< 30).map { -$0 }, zone: zone)
+    func recent(at now: Date, collection: String = Schedule.defaultCollection, zone: TimeZone = .current) -> [DailyLesson] {
+        days(from: now, offsets: (0 ..< 30).map { -$0 }, collection: collection, zone: zone)
     }
 
-    func upcoming(at now: Date, zone: TimeZone = .current) -> [DailyLesson] {
-        days(from: now, offsets: Array(0 ... 7), zone: zone)
+    func upcoming(at now: Date, collection: String = Schedule.defaultCollection, zone: TimeZone = .current) -> [DailyLesson] {
+        days(from: now, offsets: Array(0 ... 7), collection: collection, zone: zone)
     }
 }

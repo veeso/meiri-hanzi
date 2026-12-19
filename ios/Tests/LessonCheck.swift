@@ -89,6 +89,78 @@ enum LessonCheck {
         return found
     }
 
+    /// One message per problem. A missing default collection comes first, then collections in ID order and versions in file order.
+    static func scheduleProblems(_ collections: [String: [Schedule.Version]], catalog: [Lesson]) -> [String] {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        let lessons = Dictionary(catalog.map { ($0.character, $0) }, uniquingKeysWith: { first, _ in first })
+        var found: [String] = []
+        if collections[Schedule.defaultCollection] == nil {
+            found.append("\(Schedule.defaultCollection): missing default collection")
+        }
+        for id in collections.keys.sorted() {
+            let versions = collections[id] ?? []
+            if versions.isEmpty {
+                found.append("\(id): no versions")
+            }
+            let schedule = Schedule(lessons: catalog, collections: [id: versions])
+            var previous: (start: Date, number: Int)?
+            for (index, version) in versions.enumerated() {
+                let label = "\(id) v\(index + 1)"
+                let start = version.startDate(in: calendar)
+                if let start {
+                    if let previous, start <= previous.start {
+                        found.append("\(label): must start after v\(previous.number)")
+                    }
+                    previous = (start, index + 1)
+                } else {
+                    found.append("\(label): start must be a YYYY-MM-DD date")
+                }
+
+                if version.order.isEmpty {
+                    found.append("\(label): order is empty")
+                    continue
+                }
+                var seen = Set<String>()
+                for character in version.order where !seen.insert(character).inserted {
+                    found.append("\(label): \(character) appears more than once")
+                }
+                var reported = Set<String>()
+                for character in version.order where lessons[character] == nil && reported.insert(character).inserted {
+                    found.append("\(label): \(character) has no lesson")
+                }
+                // The order repeats, so the last entry also neighbors the first. Two entries share one pair.
+                let pairs = version.order.indices.dropLast().map { ($0, $0 + 1) } + (version.order.count > 2 ? [(version.order.count - 1, 0)] : [])
+                for (left, right) in pairs {
+                    let (a, b) = (version.order[left], version.order[right])
+                    guard a != b, let first = lessons[a], let second = lessons[b] else { continue }
+                    if tonelessSyllable(first.pinyin) == tonelessSyllable(second.pinyin) {
+                        found.append("\(label): \(a) and \(b) sound alike next to each other")
+                    }
+                }
+                // The day before an update still shows the earlier version, so it neighbors the first entry.
+                if index > 0, let start {
+                    // A missing lesson falls back to the sample and is reported with its own version.
+                    guard let before = schedule.days(from: start, offsets: [-1], collection: id, zone: calendar.timeZone).first?.lesson,
+                          lessons[before.character] == before,
+                          let first = lessons[version.order[0]]
+                    else { continue }
+                    if before.character == first.character {
+                        found.append("\(label): \(first.character) also shows the day before v\(index + 1) starts")
+                    } else if tonelessSyllable(before.pinyin) == tonelessSyllable(first.pinyin) {
+                        found.append("\(label): \(before.character) and \(first.character) sound alike next to each other")
+                    }
+                }
+            }
+        }
+        return found
+    }
+
+    private static func tonelessSyllable(_ pinyin: String) -> String {
+        let scalars = trimmed(pinyin).lowercased().decomposedStringWithCanonicalMapping.unicodeScalars.filter { !toneMarks.contains($0) }
+        return String(String.UnicodeScalarView(scalars))
+    }
+
     private static func isBlank(_ text: String) -> Bool {
         text.unicodeScalars.allSatisfy {
             $0.properties.isWhitespace || $0.properties.isDefaultIgnorableCodePoint || $0.properties.generalCategory == .control

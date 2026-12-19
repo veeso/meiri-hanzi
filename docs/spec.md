@@ -130,9 +130,13 @@ schedule version sees the same Hanzi. Include today and the previous 29
 dates from first launch. Store preferences only. History is calculated
 from calendar dates and does not track which lessons the user opened.
 
-The current schedule uses the ordered array in `ios/Shared/lessons.json`
-with January 1, 2026 as day zero (想). Preserve this order as the initial
-Everyday Chinese schedule when moving to the expanded catalog.
+`ios/Shared/schedules.json` maps each collection ID to its versions, oldest
+first. Each version has a `start` date written `YYYY-MM-DD` and an `order`
+of characters. Everyday Chinese version 1 starts on January 1, 2026 with 想
+and keeps the starter order. Expanding the catalog adds a version with a
+future start date. The tests flag invalid or out-of-order start dates,
+duplicates, characters without a lesson and neighbors with the same toneless
+primary syllable. Visual similarity remains an editorial review.
 
 For each collection, bundle a fixed shuffled order of unique character
 identifiers and an effective local date per schedule version. Review the
@@ -300,9 +304,9 @@ with PRC stroke order. The [upstream terms][terms] separate two datasets.
 ### Regeneration
 
 1. Edit the UTF-8 lesson catalog. The current importer rejects duplicate
-   JSON fields and reads the first three entries for the website. When
-   separating catalog and schedules, keep stable sample identifiers and
-   matching fallback text.
+   JSON fields and reads the first three entries for the website. The
+   samples are independent of any schedule and must keep matching fallback
+   text.
 2. Run `just strokes`. The current importer verifies SHA-256 against a
    pinned revision before selecting characters. It keeps the medians for the
    app and leaves them out of the website samples. For offline regeneration
