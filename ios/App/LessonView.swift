@@ -4,41 +4,54 @@ struct LessonView: View {
     let day: DailyLesson
     @State private var speech = ReadingSpeech()
     @State private var noVoice = false
+    @State private var split = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Put the listen button under its pinyin once the text is too large to share a row.
+    private func readingRow(alignment: HorizontalAlignment, @ViewBuilder content: () -> some View) -> some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: alignment))
+            : AnyLayout(HStackLayout())
+        return layout(content)
+    }
+
+    /// Windows this wide and landscape, such as the open iPhone Duo, show two columns.
+    static let splitMinShortEdge: CGFloat = 500
+
+    static func isSplit(_ size: CGSize) -> Bool {
+        size.width > size.height && min(size.width, size.height) >= splitMinShortEdge
+    }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 24) {
-                Text(day.date, format: .dateTime.weekday(.wide).month(.wide).day())
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
-                StrokePlayer(character: day.lesson.character)
-                HStack {
-                    Text(day.lesson.pinyin).font(.system(.largeTitle, design: .serif))
-                    if let primary = day.lesson.readings.first {
-                        listenButton(for: primary)
+        Group {
+            if split {
+                HStack(spacing: 0) {
+                    ScrollView {
+                        writing(gridWidth: 360)
+                            .frame(maxWidth: .infinity)
+                            .padding()
                     }
+                    .frame(maxWidth: .infinity)
+                    ScrollView {
+                        details(alignment: .leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding()
+                    }
+                    .frame(maxWidth: .infinity)
                 }
-                Text(day.lesson.gloss).font(.title2).foregroundStyle(.secondary)
-                if day.lesson.readings.count > 1 {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Other readings").font(.headline)
-                        ForEach(Array(day.lesson.readings.dropFirst()), id: \.pinyin) { reading in
-                            HStack {
-                                VStack(alignment: .leading) {
-                                    Text(reading.pinyin).font(.system(.title2, design: .serif))
-                                    Text(reading.meanings.joined(separator: "; ")).foregroundStyle(.secondary)
-                                }
-                                Spacer()
-                                listenButton(for: reading)
-                            }
-                        }
+            } else {
+                ScrollView {
+                    VStack(spacing: 24) {
+                        writing(gridWidth: 290)
+                        details(alignment: .center)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(maxWidth: 600)
+                    .frame(maxWidth: .infinity)
+                    .padding()
                 }
             }
-            .frame(maxWidth: .infinity)
-            .padding()
         }
+        .onGeometryChange(for: Bool.self) { Self.isSplit($0.size) } action: { split = $0 }
         .background(Color(uiColor: .systemGroupedBackground))
         .onDisappear { speech.stop() }
         .alert("Mandarin voice unavailable", isPresented: $noVoice) {
@@ -48,18 +61,92 @@ struct LessonView: View {
         }
     }
 
+    private func writing(gridWidth: CGFloat) -> some View {
+        VStack(spacing: 24) {
+            Text(day.date, format: .dateTime.weekday(.wide).month(.wide).day())
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            StrokePlayer(character: day.lesson.character, gridWidth: gridWidth)
+        }
+    }
+
+    private func details(alignment: HorizontalAlignment) -> some View {
+        VStack(alignment: alignment, spacing: 24) {
+            readingRow(alignment: alignment) {
+                Text(day.lesson.pinyin).font(.system(.largeTitle, design: .serif))
+                if let primary = day.lesson.readings.first {
+                    listenButton(for: primary)
+                }
+            }
+            Text(day.lesson.gloss).font(.title2).foregroundStyle(.secondary)
+                .multilineTextAlignment(alignment == .center ? .center : .leading)
+            if day.lesson.readings.count > 1 {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Other readings").sectionHeader()
+                    ForEach(Array(day.lesson.readings.dropFirst()), id: \.pinyin) { reading in
+                        readingRow(alignment: .leading) {
+                            VStack(alignment: .leading) {
+                                Text(reading.pinyin).font(.system(.title2, design: .serif))
+                                Text(reading.meanings.joined(separator: "; ")).foregroundStyle(.secondary)
+                            }
+                            listenButton(for: reading)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            if !day.lesson.words.isEmpty {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Common words").sectionHeader()
+                    ForEach(Array(day.lesson.words.enumerated()), id: \.offset) { _, word in
+                        VStack(alignment: .leading) {
+                            Text(word.chinese).font(.title2)
+                            Text("\(Text(word.pinyin).font(.system(.body, design: .serif)))  \(Text(word.english).foregroundStyle(.secondary))")
+                        }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("commonWord")
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            if let sentence = day.lesson.sentence {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Example sentence").sectionHeader()
+                    VStack(alignment: .leading) {
+                        Text(sentence.chinese).font(.title3)
+                        Text(sentence.pinyin).font(.system(.body, design: .serif))
+                        Text(sentence.english).foregroundStyle(.secondary)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("exampleSentence")
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+
     private func listenButton(for reading: Lesson.Reading) -> some View {
         Button("Listen to \(reading.pinyin)", systemImage: "speaker.wave.2.fill") {
             noVoice = !speech.play(reading, of: day.lesson.character)
         }
         .labelStyle(.iconOnly)
-        .frame(width: 44, height: 44)
-        .background(Color.vermilion.opacity(0.1), in: Circle())
+        .buttonStyle(.bordered)
+        .buttonBorderShape(.circle)
+        .controlSize(.large)
+    }
+}
+
+private extension Text {
+    func sectionHeader() -> some View {
+        font(.system(.title3, design: .serif).bold()).accessibilityAddTraits(.isHeader)
     }
 }
 
 private struct StrokePlayer: View {
     let character: String
+    let gridWidth: CGFloat
     let strokes: [StrokeBook.Stroke]
     @State private var playback: StrokePlayback
     @AppStorage(StrokePlayback.speedKey) private var speed = StrokeSpeed.normal
@@ -84,8 +171,9 @@ private struct StrokePlayer: View {
         #endif
     }
 
-    init(character: String) {
+    init(character: String, gridWidth: CGFloat) {
         self.character = character
+        self.gridWidth = gridWidth
         strokes = StrokeBook.shared?.strokes(for: character) ?? []
         _playback = State(initialValue: StrokePlayback(
             strokeCount: strokes.count,
@@ -121,7 +209,7 @@ private struct StrokePlayer: View {
                     }
                 }
                 .aspectRatio(1, contentMode: .fit)
-                .frame(maxWidth: 290)
+                .frame(maxWidth: gridWidth)
                 .background(Color(uiColor: .systemBackground))
                 .overlay(Rectangle().stroke(.secondary.opacity(0.3)))
                 .accessibilityLabel(Text(character))
@@ -134,8 +222,9 @@ private struct StrokePlayer: View {
                     Button(playTitle, systemImage: playIcon) {
                         playback.togglePlay()
                     }
-                    .foregroundStyle(.white)
-                    .background(Color.vermilion, in: Circle())
+                    .buttonStyle(.borderedProminent)
+                    .buttonBorderShape(.circle)
+                    .controlSize(.large)
                     Button("Next stroke", systemImage: "forward.end.fill") {
                         playback.stepForward()
                     }.disabled(playback.isComplete)
@@ -197,7 +286,7 @@ private struct StrokeButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var enabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .frame(width: 48, height: 48)
+            .frame(minWidth: 48, minHeight: 48)
             .contentShape(Circle())
             .opacity(enabled ? (configuration.isPressed ? 0.5 : 1) : 0.3)
     }

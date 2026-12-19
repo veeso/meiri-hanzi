@@ -181,6 +181,13 @@ speech and meanings. Include the stroke count and writing controls.
 Separate alternative readings and their meanings. Stop playback when
 leaving a lesson or moving to a different character.
 
+On a wide landscape window, such as the open iPhone Duo, show the date and
+writing practice in the left half and the readings, Common words and
+example sentence in the right half. A window is wide landscape when it is
+wider than tall and its short edge is at least 500 points.
+The app supports portrait only today, so this layout needs landscape enabled
+and a check on a device before it counts as shipped.
+
 Use warm ivory in light mode, near-black in dark mode and BiangBiang red
 `#de2910` for accents. Use serif headings and pinyin, generous spacing,
 subtle practice grids and restrained ink landscape details where useful.
@@ -192,7 +199,8 @@ Keep the native SwiftUI layout usable at large text sizes.
 In both Today and History, show **Common words** after the readings and
 meanings, before the example sentence. List the words in lesson order.
 Show each Chinese word on its own line with its pinyin and English
-meaning together underneath. Allow the text to wrap at larger sizes.
+meaning together underneath. Allow the text to wrap at larger sizes. Hide
+Common words or the example sentence when a lesson has none.
 
 The lesson for 学 (xué, to study or to learn) illustrates the layout.
 

@@ -8,6 +8,10 @@ Start with [the lesson format][first] for the data work.
 
 - Match the issue to its spec section and check existing behavior first.
 - Use the shared schedule and lesson view for all entry points.
+- On wide landscape windows (wider than tall, short edge at least 500 pt,
+  such as the open iPhone Duo), split screens with a primary visual into two
+  equal columns: the visual on the left, its details on the right. Decide
+  from the view's size, not size class.
 - Regenerate the project with `just project` after target or file changes.
 - Run `just strokes` after lesson edits. Review the effect on past dates.
 - Run `just build_site` after site edits and commit the compiled CSS.
