@@ -31,6 +31,25 @@ terms shown here, and the Elastic License 2.0 does not change them.
 - Terms: Copyright 2026 veeso.dev di Christian Visintin, under the Elastic
   License 2.0.
 
+### Everyday Chinese data
+
+- Files: [selection][selection], [catalog][catalog] and [candidates][candidates]
+  in `data/everyday`. The catalog and candidates are not bundled in the app
+  yet. The catalog is bundled in the unit-test target only.
+- Frequency ranks in `selection.json`: derived from wordfreq 3.1.1 data,
+  CC BY-SA 4.0, shared under CC BY-SA 4.0. Credit: Robyn Speer, and the
+  SUBTLEX-CH authors Cai and Brysbaert, whose freely available data
+  wordfreq includes.
+- Readings and definitions in `catalog.json` and `selection.json`: drafted
+  from Unihan 17.0.0, Copyright Unicode, Inc., under the Unicode License v3
+  (`data/everyday/LICENSE-Unicode.txt`), then edited for Meiri Hanzi.
+- `candidates.json`: adapted from CC-CEDICT, release 2026-12-19T04:38:49Z
+  (SHA-256 `ecba87f22082508c3df08bfb74089b8691127fc8688cdf4ba0149af6870551a0`),
+  CC BY-SA 4.0, shared under CC BY-SA 4.0.
+- Stroke coverage for all 3,000 characters is verified against the pinned
+  Make Me a Hanzi file. The outlines are not bundled yet.
+- Selection criteria and review status: [Everyday Chinese data][everyday].
+
 ### Name and artwork
 
 - Files: the logo, logotype, app icon, favicon, touch icon and social
@@ -92,10 +111,14 @@ recordings and graphics. The Make Me a Hanzi `dictionary.txt` is
 LGPL-3.0-or-later and needs its own review before any import.
 
 [apl]: ios/App/ARPHICPL.TXT
+[candidates]: data/everyday/candidates.json
+[catalog]: data/everyday/catalog.json
+[everyday]: docs/everyday-chinese.md
 [lessons]: ios/Shared/lessons.json
 [mmah]: https://github.com/skishore/makemeahanzi
 [outlines]: ios/App/strokes.json
 [revision]: https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92
 [samples]: site/assets/samples.json
+[selection]: data/everyday/selection.json
 [site-apl]: https://meiri-hanzi.veeso.dev/assets/ARPHICPL.TXT
 [site-samples]: https://meiri-hanzi.veeso.dev/assets/samples.json

@@ -35,7 +35,7 @@ enum LessonCheck {
     }
 
     /// One message per problem, in lesson order. Empty means shippable.
-    static func problems(in lessons: [Lesson], strokes: StrokeBook) -> [String] {
+    static func problems(in lessons: [Lesson], strokes: StrokeBook?) -> [String] {
         var seen = Set<String>()
         var found: [String] = []
         for lesson in lessons {
@@ -82,7 +82,7 @@ enum LessonCheck {
                     found.append("\(c): sentence does not contain \(c)")
                 }
             }
-            if strokes.strokes(for: c).isEmpty {
+            if let strokes, strokes.strokes(for: c).isEmpty {
                 found.append("\(c): stroke data is missing or broken")
             }
         }

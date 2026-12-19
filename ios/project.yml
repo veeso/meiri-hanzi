@@ -54,7 +54,12 @@ targets:
   MeiriHanziTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [Tests]
+    sources:
+      - Tests
+      - path: ../data/everyday/catalog.json
+        buildPhase: resources
+      - path: ../data/everyday/curation.json
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.veeso.meirihanzi.tests

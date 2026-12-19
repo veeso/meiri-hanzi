@@ -27,6 +27,11 @@ build_site:
 strokes:
   python3 tools/strokes.py
 
+# Curate the Everyday Chinese data (select, candidates or check).
+[group('build')]
+everyday *args:
+  uv run --no-project --with wordfreq==3.1.1 python3 -m tools.everyday {{ args }}
+
 [group('build')]
 build: build_ios
 

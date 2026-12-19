@@ -1,0 +1,221 @@
+{
+  "size": 3000,
+  "anchors": {
+    "numbers": "一二三四五六七八九十百千万零两",
+    "family": "爸妈哥姐弟妹爷奶儿女孩",
+    "food and drink": "饭菜面米肉鸡蛋鱼茶汤饺包吃喝",
+    "time": "年月日天时分秒周早晚今昨",
+    "weather": "雨雪风云晴阴冷热",
+    "body and health": "头手脚眼耳口心病药医疼",
+    "transport": "车船飞机站路票",
+    "places": "家店市场城国街楼",
+    "money and shopping": "钱元块买卖价贵",
+    "school": "学校书笔字课考",
+    "work": "工作公司忙",
+    "colours": "红黄蓝绿白黑",
+    "home": "门床桌椅灯房",
+    "nature": "山水花树草"
+  },
+  "exclude": [
+    {
+      "character": "汝",
+      "reason": "classical pronoun"
+    },
+    {
+      "character": "吾",
+      "reason": "classical pronoun"
+    },
+    {
+      "character": "曰",
+      "reason": "classical word for say"
+    },
+    {
+      "character": "矣",
+      "reason": "classical particle"
+    },
+    {
+      "character": "亥",
+      "reason": "earthly branch, calendar use only"
+    },
+    {
+      "character": "丙",
+      "reason": "heavenly stem, calendar use only"
+    },
+    {
+      "character": "惟",
+      "reason": "literary form of 唯"
+    },
+    {
+      "character": "弗",
+      "reason": "classical negation"
+    },
+    {
+      "character": "兹",
+      "reason": "literary word for here"
+    },
+    {
+      "character": "卿",
+      "reason": "classical title"
+    },
+    {
+      "character": "吏",
+      "reason": "classical word for official"
+    },
+    {
+      "character": "矢",
+      "reason": "mostly one idiom"
+    },
+    {
+      "character": "岂",
+      "reason": "literary question word"
+    },
+    {
+      "character": "邑",
+      "reason": "classical word for town"
+    },
+    {
+      "character": "匈",
+      "reason": "name only: Huns and Hungary"
+    },
+    {
+      "character": "刘",
+      "reason": "surname"
+    },
+    {
+      "character": "蒋",
+      "reason": "surname"
+    },
+    {
+      "character": "邓",
+      "reason": "surname"
+    },
+    {
+      "character": "卢",
+      "reason": "surname"
+    },
+    {
+      "character": "郑",
+      "reason": "surname"
+    },
+    {
+      "character": "吴",
+      "reason": "surname"
+    },
+    {
+      "character": "赵",
+      "reason": "surname"
+    },
+    {
+      "character": "魏",
+      "reason": "surname and ancient state"
+    },
+    {
+      "character": "秦",
+      "reason": "surname and ancient state"
+    },
+    {
+      "character": "曹",
+      "reason": "surname"
+    },
+    {
+      "character": "袁",
+      "reason": "surname"
+    },
+    {
+      "character": "彭",
+      "reason": "surname"
+    },
+    {
+      "character": "吕",
+      "reason": "surname"
+    },
+    {
+      "character": "姚",
+      "reason": "surname"
+    },
+    {
+      "character": "崔",
+      "reason": "surname"
+    },
+    {
+      "character": "贾",
+      "reason": "surname"
+    },
+    {
+      "character": "潘",
+      "reason": "surname"
+    },
+    {
+      "character": "薛",
+      "reason": "surname"
+    },
+    {
+      "character": "蔡",
+      "reason": "surname"
+    },
+    {
+      "character": "郭",
+      "reason": "surname"
+    },
+    {
+      "character": "谭",
+      "reason": "surname"
+    },
+    {
+      "character": "冯",
+      "reason": "surname"
+    },
+    {
+      "character": "沈",
+      "reason": "surname"
+    },
+    {
+      "character": "隋",
+      "reason": "surname and dynasty"
+    },
+    {
+      "character": "莱",
+      "reason": "foreign names only"
+    },
+    {
+      "character": "娜",
+      "reason": "given names only"
+    },
+    {
+      "character": "莉",
+      "reason": "given names only"
+    },
+    {
+      "character": "妮",
+      "reason": "given names only"
+    },
+    {
+      "character": "蒂",
+      "reason": "foreign names only"
+    },
+    {
+      "character": "玛",
+      "reason": "foreign names only"
+    },
+    {
+      "character": "洛",
+      "reason": "foreign names only"
+    },
+    {
+      "character": "萨",
+      "reason": "foreign names only"
+    },
+    {
+      "character": "曼",
+      "reason": "foreign names only"
+    },
+    {
+      "character": "焉",
+      "reason": "classical particle"
+    },
+    {
+      "character": "聂",
+      "reason": "surname"
+    }
+  ]
+}

@@ -48,9 +48,10 @@ Check the code and issue status before starting a session.
 Everyday Chinese is the default for new and existing installations.
 Select 3,000 common simplified characters, giving just over eight years
 before repetition. Document the frequency source, selection criteria and
-review status. Check each character for useful word examples as part of
-[#8][8]. Keep spelling, readings, common words and sentences in one
-catalog shared across collections.
+review status in [Everyday Chinese data](everyday-chinese.md). Check each
+character for useful word examples as part of [#8][8]. Keep spelling,
+readings, common words and sentences in one catalog shared across
+collections.
 
 Offer seven optional HSK 3.0 collections covering levels 1 through 9: one
 for each of levels 1 to 6 and one for levels 7–9, which share a single
