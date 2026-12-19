@@ -32,6 +32,11 @@ strokes:
 everyday *args:
   uv run --no-project --with wordfreq==3.1.1 python3 -m tools.everyday {{ args }}
 
+# Build or check the HSK 3.0 collections (select or check).
+[group('build')]
+hsk *args:
+  python3 -m tools.hsk {{ args }}
+
 [group('build')]
 build: build_ios
 

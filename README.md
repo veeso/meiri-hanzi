@@ -22,7 +22,7 @@ iOS Mandarin voice. No account or server is required.
 The features above describe the starter build. The approved release targets
 3,000 everyday characters, seven HSK 3.0 collections covering levels
 1 through 9, alternative readings, a History grid, settings and a small
-Home Screen widget. HSK sourcing still needs verification.
+Home Screen widget. The HSK collections follow the November 2025 exam syllabus.
 
 Each lesson will show [Common words](docs/spec.md#common-words) and an
 example sentence. For 学, learners will see words such as 学习 (xuéxí,
@@ -64,6 +64,7 @@ IOS_DESTINATION='platform=iOS Simulator,name=iPhone 16' just test
 - `just check` checks formatting, audits workflows and runs simulator tests.
 - `just everyday check` validates the Everyday Chinese data. See
   [docs/everyday-chinese.md](docs/everyday-chinese.md).
+- `just hsk check` validates the HSK 3.0 data. See [docs/hsk.md](docs/hsk.md).
 - `just scan_secrets` scans the checkout with TruffleHog.
 - `just build_site` compiles Tailwind CSS. Commit the updated `site/output.css`.
 - `python3 -m http.server --directory site` serves the interactive preview.
