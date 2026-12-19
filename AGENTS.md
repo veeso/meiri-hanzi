@@ -29,7 +29,7 @@ Start with [the lesson format][first] for the data work.
   `Schedule.preferences`. Keep app-only values in standard defaults with
   `@AppStorage`. Define each key as a constant on the type that owns it.
 - Read saved values through a function that falls back to the default for
-  missing or obsolete values, as `Schedule.collection(saved:)` does.
+  missing or obsolete values, as `Schedule.selection(saved:)` does.
 - Reload widget timelines after changing anything a widget shows.
 - About, credits, licenses, data exports and privacy live only in Settings.
   Record new bundled content in **Credits and licenses** and in NOTICE.md.

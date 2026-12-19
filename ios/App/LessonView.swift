@@ -74,6 +74,13 @@ struct LessonView: View {
 
     private func details(alignment: HorizontalAlignment) -> some View {
         VStack(alignment: alignment, spacing: 24) {
+            Text(day.collectionName)
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 4)
+                .background(Color(uiColor: .secondarySystemGroupedBackground), in: Capsule())
+                .accessibilityIdentifier("lessonCollection")
             readingRow(alignment: alignment) {
                 Text(day.lesson.pinyin).font(.system(.largeTitle, design: .serif))
                 if let primary = day.lesson.readings.first {

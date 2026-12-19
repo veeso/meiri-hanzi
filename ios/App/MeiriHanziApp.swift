@@ -41,7 +41,7 @@ extension Color {
 struct HomeView: View {
     @Environment(\.scenePhase) private var phase
     @AppStorage(Schedule.collectionKey, store: Schedule.preferences) private var collection = Schedule.defaultCollection
-    @State private var days = Self.schedule.recent(at: Self.lessonTime, collection: Self.schedule.savedCollection)
+    @State private var days = Self.schedule.recent(at: Self.lessonTime, collections: Self.schedule.savedSelection)
     @State private var showingHistory = false
     @State private var historyPath: [Date] = []
     @AppStorage(Appearance.key) private var appearance = Appearance.system
@@ -156,7 +156,7 @@ struct HomeView: View {
     }
 
     private func refresh() {
-        days = Self.schedule.recent(at: Self.lessonTime, collection: Self.schedule.collection(saved: collection))
+        days = Self.schedule.recent(at: Self.lessonTime, collections: Self.schedule.selection(saved: collection))
         if let selected = historyPath.last, !days.contains(where: { $0.date == selected }) {
             historyPath = []
         }
