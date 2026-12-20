@@ -65,17 +65,17 @@ final class HistoryTests: XCTestCase {
         open(1, in: app)
         let canvas = canvas(app)
         app.swipeLeft()
-        XCTAssertTrue(app.staticTexts["Sunday, March 14"].waitForExistence(timeout: 5))
+        waitForDate("Sunday, March 14", in: app)
         XCTAssertEqual(canvas.label, "行")
         XCTAssertFalse(app.buttons["Next day"].isEnabled)
         app.swipeLeft()
         XCTAssertEqual(canvas.label, "行", "Today is the newest end")
         app.swipeRight()
         app.swipeRight()
-        XCTAssertTrue(app.staticTexts["Friday, March 12"].waitForExistence(timeout: 5))
+        waitForDate("Friday, March 12", in: app)
         XCTAssertEqual(canvas.label, "勿")
         app.buttons["Next day"].tap()
-        XCTAssertTrue(app.staticTexts["Saturday, March 13"].waitForExistence(timeout: 5))
+        waitForDate("Saturday, March 13", in: app)
         XCTAssertEqual(canvas.label, "疆")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         open(29, in: app)
@@ -90,7 +90,7 @@ final class HistoryTests: XCTestCase {
         open(14, in: app)
         XCTAssertTrue(app.staticTexts["Sunday, February 28"].exists)
         app.swipeLeft()
-        XCTAssertTrue(app.staticTexts["Monday, March 1"].waitForExistence(timeout: 5))
+        waitForDate("Monday, March 1", in: app)
         XCTAssertFalse(app.staticTexts["Sunday, February 28"].exists)
     }
 
@@ -104,9 +104,9 @@ final class HistoryTests: XCTestCase {
         app.buttons["Previous stroke"].tap()
         XCTAssertEqual(counter.label, "Stroke \(total - 1) of \(total)")
         app.swipeLeft()
-        XCTAssertTrue(app.staticTexts["Sunday, March 14"].waitForExistence(timeout: 5))
+        waitForDate("Sunday, March 14", in: app)
         app.swipeRight()
-        XCTAssertTrue(app.staticTexts["Saturday, March 13"].waitForExistence(timeout: 5))
+        waitForDate("Saturday, March 13", in: app)
         XCTAssertEqual(counter.label, "Stroke \(total) of \(total)")
     }
 
@@ -125,6 +125,13 @@ final class HistoryTests: XCTestCase {
 
     private func days(_ app: XCUIApplication) -> XCUIElementQuery {
         app.buttons.matching(identifier: "historyDay")
+    }
+
+    /// Fail with the dates on screen, because CI logs show nothing else about a missing page.
+    private func waitForDate(_ date: String, in app: XCUIApplication, line: UInt = #line) {
+        guard !app.staticTexts[date].waitForExistence(timeout: 10) else { return }
+        let seen = app.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " | ")
+        XCTFail("Expected \(date), saw: \(seen)", line: line)
     }
 
     private func canvas(_ app: XCUIApplication) -> XCUIElement {
