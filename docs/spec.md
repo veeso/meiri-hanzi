@@ -16,7 +16,7 @@ out of this release.
 The current build rotates 3,000 Everyday Chinese characters and bundles the
 HSK lessons. Settings picks one or more collections, stroke playback and
 appearance. It ships one reading with up to two English meanings per
-character, directional stroke playback, a History list and a rectangular
+character, directional stroke playback, a History grid and a rectangular
 Lock Screen widget. Today and History share the lesson view.
 Each lesson also bundles an example sentence and, unless a gap is recorded,
 one to three common words. The lesson screen shows them from [#12][12].
@@ -273,11 +273,16 @@ Show a five-column grid at normal text sizes, newest first, grouped under
 month and year headings. Each cell shows the Hanzi and day of month.
 Hide pinyin and glosses until the learner opens the lesson. Highlight today
 in red with an additional accessible marker. Adapt the grid for larger text.
+Each cell is a calendar page: the abbreviated weekday in a band, the Hanzi
+and the day of month below. Today's band reads Today. Use three columns at
+accessibility text sizes.
 
 Tapping a cell opens the shared lesson. Swipe between adjacent dates
 within the 30-day window, including across month boundaries. Stop at
-the ends. Reset speech and writing state on each change. Keep back
-navigation and accessible controls available.
+the ends. Swipe left for the following day and right for the day before, as
+in a calendar. Previous day and Next day buttons in the navigation bar do the
+same without swiping and are disabled at the ends. Reset speech and writing
+state on each change. Keep back navigation and accessible controls available.
 
 ## Settings
 

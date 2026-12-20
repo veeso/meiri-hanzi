@@ -41,8 +41,10 @@ final class SettingsTests: XCTestCase {
         XCTAssertEqual(canvas.label, "走")
         XCTAssertEqual(source.label, "HSK 2")
         app.tabBars.buttons["History"].tap()
-        XCTAssertTrue(app.cells.element(boundBy: 0).staticTexts["走"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.cells.element(boundBy: 1).staticTexts["外"].exists)
+        let cells = app.buttons.matching(identifier: "historyDay")
+        XCTAssertTrue(cells.element(boundBy: 0).waitForExistence(timeout: 5))
+        XCTAssertTrue(cells.element(boundBy: 0).label.hasSuffix("走"))
+        XCTAssertTrue(cells.element(boundBy: 1).label.hasSuffix("外"))
         app.terminate()
 
         let relaunched = launch()

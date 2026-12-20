@@ -160,6 +160,7 @@ private struct StrokePlayer: View {
     @AppStorage(StrokePlayback.speedKey) private var speed = StrokeSpeed.normal
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.isActivePage) private var isActivePage
 
     #if DEBUG
         private static let testClockStep = ProcessInfo.processInfo.environment["UITEST_STROKE_CLOCK_STEP"]
@@ -242,7 +243,7 @@ private struct StrokePlayer: View {
             }
             #if DEBUG
             .toolbar {
-                if let seconds = Self.testClockStep {
+                if isActivePage, let seconds = Self.testClockStep {
                     Button("Advance test clock") { advance(by: seconds) }
                         .accessibilityIdentifier("strokeTestTick")
                 }

@@ -44,6 +44,7 @@ struct HomeView: View {
     @State private var days = Self.schedule.recent(at: Self.lessonTime, collections: Self.schedule.savedSelection)
     @State private var showingHistory = false
     @State private var historyPath: [Date] = []
+    @State private var historyDate: Date?
     @AppStorage(Appearance.key) private var appearance = Appearance.system
     @State private var showingSettings = false
 
@@ -98,27 +99,13 @@ struct HomeView: View {
             .tabItem { Label("Today", systemImage: "sun.max") }
             .tag(false)
             NavigationStack(path: $historyPath) {
-                List(days) { day in
-                    NavigationLink(value: day.date) {
-                        HStack(spacing: 16) {
-                            Text(day.lesson.character).font(.largeTitle)
-                            VStack(alignment: .leading) {
-                                Text(day.lesson.pinyin).font(.headline)
-                                Text(day.lesson.gloss).foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            Text(day.date, format: .dateTime.month().day())
-                                .font(.caption).foregroundStyle(.secondary)
-                        }
-                    }
+                HistoryGrid(days: days) { date in
+                    historyDate = date
+                    historyPath = [date]
                 }
                 .navigationTitle("Last 30 days")
-                .navigationDestination(for: Date.self) { date in
-                    if let day = days.first(where: { $0.date == date }) {
-                        LessonView(day: day)
-                            .id("\(day.date.timeIntervalSince1970)-\(day.lesson.character)")
-                            .navigationBarTitleDisplayMode(.inline)
-                    }
+                .navigationDestination(for: Date.self) { _ in
+                    HistoryPager(days: days, selection: $historyDate)
                 }
             }
             .tabItem { Label("History", systemImage: "calendar") }
@@ -127,6 +114,9 @@ struct HomeView: View {
         .onAppear { applyAppearance() }
         .onChange(of: appearance) { applyAppearance() }
         .sheet(isPresented: $showingSettings) { SettingsView(collection: $collection) }
+        .onChange(of: historyPath) {
+            if historyPath.isEmpty { historyDate = nil }
+        }
         .onChange(of: collection) {
             refresh()
             WidgetCenter.shared.reloadAllTimelines()
@@ -142,6 +132,7 @@ struct HomeView: View {
             guard url == DailyLesson.homeURL else { return }
             showingSettings = false
             historyPath = []
+            historyDate = nil
             showingHistory = false
             refresh()
         }
@@ -157,8 +148,9 @@ struct HomeView: View {
 
     private func refresh() {
         days = Self.schedule.recent(at: Self.lessonTime, collections: Self.schedule.selection(saved: collection))
-        if let selected = historyPath.last, !days.contains(where: { $0.date == selected }) {
+        if let selected = historyDate, !days.contains(where: { $0.date == selected }) {
             historyPath = []
+            historyDate = nil
         }
     }
 }
