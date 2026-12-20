@@ -18,6 +18,7 @@
 		367E0B9F5FC4C103DFA1FCDC /* DailyWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A64CF150A6A70BD2A6E8A85F /* DailyWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		37A6DB8B1141E20205C4AEEA /* ScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F0357501EE042048890D60E /* ScheduleTests.swift */; };
 		3E437DEC0C174029EB700366 /* lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = CE86BF5F85EF06553B8735A9 /* lessons.json */; };
+		3E468E313B92AE4319478262 /* HistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77E5F1E7CAD0308E8AD38CB0 /* HistoryTests.swift */; };
 		55E775E8148724A705DAB3C6 /* strokes.json in Resources */ = {isa = PBXBuildFile; fileRef = A5B68997139570FF324DC367 /* strokes.json */; };
 		5720AF901DE54CD4EBF07B64 /* EverydayCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2572CFC1C1064516F77B61CA /* EverydayCatalogTests.swift */; };
 		5ED4223A40384201DA2EFE24 /* MeiriHanziApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C8F133DF8BC9794BE3803F /* MeiriHanziApp.swift */; };
@@ -43,6 +44,8 @@
 		CE9991C47E6244A2C7BBD691 /* ReadingSpeech.swift in Sources */ = {isa = PBXBuildFile; fileRef = B875B0A9E5C056FCB1238417 /* ReadingSpeech.swift */; };
 		D5BF55070AB39F1C0B299E4A /* StrokePlaybackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A6BC4106F341B9E33747E4F /* StrokePlaybackTests.swift */; };
 		DAE5562F90934826B3886DE6 /* lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = CE86BF5F85EF06553B8735A9 /* lessons.json */; };
+		E44446428060A361C2FD2C58 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61CADF7D4AD72346D7ED599 /* HistoryView.swift */; };
+		F13A6F982C55B3A413B633E9 /* HistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0BB8BC68CA3814D83AB348 /* HistoryTests.swift */; };
 		F9E951ACF66C0E8C57AC1025 /* strokes.json in Resources */ = {isa = PBXBuildFile; fileRef = A5B68997139570FF324DC367 /* strokes.json */; };
 		FD66DD70D4FE3914D407C3BB /* StrokeControlsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBF229433383CC5E93D1FEF2 /* StrokeControlsTests.swift */; };
 		FF5EEE742B1F5451E0813E3E /* ReadingSpeechTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 412F131D45D68931037E21D7 /* ReadingSpeechTests.swift */; };
@@ -103,14 +106,17 @@
 		51030336C3D2F417E1589D68 /* CC-BY-SA-4.0.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "CC-BY-SA-4.0.txt"; sourceTree = "<group>"; };
 		5698E00A48B88F44FD2F46A6 /* MeiriHanziTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MeiriHanziTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6921AADC97D37ABCF6F352D2 /* hsk-catalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "hsk-catalog.json"; sourceTree = "<group>"; };
+		77E5F1E7CAD0308E8AD38CB0 /* HistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryTests.swift; sourceTree = "<group>"; };
 		867A328B3C15EAE706CAA1C1 /* SettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTests.swift; sourceTree = "<group>"; };
 		9233C4AE42FA622B539972FE /* HSKCollectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HSKCollectionTests.swift; sourceTree = "<group>"; };
 		983274EA4B4384B7089FD4A8 /* ExampleBatchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExampleBatchTests.swift; sourceTree = "<group>"; };
 		99F542A08EB0BA0624CA5E59 /* StrokePlayback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokePlayback.swift; sourceTree = "<group>"; };
 		9F5A0408B49CC3B1E2A4B292 /* DailyLesson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyLesson.swift; sourceTree = "<group>"; };
 		A5B68997139570FF324DC367 /* strokes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = strokes.json; sourceTree = "<group>"; };
+		A61CADF7D4AD72346D7ED599 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		A6476B409329C8531A6915AF /* StrokeBookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokeBookTests.swift; sourceTree = "<group>"; };
 		A64CF150A6A70BD2A6E8A85F /* DailyWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = DailyWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0BB8BC68CA3814D83AB348 /* HistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryTests.swift; sourceTree = "<group>"; };
 		AFC39C77C8D1E0B786BD99C5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		B500AD15A136D96E65ADE4BF /* MeiriHanzi.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MeiriHanzi.entitlements; sourceTree = "<group>"; };
 		B5C8F133DF8BC9794BE3803F /* MeiriHanziApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeiriHanziApp.swift; sourceTree = "<group>"; };
@@ -194,6 +200,7 @@
 		8FCF4A0CB7DE55E2D870F365 /* UITests */ = {
 			isa = PBXGroup;
 			children = (
+				77E5F1E7CAD0308E8AD38CB0 /* HistoryTests.swift */,
 				49D6FBDB7C547F3AB3DD1F94 /* LessonLayoutTests.swift */,
 				412F131D45D68931037E21D7 /* ReadingSpeechTests.swift */,
 				867A328B3C15EAE706CAA1C1 /* SettingsTests.swift */,
@@ -237,6 +244,7 @@
 			children = (
 				2572CFC1C1064516F77B61CA /* EverydayCatalogTests.swift */,
 				983274EA4B4384B7089FD4A8 /* ExampleBatchTests.swift */,
+				AA0BB8BC68CA3814D83AB348 /* HistoryTests.swift */,
 				9233C4AE42FA622B539972FE /* HSKCollectionTests.swift */,
 				D47685CF1A8FDD9EEB9B517D /* LessonCheck.swift */,
 				3205CCBE31A735DDD5DCF199 /* LessonSplitTests.swift */,
@@ -255,6 +263,7 @@
 				B92443C35372A9FA0672D4BC /* ARPHICPL.TXT */,
 				47616941238EC105DDB273C0 /* Assets.xcassets */,
 				51030336C3D2F417E1589D68 /* CC-BY-SA-4.0.txt */,
+				A61CADF7D4AD72346D7ED599 /* HistoryView.swift */,
 				AFC39C77C8D1E0B786BD99C5 /* Info.plist */,
 				27CBF07F263E7FF51E806FA8 /* LessonView.swift */,
 				B500AD15A136D96E65ADE4BF /* MeiriHanzi.entitlements */,
@@ -446,6 +455,7 @@
 				5720AF901DE54CD4EBF07B64 /* EverydayCatalogTests.swift in Sources */,
 				AEB3AC4EEE55C6792D85CEB0 /* ExampleBatchTests.swift in Sources */,
 				94E8F6E650C8EA1CD23DE2B8 /* HSKCollectionTests.swift in Sources */,
+				F13A6F982C55B3A413B633E9 /* HistoryTests.swift in Sources */,
 				07B3E44ECF2FC33D3AB09EE2 /* LessonCheck.swift in Sources */,
 				CBF9DCC1AE2C8E93389CE185 /* LessonSplitTests.swift in Sources */,
 				86518AE6E8988470F99C1574 /* LessonTests.swift in Sources */,
@@ -460,6 +470,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3E468E313B92AE4319478262 /* HistoryTests.swift in Sources */,
 				C2A0C21008F167E5BAC57089 /* LessonLayoutTests.swift in Sources */,
 				FF5EEE742B1F5451E0813E3E /* ReadingSpeechTests.swift in Sources */,
 				CC1DA8D81FD73B27DE3D5CA7 /* SettingsTests.swift in Sources */,
@@ -472,6 +483,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				76D14163583E9DA6093956EC /* DailyLesson.swift in Sources */,
+				E44446428060A361C2FD2C58 /* HistoryView.swift in Sources */,
 				244D391DD1DBABC899EB108A /* LessonView.swift in Sources */,
 				5ED4223A40384201DA2EFE24 /* MeiriHanziApp.swift in Sources */,
 				CE9991C47E6244A2C7BBD691 /* ReadingSpeech.swift in Sources */,

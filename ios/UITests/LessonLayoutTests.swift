@@ -117,7 +117,7 @@ final class LessonLayoutTests: XCTestCase {
         app.launch()
         if fromHistory {
             app.tabBars.buttons["History"].tap()
-            let yesterday = app.cells.element(boundBy: 1)
+            let yesterday = app.buttons.matching(identifier: "historyDay").element(boundBy: 1)
             XCTAssertTrue(yesterday.waitForExistence(timeout: 5))
             yesterday.tap()
         }
