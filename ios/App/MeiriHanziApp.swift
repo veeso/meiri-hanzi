@@ -34,10 +34,6 @@ struct MeiriHanziApp: App {
     }
 }
 
-extension Color {
-    static let vermilion = Color(red: 222.0 / 255, green: 41.0 / 255, blue: 16.0 / 255)
-}
-
 struct HomeView: View {
     @Environment(\.scenePhase) private var phase
     @AppStorage(Schedule.collectionKey, store: Schedule.preferences) private var collection = Schedule.defaultCollection

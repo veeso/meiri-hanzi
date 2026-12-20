@@ -12,15 +12,16 @@ terms shown here, and the Elastic License 2.0 does not change them.
 
 ### Stroke outlines
 
-- Files: [app outlines][outlines] and [website samples][samples].
+- Files: [app outlines][outlines], [widget outlines][widget-outlines] and
+  [website samples][samples].
 - Source: `graphics.txt` from [Make Me a Hanzi][mmah] at revision
   [`bddc96d`][revision], derived from fonts by Arphic Technology.
 - Terms: Copyright (C) 1999 Arphic Technology Co., Ltd. Redistributable
   under the [Arphic Public License][apl], included unmodified in the app
   and on the website.
 - Changes: Meiri Hanzi selected the lesson characters and indexed the data by
-  character. The app retains both outlines and medians; only the website
-  samples omit medians. Each modified file carries a dated description of
+  character. The app retains both outlines and medians; only the widget
+  outlines and the website samples omit medians. Each modified file carries a dated description of
   these changes.
 
 ### Lesson readings and meanings
@@ -124,12 +125,14 @@ The modified outlines stay freely available with their license:
 
 - [App outlines][outlines] and the [Arphic Public License][apl] in this
   repository.
+- [Widget outlines][widget-outlines] and the [Arphic Public License][widget-apl]
+  in this repository.
 - [Website samples][site-samples] and the
   [Arphic Public License][site-apl] on the website.
 - In the app, open **Settings**, then **Credits and licenses**, and choose
   **Share data and license**.
 
-Run `just strokes` to rebuild both files from the pinned source. Update the
+Run `just strokes` to rebuild these files from the pinned source. Update the
 dated description in `tools/strokes.py` when the selection or the transform
 changes.
 
@@ -178,6 +181,8 @@ LGPL-3.0-or-later and needs its own review before any import.
 [levels]: data/hsk/levels.json
 [mmah]: https://github.com/skishore/makemeahanzi
 [outlines]: ios/App/strokes.json
+[widget-outlines]: ios/Widget/glyphs.txt
+[widget-apl]: ios/Widget/ARPHICPL.TXT
 [revision]: https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92
 [samples]: site/assets/samples.json
 [selection]: data/everyday/selection.json

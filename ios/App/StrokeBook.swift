@@ -33,7 +33,7 @@ struct StrokeBook: Decodable {
     func strokes(for character: String) -> [Stroke] {
         guard let outlines = strokes[character], let lines = medians[character],
               lines.count == outlines.count else { return [] }
-        let outlinePaths = outlines.compactMap(Self.parse)
+        let outlinePaths = outlines.compactMap(Glyph.path)
         let medianPoints = lines.compactMap(Self.points)
         guard outlinePaths.count == outlines.count, medianPoints.count == lines.count else { return [] }
         let parsed = zip(outlinePaths, medianPoints).compactMap { Stroke(outline: $0, median: $1) }
@@ -49,37 +49,5 @@ struct StrokeBook: Decodable {
             return CGPoint(x: x, y: y)
         }
         return points.count == median.count ? points : nil
-    }
-
-    /// Make Me a Hanzi uses absolute SVG commands with upward-positive Y.
-    private static func parse(_ outline: String) -> Path? {
-        var tokens = outline.split(separator: " ").makeIterator()
-        func point() -> CGPoint? {
-            guard let xToken = tokens.next(), let x = Double(xToken),
-                  let yToken = tokens.next(), let y = Double(yToken) else { return nil }
-            return CGPoint(x: x, y: 900 - y)
-        }
-        var path = Path()
-        while let command = tokens.next() {
-            switch command {
-            case "M":
-                guard let start = point() else { return nil }
-                path.move(to: start)
-            case "L":
-                guard let end = point() else { return nil }
-                path.addLine(to: end)
-            case "Q":
-                guard let control = point(), let end = point() else { return nil }
-                path.addQuadCurve(to: end, control: control)
-            case "C":
-                guard let first = point(), let second = point(), let end = point() else { return nil }
-                path.addCurve(to: end, control1: first, control2: second)
-            case "Z":
-                path.closeSubpath()
-            default:
-                return nil
-            }
-        }
-        return path.isEmpty ? nil : path
     }
 }

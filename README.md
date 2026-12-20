@@ -7,6 +7,8 @@ development. Learn one simplified Chinese character per day, starting on
 the Lock Screen.
 
 - The rectangular widget shows a Hanzi, pinyin and up to two English meanings.
+- A small Home Screen widget shows the same lesson on rice paper with the
+  每日汉字 seal.
 - Settings picks one or more collections (Everyday Chinese and HSK levels in
   any mix), stroke playback and appearance. Lessons mix the selected
   collections and name the one each character came from.
@@ -25,8 +27,7 @@ choose in Settings. Speech uses an iOS Mandarin voice. No account or server is r
 
 The features above describe the starter build. The approved release targets
 3,000 everyday characters, seven HSK 3.0 collections covering levels
-1 through 9, alternative readings, a History grid and a small
-Home Screen widget. The HSK collections follow the November 2025 exam syllabus.
+1 through 9, alternative readings and a History grid. The HSK collections follow the November 2025 exam syllabus.
 
 Each lesson will show [Common words](docs/spec.md#common-words) and an
 example sentence. For 学, learners will see words such as 学习 (xuéxí,

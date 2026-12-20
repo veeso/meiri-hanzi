@@ -105,6 +105,18 @@ final class LessonLayoutTests: XCTestCase {
     }
 
     @MainActor
+    func testWidgetLinkReturnsToToday() throws {
+        let app = launch(fromHistory: true)
+        defer { app.terminate() }
+        XCTAssertTrue(app.tabBars.buttons["History"].isSelected)
+        try app.open(XCTUnwrap(URL(string: "meirihanzi://today")))
+        XCTAssertTrue(app.navigationBars.buttons["Settings"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Today"].isSelected)
+        app.tabBars.buttons["History"].tap()
+        XCTAssertTrue(app.navigationBars["Last 30 days"].waitForExistence(timeout: 5), "History is back at its list")
+    }
+
+    @MainActor
     private func launch(fromHistory: Bool, lessons: String? = nil, contentSize: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
         let calendar = Calendar(identifier: .gregorian)
