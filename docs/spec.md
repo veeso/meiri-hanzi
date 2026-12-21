@@ -24,6 +24,8 @@ Each lesson also bundles an example sentence and, unless a gap is recorded,
 one to three common words. The lesson screen shows them from [#12][12].
 The site pairs an interactive sample with app screenshots and both
 widgets. Its support link opens the contact section below the FAQ.
+Settings and the App Store listing use `privacy.html` for the app and
+widgets. `website-privacy.html` covers the site and interactive demo.
 
 The sections below describe the approved release. Track progress in the
 [GitHub issues][issues]. A linked issue describes work to verify or complete.

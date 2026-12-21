@@ -36,6 +36,9 @@ The [website screenshots](https://meiri-hanzi.veeso.dev/#features) show
 how [common words](docs/spec.md#common-words) illustrate different
 readings of 行 in 旅行 (lǚxíng, to travel) and 银行 (yínháng, bank).
 
+Settings links to the [app privacy policy](site/privacy.html). The
+[website privacy policy](site/website-privacy.html) covers the online demo.
+
 Follow the [implementation order](docs/spec.md#implementation-order) for
 the six stages and their linked [GitHub issues][issues].
 
