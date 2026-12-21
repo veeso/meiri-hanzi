@@ -27,6 +27,7 @@
     "**/*.xcassets",
     "ios/**/xcshareddata",
     "ios/App/strokes.json",
+    "ios/Widget/glyphs.txt",
     "site/assets/samples.json",
     "site/output.css"
   ],

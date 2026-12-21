@@ -16,8 +16,9 @@ out of this release.
 The current build rotates 3,000 Everyday Chinese characters and bundles the
 HSK lessons. Settings picks one or more collections, stroke playback and
 appearance. It ships one reading with up to two English meanings per
-character, directional stroke playback, a History grid and a rectangular
-Lock Screen widget. Today and History share the lesson view.
+character, directional stroke playback, a History grid, a rectangular
+Lock Screen widget and a small Home Screen widget. Today and History share the
+lesson view.
 Each lesson also bundles an example sentence and, unless a gap is recorded,
 one to three common words. The lesson screen shows them from [#12][12].
 The site already uses the supplied artwork and has an interactive preview.
@@ -312,8 +313,11 @@ launches.
   accessory below the clock. Stack the bold character, regular primary
   pinyin and secondary English meanings. Respect the system tint.
   Check the longest text against light and dark wallpapers.
-- Add a small Home Screen widget using the same primary lesson information.
-  Both families use the shared selection and calendar logic in `ios/Shared`.
+- The small Home Screen widget shows the same information on rice paper with
+  the 每日汉字 seal, in light and dark. It draws the character from
+  `ios/Widget/glyphs.txt`, Kaiti outlines without medians written by
+  `just strokes`, and falls back to text when an outline is missing. Tinted
+  and clear Home Screens drop the paper and tint the seal. Both families use the shared selection and calendar logic in `ios/Shared`.
 - Supply today and seven future local midnights. Request a new timeline at
   the end. WidgetKit controls the actual refresh time.
 - Both widgets open `meirihanzi://today`. Dismiss sheets and reset History
@@ -372,7 +376,8 @@ with PRC stroke order. The [upstream terms][terms] separate two datasets.
    matching fallback text.
 2. Run `just strokes`. The current importer verifies SHA-256 against a
    pinned revision before selecting characters. It keeps the medians for the
-   app and leaves them out of the website samples. For offline regeneration
+   app and leaves them out of the widget outlines in `ios/Widget/glyphs.txt`
+   and the website samples. For offline regeneration
    run `python3 tools/strokes.py /path/to/graphics.txt`.
 3. If the selection or transform changes, update the dated notice in
    `tools/strokes.py`. Check the revision, hash, license and command set

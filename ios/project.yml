@@ -77,6 +77,8 @@ targets:
         buildPhase: resources
       - path: ../data/examples/batches.json
         buildPhase: resources
+      - path: Widget/glyphs.txt
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.veeso.meirihanzi.tests

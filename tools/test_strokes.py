@@ -45,13 +45,15 @@ class StrokeGenerationTests(unittest.TestCase):
         root = Path(temporary.name)
         ios = root / "ios"
         assets = root / "site/assets"
-        for directory in (ios / "App", ios / "Shared", assets):
+        for directory in (ios / "App", ios / "Shared", ios / "Widget", assets):
             directory.mkdir(parents=True)
         self.catalog = ios / "Shared/lessons.json"
         self.outputs = (
             ios / "App/strokes.json",
             assets / "samples.json",
             assets / "ARPHICPL.TXT",
+            ios / "Widget/glyphs.txt",
+            ios / "Widget/ARPHICPL.TXT",
         )
         (ios / "App/ARPHICPL.TXT").write_bytes(b"source license")
         for path in self.outputs:
@@ -102,6 +104,18 @@ class StrokeGenerationTests(unittest.TestCase):
                 ]
                 self.assertEqual(samples, expected)
 
+    def test_widget_outlines_follow_lesson_order_without_medians(self):
+        self.write_catalog(self.lessons[::-1])
+        strokes.main()
+        lines = self.outputs[3].read_text(encoding="utf-8").split("\n")
+        self.assertTrue(lines[0].startswith("# ") and "omit the medians" in lines[0])
+        self.assertEqual(
+            lines[1:],
+            [f"{s['character']}\t" + "\t".join(s["strokes"]) for s in SAMPLES[::-1]]
+            + [""],
+        )
+        self.assertEqual(self.outputs[4].read_bytes(), b"source license")
+
     def test_invalid_sample_reading_leaves_all_outputs_unchanged(self):
         for fields in (
             {},
@@ -127,7 +141,7 @@ class StrokeGenerationTests(unittest.TestCase):
                 finally:
                     self.assertEqual(
                         [path.read_bytes() for path in self.outputs],
-                        [b"previous output"] * 3,
+                        [b"previous output"] * len(self.outputs),
                     )
 
     def test_duplicate_reading_key_leaves_all_outputs_unchanged(self):
@@ -145,5 +159,5 @@ class StrokeGenerationTests(unittest.TestCase):
         finally:
             self.assertEqual(
                 [path.read_bytes() for path in self.outputs],
-                [b"previous output"] * 3,
+                [b"previous output"] * len(self.outputs),
             )

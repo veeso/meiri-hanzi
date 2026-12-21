@@ -79,7 +79,7 @@ def main():
         )
 
     resource = {
-        "notice": "2026-12-18 Meiri Hanzi selected lesson characters from Make Me a Hanzi and indexed outlines and medians by character. The website samples omit the medians. Copyright (C) 1999 Arphic Technology Co., Ltd. Redistributable under the Arphic Public License. See ARPHICPL.TXT.",
+        "notice": "2026-12-18 Meiri Hanzi selected lesson characters from Make Me a Hanzi and indexed outlines and medians by character. The widget outlines and website samples omit the medians. Copyright (C) 1999 Arphic Technology Co., Ltd. Redistributable under the Arphic Public License. See ARPHICPL.TXT.",
         "source": SOURCE,
         "strokes": strokes,
         "medians": medians,
@@ -87,6 +87,16 @@ def main():
     (IOS / "App/strokes.json").write_text(
         json.dumps(resource, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+
+    glyphs = "".join(
+        f"{lesson['character']}\t" + "\t".join(strokes[lesson["character"]]) + "\n"
+        for lesson in lessons
+    )
+    widget = IOS / "Widget"
+    (widget / "glyphs.txt").write_text(
+        f"# {resource['notice']}\n{glyphs}", encoding="utf-8", newline="\n"
+    )
+    (widget / "ARPHICPL.TXT").write_bytes((IOS / "App/ARPHICPL.TXT").read_bytes())
 
     demo = {
         "notice": resource["notice"],
