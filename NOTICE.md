@@ -98,10 +98,11 @@ terms shown here, and the Elastic License 2.0 does not change them.
 
 ### Name and artwork
 
-- Files: the logo, logotype, app icon, favicon, touch icon and social
-  preview in `site/assets` and the app's asset catalog.
-- Source: supplied by the project owner. The social preview is a capture of
-  the website.
+- Files: the logo, logotype, app icon, favicon, touch icon, social preview,
+  screenshots and widget images in `site/assets` and the app's asset catalog.
+- Source: the project owner supplied the branding. The social preview
+  shows the website. App screenshots and widget renders show the bundled
+  content under its respective licenses above.
 - Terms: Copyright 2026 veeso.dev di Christian Visintin. All rights
   reserved. The Elastic License 2.0 grants no rights to the Meiri Hanzi
   name or artwork.

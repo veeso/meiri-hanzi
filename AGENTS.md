@@ -12,7 +12,11 @@ Start with [the lesson format][first] for the data work.
   Duo), split screens with a primary visual into two equal columns: the
   visual on the left, its details on the right. Decide from the view's size,
   not size class.
-- Regenerate the project with `just project` after target or file changes.
+- In `ios/project.yml`, set `CURRENT_PROJECT_VERSION` for the app and widget
+  by removing the dots from `MARKETING_VERSION`, then dropping leading zeros.
+  Examples: `1.0.0` becomes `100`, `0.0.1` becomes `1`, `0.1.0` becomes `10`
+  and `0.2.0` becomes `20`.
+- Run `just project` after version, target or file changes.
 - Run `just strokes` after lesson edits. Review the effect on past dates.
 - Run `just build_site` after site edits and commit the compiled CSS.
 - Use `just fmt` and `just check` before handoff.

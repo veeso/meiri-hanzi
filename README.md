@@ -2,9 +2,9 @@
 
 ![Meiri Hanzi wordmark](site/assets/logotype.png)
 
-[Meiri Hanzi](https://meiri-hanzi.veeso.dev/) is a free iPhone app in
-development. Learn one simplified Chinese character per day, starting on
-the Lock Screen.
+[Meiri Hanzi](https://meiri-hanzi.veeso.dev/) is a free app in development
+for iPhone and iPad. Learn one simplified Chinese character per day,
+starting on the Lock Screen.
 
 - The rectangular widget shows a Hanzi, pinyin and up to two English meanings.
 - A small Home Screen widget shows the same lesson on rice paper with the
@@ -12,8 +12,8 @@ the Lock Screen.
 - Settings picks one or more collections (Everyday Chinese and HSK levels in
   any mix), stroke playback and appearance. Lessons mix the selected
   collections and name the one each character came from.
-- Tap to open Today, listen to Mandarin and watch each stroke drawn in
-  order.
+- Tap to open Today, hear the Mandarin readings and follow each stroke.
+  See the character in common words and an example sentence.
 - History keeps the last 30 calendar days available, including today.
 - An optional reminder at 6 PM shows the day's Hanzi on days you have not
   opened the app. The first launch asks to allow notifications, and Settings
@@ -32,9 +32,12 @@ The features above describe the starter build. The approved release targets
 3,000 everyday characters, seven HSK 3.0 collections covering levels
 1 through 9, alternative readings and a History grid. The HSK collections follow the November 2025 exam syllabus.
 
-Each lesson will show [Common words](docs/spec.md#common-words) and an
-example sentence. For 学, learners will see words such as 学习 (xuéxí,
-to study), 学生 (xuésheng, student) and 学校 (xuéxiào, school).
+The [website screenshots](https://meiri-hanzi.veeso.dev/#features) show
+how [common words](docs/spec.md#common-words) illustrate different
+readings of 行 in 旅行 (lǚxíng, to travel) and 银行 (yínháng, bank).
+
+Settings links to the [app privacy policy](site/privacy.html). The
+[website privacy policy](site/website-privacy.html) covers the online demo.
 
 Follow the [implementation order](docs/spec.md#implementation-order) for
 the six stages and their linked [GitHub issues][issues].

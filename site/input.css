@@ -93,15 +93,23 @@ h1 em { color: var(--red); letter-spacing: -.06em; }
 #count { font-size: .82em; color: var(--muted); letter-spacing: .12em; }
 .screen button:hover { color: var(--red); background: #f9eee8; border-radius: 40px; }
 #message { color: var(--red); font-size: .74em; }
-.features { display: grid; grid-template-columns: repeat(4,1fr); margin: 76px auto; }
-article { padding: 0 clamp(20px, 2.4vw, 40px); border-left: 1px solid var(--rule); }
-article:first-child { padding-left: 0; border: none; }
-article:last-child { padding-right: 0; }
-article svg { width: 30px; height: 30px; color: var(--red); margin-bottom: 18px; stroke-width: 1.6; }
+#features { padding-block: clamp(48px, 7vw, 96px); }
+.lesson { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 6%; }
+.lesson em { color: var(--red); font-family: Georgia, serif; }
+.widgets { display: flex; gap: 6%; align-items: center; margin-top: 26px; }
+.widgets img:first-child { width: 36%; filter: drop-shadow(0 5px 12px #35271526); }
+.widgets img:last-child { width: 54%; padding: 4%; background: #3b3028; border-radius: 12% / 22%; }
+:where(#features) a { display: block; cursor: zoom-in; padding: 8px; background: #191816; border-radius: 6% / 8%; box-shadow: 0 0 0 2px #756f67, 0 15px 35px #35271524; }
+:where(#features) a img { border-radius: 5% / 7%; }
+.features { display: grid; grid-template-columns: repeat(3,1fr); gap: 5%; text-align: center; margin-top: clamp(52px, 7vw, 96px); }
+.features a { width: min(245px, 86%); margin: 0 auto 32px; border-radius: 19% / 9%; }
+.features a img { border-radius: 17% / 8%; }
+figcaption { max-width: 32ch; margin: auto; }
 h2 { font-size: clamp(22px, 1.8vw, 27px); letter-spacing: -.035em; line-height: 1.25; }
-article p, details p, .policy p { margin-top: 12px; line-height: 1.65; color: var(--muted); }
+#features p, details p, .policy p { margin-top: 12px; line-height: 1.65; color: var(--muted); }
 .faq { display: grid; grid-template-columns: 1fr 2fr; padding: 64px 0; border-top: 1px solid var(--rule); }
-.faq h2 { font-size: 48px; }
+.lesson h2, .faq h2 { font-size: clamp(36px, 4vw, 48px); line-height: 1.08; text-wrap: balance; }
+#support { border-top: 1px solid var(--rule); padding-top: 24px; }
 details { padding: 20px 0; }
 details + details { border-top: 1px solid var(--rule); }
 summary { display: flex; justify-content: space-between; gap: 16px; cursor: pointer; font-size: 18px; font-weight: 550; list-style: none; }
@@ -111,14 +119,13 @@ details[open] summary::after { content: "−"; }
 footer { border-top: 1px solid var(--rule); padding: 36px 0; font-size: 14px; }
 footer .logotype { border-radius: 8px; }
 .policy { margin: 50px auto; width: min(660px, 86%); }
-.policy h1 { font-size: 62px; margin-top: 72px; }
+.policy h1 { font-size: clamp(34px, 10vw, 62px); margin-top: clamp(40px, 10vw, 72px); }
 .policy h2 { margin-top: 36px; }
-.policy p a { color: var(--red); text-decoration: underline; }
+.policy p a, #support a { color: var(--red); text-decoration: underline; }
 @media (max-width: 1000px) {
   .wrap { width: 90%; }
   .lead { max-width: 90%; }
-  .features { grid-template-columns: 1fr 1fr; gap: 40px; }
-  article { padding: 0; border: none; }
+  .lesson { grid-template-columns: 1fr 1.2fr; gap: 4%; }
   .hero { padding-bottom: 120px; }
   .primary, .explore { font-size: 14px; }
   .primary { padding: 14px 18px; }
@@ -140,13 +147,11 @@ footer .logotype { border-radius: 8px; }
   .landscape { background-image: linear-gradient(var(--paper) 42%, #fcfaf540 64%, #fcfaf510), url(assets/mountains.webp); background-size: 100% 100%, auto 58%; background-position: bottom, 60% bottom; }
   .faq { display: block; padding: 40px 0; }
   .faq h2 { font-size: 38px; margin-bottom: 20px; }
-  .features { margin: 48px auto; }
+  .lesson, .features { grid-template-columns: 1fr; gap: 40px; }
+  .lesson > div { max-width: 460px; margin: auto; }
+  .widgets { max-width: 350px; }
 }
 @media (max-width: 540px) {
-  .features { grid-template-columns: 1fr; gap: 30px; }
-  article { padding-left: 46px; }
-  article svg { margin-left: -46px; float: left; }
-  article p { margin-top: 6px; }
   .intro div { gap: 14px; }
   nav { gap: 12px; }
 }

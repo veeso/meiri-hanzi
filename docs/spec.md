@@ -15,13 +15,17 @@ out of this release.
 
 The current build rotates 3,000 Everyday Chinese characters and bundles the
 HSK lessons. Settings picks one or more collections, stroke playback and
-appearance. An optional 6 PM reminder shows the day's Hanzi. It ships one
-reading with up to two English meanings per character, directional stroke
+appearance. An optional 6 PM reminder shows the day's Hanzi. The current
+iPhone and iPad build includes up to two English meanings per reading,
+alternative readings where applicable, directional stroke
 playback, a History grid, a rectangular Lock Screen widget and a small Home
 Screen widget. Today and History share the lesson view.
 Each lesson also bundles an example sentence and, unless a gap is recorded,
 one to three common words. The lesson screen shows them from [#12][12].
-The site already uses the supplied artwork and has an interactive preview.
+The site pairs an interactive sample with app screenshots and both
+widgets. Its support link opens the contact section below the FAQ.
+Settings and the App Store listing use `privacy.html` for the app and
+widgets. `website-privacy.html` covers the site and interactive demo.
 
 The sections below describe the approved release. Track progress in the
 [GitHub issues][issues]. A linked issue describes work to verify or complete.

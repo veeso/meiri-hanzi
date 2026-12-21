@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meiri Hanzi 每日汉字 | Learn one Chinese character a day on iPhone</title>
-  <meta name="description" content="Learn one Chinese character a day with Meiri Hanzi, a free iPhone app with Lock Screen and Home Screen widgets, Mandarin audio, pinyin, English meanings and stroke order.">
+  <title>Meiri Hanzi 每日汉字 | Learn one Chinese character a day</title>
+  <meta name="description" content="Learn one simplified Chinese character a day on iPhone and iPad. Hear Mandarin readings, follow stroke order and see each Hanzi in words and sentences.">
   <link rel="canonical" href="https://meiri-hanzi.veeso.dev/">
   <link rel="icon" href="assets/favicon.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="output.css?v=2">
+  <link rel="stylesheet" href="output.css?v=3">
   <link rel="preload" as="image" href="assets/mountains.webp">
   <meta name="theme-color" content="#fcf9f2">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Meiri Hanzi">
   <meta property="og:title" content="Meiri Hanzi 每日汉字 | One Hanzi. Every day.">
-  <meta property="og:description" content="Learn a Chinese character from your iPhone Lock Screen. Hear the Mandarin pronunciation and follow each stroke.">
+  <meta property="og:description" content="Start on your Lock Screen. Tap today’s character to hear it in Mandarin, follow each stroke and read it in a sentence.">
   <meta property="og:url" content="https://meiri-hanzi.veeso.dev/">
   <meta property="og:image" content="https://meiri-hanzi.veeso.dev/assets/preview.jpg">
   <meta property="og:image:alt" content="Meiri Hanzi with a sample lesson for 想, xiǎng, meaning think or want to.">
@@ -28,9 +28,18 @@
       "url": "https://meiri-hanzi.veeso.dev/",
       "image": "https://meiri-hanzi.veeso.dev/assets/preview.jpg",
       "logo": "https://meiri-hanzi.veeso.dev/assets/logo.png",
-      "description": "A free daily Chinese character lesson for iPhone, with Lock Screen and Home Screen widgets, stroke order, Mandarin speech and 30 days of review.",
-      "operatingSystem": "iOS 17 or later",
+      "description": "Learn one simplified Chinese character a day with Mandarin audio, pinyin, English meanings, stroke order, common words and example sentences.",
+      "operatingSystem": "iOS 17 or later, iPadOS 17 or later",
       "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Language Learning",
+      "author": {"@type": "Person", "name": "Christian Visintin", "url": "https://veeso.dev", "email": "info@veeso.dev"},
+      "featureList": ["Home Screen and Lock Screen widgets", "3,000 Everyday Chinese characters", "HSK levels 1–9", "30 days of review", "Optional daily reminder"],
+      "screenshot": [
+        "https://meiri-hanzi.veeso.dev/assets/lesson.webp",
+        "https://meiri-hanzi.veeso.dev/assets/strokes.webp",
+        "https://meiri-hanzi.veeso.dev/assets/history.webp",
+        "https://meiri-hanzi.veeso.dev/assets/collections.webp"
+      ],
       "inLanguage": "en",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
     }
@@ -55,14 +64,14 @@
       </header>
       <div class="wrap hero">
         <div class="intro">
-          <p class="eyebrow"><span></span> Daily Chinese for iPhone</p>
+          <p class="eyebrow"><span></span> Daily Chinese for iPhone and iPad</p>
           <h1>One Hanzi.<br><em>Every day.</em></h1>
           <p class="lead">Learn one Chinese character a day, right from your Lock Screen. Hear it in Mandarin and follow each stroke.</p>
           <div class="flex items-center gap-6 flex-wrap">
             <button type="button" class="primary" id="try"><svg aria-hidden="true"><use href="#play"/></svg> Try stroke order</button>
             <a class="explore" href="#features">Explore features <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
-          <p class="release">Free on iPhone <span aria-hidden="true">·</span> Coming soon</p>
+          <p class="release">Free <span aria-hidden="true">·</span> Coming soon to the App Store</p>
         </div>
         <section class="phone" aria-label="Try a sample Hanzi lesson" id="demo">
           <div class="screen">
@@ -97,42 +106,57 @@
         </section>
       </div>
     </div>
-    <section class="wrap features" id="features" aria-label="Meiri Hanzi features">
-      <article>
-        <svg aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4m-3 14h2M8 9h8v5H8z"/></svg>
-        <h2>On your Lock Screen and Home Screen</h2>
-        <p>Glance at the Hanzi, pinyin and two English meanings, on the Lock Screen or in a small Home Screen widget. Tap the widget to open today’s lesson.</p>
-      </article>
-      <article>
-        <svg aria-hidden="true"><path d="m9 12 9-9q4-3 3 1l-8 11zM4 16q3-6 7 0 0 6-9 5 2-1 2-5Z"/></svg>
-        <h2>Stroke by stroke</h2>
-        <p>Watch the character take shape. Pause or step back to see which stroke comes next.</p>
-      </article>
-      <article>
-        <svg aria-hidden="true"><use href="#sound"/></svg>
-        <h2>Mandarin audio</h2>
-        <p>Read the tone marks in pinyin and listen to the character with your iPhone’s Mandarin voice.</p>
-      </article>
-      <article>
-        <svg aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h1m4 0h1m4 0h.1M7 17h1m4 0h1"/></svg>
-        <h2>30 days of review</h2>
-        <p>Missed a day? Open History and pick a character to replay its strokes and pronunciation.</p>
-      </article>
+    <section class="wrap" id="features" aria-label="Meiri Hanzi features">
+      <div class="lesson">
+        <div>
+          <h2>One character, two readings</h2>
+          <p>In <span lang="zh-Hans">旅行</span> (to travel), <span lang="zh-Hans">行</span> sounds like <em>xíng</em>. In <span lang="zh-Hans">银行</span> (bank), it’s <em>háng</em>. Listen to both readings and see the character in a sentence.</p>
+          <p>Tap the Home Screen or Lock Screen widget to open today’s lesson.</p>
+          <div class="widgets">
+            <img src="assets/home-widget.webp" width="340" height="340" loading="lazy" alt="Home Screen widget showing 行, xíng, go or okay">
+            <img src="assets/lock-widget.webp" width="480" height="216" loading="lazy" alt="Lock Screen widget with the same daily character and meaning">
+          </div>
+        </div>
+        <a href="assets/lesson.webp"><img src="assets/lesson.webp" width="1902" height="1338" loading="lazy" alt="Enlarge the iPhone Duo lesson for 行 with Mandarin readings, common words and an example sentence"></a>
+      </div>
+      <div class="features">
+        <figure>
+          <a href="assets/strokes.webp"><img src="assets/strokes.webp" width="660" height="1434" loading="lazy" alt="Enlarge the fourth stroke of 行 highlighted in red"></a>
+          <figcaption><h2>Stroke by stroke</h2><p>Watch the character take shape. Pause, step back or replay the whole sequence.</p></figcaption>
+        </figure>
+        <figure>
+          <a href="assets/history.webp"><img src="assets/history.webp" width="660" height="1434" loading="lazy" alt="Enlarge the History calendar with a character for each day"></a>
+          <figcaption><h2>30 days of review</h2><p>Missed a day? Tap a date in History, then swipe between lessons.</p></figcaption>
+        </figure>
+        <figure>
+          <a href="assets/collections.webp"><img src="assets/collections.webp" width="660" height="1434" loading="lazy" alt="Enlarge Settings with Everyday Chinese and seven HSK collections"></a>
+          <figcaption><h2>Choose your characters</h2><p>Start with 3,000 everyday characters or mix in the HSK levels you’re studying, from 1 through 9.</p></figcaption>
+        </figure>
+      </div>
     </section>
     <section class="wrap faq" id="faq">
       <h2>Questions</h2>
       <div>
         <details><summary>What does Meiri Hanzi mean?</summary><p><span lang="zh-Hans">每日汉字</span> (měirì hànzì) means “daily Chinese characters.” Each day brings one character from a selection of 3,000 common simplified Hanzi.</p></details>
         <details><summary>How do I add the widgets?</summary><p>Once the app is installed, touch and hold your Lock Screen. Choose Customize, select Lock Screen, then tap the widget area below the clock. Select Meiri Hanzi and add the rectangular widget. For the Home Screen, touch and hold an empty area, tap Edit, then Add Widget, and choose Meiri Hanzi.</p></details>
-        <details><summary>When does the character change?</summary><p>The lesson changes at local midnight. Everyone on the same calendar date gets the same character. Your iPhone controls when the widget refreshes.</p></details>
-        <details><summary>Can I learn offline?</summary><p>Yes. The lessons and stroke diagrams are included in the app. Download a Mandarin voice on your iPhone for offline pronunciation.</p></details>
-        <details><summary>Is Meiri Hanzi free?</summary><p>Yes. Meiri Hanzi is coming to iPhone with iOS 17 or later. All lessons and the widget will be free.</p></details>
+        <details><summary>When does the character change?</summary><p>The lesson changes at local midnight. People with the same collections and local date see the same character. Your device controls when the widgets refresh.</p></details>
+        <details><summary>Can I get a daily reminder?</summary><p>Yes. Allow notifications and turn on the reminder in Settings. At 6 PM local time, you’ll see the day’s character if you haven’t opened the app that day.</p></details>
+        <details><summary>Can I learn offline?</summary><p>Yes. The lessons and stroke diagrams are included in the app. Download a Mandarin voice on your device for offline pronunciation.</p></details>
+        <details><summary>Is Meiri Hanzi free?</summary><p>Yes. All lessons and both widgets are free, with no ads or subscriptions. You’ll need iOS 17 or iPadOS 17 or later.</p></details>
+        <p id="support">Need help or spotted a mistake? Email <a href="mailto:info@veeso.dev">info@veeso.dev</a>.</p>
       </div>
     </section>
   </main>
   <footer class="wrap flex flex-wrap items-center justify-between gap-6">
     <a href="./"><img class="logotype" src="assets/logotype.png" width="192" height="48" alt="Meiri Hanzi 每日汉字"></a>
-    <div class="flex gap-6"><a href="privacy.html">Privacy</a><a href="https://github.com/veeso-dev/meiri-hanzi/blob/main/NOTICE.md">Licenses</a><a href="assets/ARPHICPL.TXT">Stroke license</a><a href="https://github.com/veeso-dev/meiri-hanzi">GitHub</a></div>
+    <div class="flex flex-wrap gap-3 sm:gap-6">
+      <a href="#support">Support</a>
+      <a href="privacy.html">App privacy</a>
+      <a href="website-privacy.html">Website privacy</a>
+      <a href="https://github.com/veeso-dev/meiri-hanzi/blob/main/NOTICE.md">Licenses</a>
+      <a href="assets/ARPHICPL.TXT">Stroke license</a>
+      <a href="https://github.com/veeso-dev/meiri-hanzi">GitHub</a>
+    </div>
   </footer>
 </body>
 </html>
