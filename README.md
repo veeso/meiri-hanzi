@@ -15,6 +15,9 @@ the Lock Screen.
 - Tap to open Today, listen to Mandarin and watch each stroke drawn in
   order.
 - History keeps the last 30 calendar days available, including today.
+- An optional reminder at 6 PM shows the day's Hanzi on days you have not
+  opened the app. The first launch asks to allow notifications, and Settings
+  turns the reminder on or off.
 
 The app and widget use the same local calendar date and a curated set of
 3,000 Everyday Chinese characters in a shuffled order. Lessons and diagrams

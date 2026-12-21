@@ -23,6 +23,7 @@
   "excludes": [
     "**/.build",
     "**/DerivedData",
+    ".agents",
     ".superpowers",
     "**/*.xcassets",
     "ios/**/xcshareddata",

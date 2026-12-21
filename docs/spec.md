@@ -7,7 +7,7 @@ minimal effort. The first release is free, English-language and iPhone-only
 on iOS 17 or later. Lessons, writing diagrams and installed Mandarin voices
 work offline. Keep the widget readable at a glance.
 
-Leave accounts, cloud sync, installation seeds, streaks, push notifications,
+Leave accounts, cloud sync, installation seeds, streaks, remote push notifications,
 quizzes, spaced repetition, runtime AI generation, ads and subscriptions
 out of this release.
 
@@ -15,10 +15,10 @@ out of this release.
 
 The current build rotates 3,000 Everyday Chinese characters and bundles the
 HSK lessons. Settings picks one or more collections, stroke playback and
-appearance. It ships one reading with up to two English meanings per
-character, directional stroke playback, a History grid, a rectangular
-Lock Screen widget and a small Home Screen widget. Today and History share the
-lesson view.
+appearance. An optional 6 PM reminder shows the day's Hanzi. It ships one
+reading with up to two English meanings per character, directional stroke
+playback, a History grid, a rectangular Lock Screen widget and a small Home
+Screen widget. Today and History share the lesson view.
 Each lesson also bundles an example sentence and, unless a gap is recorded,
 one to three common words. The lesson screen shows them from [#12][12].
 The site already uses the supplied artwork and has an interactive preview.
@@ -285,6 +285,28 @@ in a calendar. Previous day and Next day buttons in the navigation bar do the
 same without swiping and are disabled at the ends. Reset speech and writing
 state on each change. Keep back navigation and accessible controls available.
 
+## Daily reminder
+
+The first launch shows the iOS notification prompt once, with no screen of
+our own before it. Allowing it turns the reminder on. Refusing leaves it
+off, and Settings can turn it on later.
+
+At 18:00 local time, send one local notification with the day's Hanzi
+to learners who turned on the reminder and have not opened the app that
+day. Its title reads "想 is today's Hanzi". Its body gives the primary
+pinyin and meanings and the first common word, as in "xiǎng, ‘think;
+want to’. You'll see it in 想要, to want." A lesson without common
+words reads "It's read xiǎng and means ‘think; want to’." A reminder is
+scheduled for every day by default, and opening the app in any way,
+including from a widget or a reminder, cancels that day's. The app keeps
+one dated reminder for each of the next 30 days, starting tomorrow, and
+replaces them on every activation, collection change and significant
+time change.
+
+The app stores no visit record. Reminders follow the device's time zone
+and stop after 30 days without opening the app. Tapping a reminder opens
+Today as the widget link does.
+
 ## Settings
 
 Open a sheet from the top right of Today. Keep the two existing tabs.
@@ -296,6 +318,10 @@ Open a sheet from the top right of Today. Keep the two existing tabs.
 - Stroke speed defaults to Normal. Automatic playback defaults to off.
 - Appearance defaults to System and also offers Light and Dark. It applies
   to the open Settings sheet at once.
+- Daily reminder turns on when the learner allows notifications at the first
+  launch, and stays off when they refuse. The row turns it on or off later. It
+  asks iOS for permission when iOS has not been asked. When permission is
+  denied, the row explains how to allow it in iOS Settings.
 - Include About, data sources, licenses and privacy. Preserve access to
   the stroke data export with its license.
 
@@ -398,7 +424,8 @@ either condition before shipping.
   the generated project and property lists.
 - Verify device signing for `dev.veeso.meirihanzi`, the `.widget` extension
   and their shared App Group. Test a signed build on an iPhone, including
-  next-day refresh, time zone changes, collection changes, offline use,
+  next-day refresh, the reminder at 6 PM (skipped after opening the app or
+  a widget, and after a time zone change), time zone changes, collection changes, offline use,
   missing voices, both widget galleries and upgrades. Record the device,
   system version and results. Simulator tests cannot certify these cases.
 - The supplied sources were `~/Downloads/logo.png` (1024 square) and
