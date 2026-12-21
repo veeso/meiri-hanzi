@@ -102,6 +102,32 @@ final class SettingsTests: XCTestCase {
     }
 
     @MainActor
+    func testDailyReminderAsksPermissionAndPersists() {
+        let app = launch()
+        openSettings(in: app)
+        let reminder = app.switches["Daily reminder"]
+        reveal(reminder, in: app)
+        XCTAssertEqual(reminder.value as? String, "0", "Reminders are off by default")
+        reminder.switches.firstMatch.tap()
+        // iOS asks only once per installation.
+        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Allow"]
+        if allow.waitForExistence(timeout: 5) { allow.tap() }
+        wait(for: [expectation(for: NSPredicate(format: "value == '1'"), evaluatedWith: reminder)], timeout: 5)
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "settings-reminder-on"
+        shot.lifetime = .keepAlways
+        add(shot)
+        app.buttons["Done"].tap()
+        app.terminate()
+
+        let relaunched = launch()
+        openSettings(in: relaunched)
+        let again = relaunched.switches["Daily reminder"]
+        reveal(again, in: relaunched)
+        XCTAssertEqual(again.value as? String, "1", "The reminder preference persists")
+    }
+
+    @MainActor
     func testCreditsLicensesAboutAndPrivacyLiveInSettings() {
         let app = launch()
         XCTAssertTrue(app.navigationBars.buttons["Settings"].waitForExistence(timeout: 5))

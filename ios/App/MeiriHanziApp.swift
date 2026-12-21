@@ -3,6 +3,8 @@ import WidgetKit
 
 @main
 struct MeiriHanziApp: App {
+    @UIApplicationDelegateAdaptor(ReminderDelegate.self) private var delegate
+
     #if DEBUG
         init() {
             // Set up the app's persistent domain in a separate launch from playback.
@@ -19,7 +21,7 @@ struct MeiriHanziApp: App {
             }
             if ProcessInfo.processInfo.environment["UITEST_SETTINGS"] == "clear" {
                 Schedule.preferences.removeObject(forKey: Schedule.collectionKey)
-                for key in [Appearance.key, StrokePlayback.speedKey, StrokePlayback.autoPlayKey] {
+                for key in [Appearance.key, StrokePlayback.speedKey, StrokePlayback.autoPlayKey, Reminders.key] {
                     defaults.removeObject(forKey: key)
                 }
             }
@@ -107,7 +109,11 @@ struct HomeView: View {
             .tabItem { Label("History", systemImage: "calendar") }
             .tag(true)
         }
-        .onAppear { applyAppearance() }
+        .onAppear {
+            applyAppearance()
+            // A cold launch may not deliver a scene phase change.
+            rescheduleReminders()
+        }
         .onChange(of: appearance) { applyAppearance() }
         .sheet(isPresented: $showingSettings) { SettingsView(collection: $collection) }
         .onChange(of: historyPath) {
@@ -126,12 +132,25 @@ struct HomeView: View {
         }
         .onOpenURL { url in
             guard url == DailyLesson.homeURL else { return }
-            showingSettings = false
-            historyPath = []
-            historyDate = nil
-            showingHistory = false
-            refresh()
+            showToday()
         }
+        .onReceive(NotificationCenter.default.publisher(for: Reminders.tapped)) { _ in
+            showToday()
+        }
+    }
+
+    private func showToday() {
+        showingSettings = false
+        historyPath = []
+        historyDate = nil
+        showingHistory = false
+        refresh()
+    }
+
+    /// Replacing the pending reminders cancels today's, so any activation counts as a visit.
+    private func rescheduleReminders() {
+        let selection = Self.schedule.selection(saved: collection)
+        Task { await Reminders.reschedule(at: Self.lessonTime, collections: selection, schedule: Self.schedule) }
     }
 
     private func applyAppearance() {
@@ -148,5 +167,6 @@ struct HomeView: View {
             historyPath = []
             historyDate = nil
         }
+        rescheduleReminders()
     }
 }

@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 enum Appearance: String, CaseIterable {
     case system, light, dark
@@ -41,7 +42,10 @@ struct SettingsView: View {
     @AppStorage(StrokePlayback.speedKey) private var speed = StrokeSpeed.normal
     @AppStorage(StrokePlayback.autoPlayKey) private var autoPlay = false
     @AppStorage(Appearance.key) private var appearance = Appearance.system
+    @AppStorage(Reminders.key) private var reminder = false
+    @State private var notificationsDenied = false
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
 
     private var selection: [String] { Schedule.shared.selection(saved: collection) }
 
@@ -55,6 +59,27 @@ struct SettingsView: View {
             ids.append(id)
         }
         collection = ids.joined(separator: ",")
+    }
+
+    /// Turning on asks iOS for permission first and stays off when it is refused.
+    private var reminderBinding: Binding<Bool> {
+        Binding(
+            get: { reminder },
+            set: { enabled in
+                if !enabled {
+                    reminder = false
+                    notificationsDenied = false
+                }
+                Task { @MainActor in
+                    if enabled {
+                        let granted = await Reminders.requestAuthorization()
+                        reminder = granted
+                        notificationsDenied = !granted
+                    }
+                    await Reminders.reschedule(at: .now, collections: selection, schedule: .shared)
+                }
+            }
+        )
     }
 
     var body: some View {
@@ -96,6 +121,22 @@ struct SettingsView: View {
                     .pickerStyle(.segmented)
                 }
                 Section {
+                    Toggle("Daily reminder", isOn: reminderBinding)
+                    if notificationsDenied {
+                        Button("Open iOS Settings") {
+                            if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
+                        }
+                    }
+                } header: {
+                    Text("Reminder")
+                } footer: {
+                    if notificationsDenied {
+                        Text("Notifications for Meiri Hanzi are off in iOS Settings.")
+                    } else {
+                        Text("At 6 PM with the day’s Hanzi, only on days you haven’t opened Meiri Hanzi.")
+                    }
+                }
+                Section {
                     NavigationLink("About") { AboutView() }
                     NavigationLink("Credits and licenses") { CreditsView() }
                     NavigationLink("Privacy") { PrivacyView() }
@@ -105,6 +146,11 @@ struct SettingsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 Button("Done") { dismiss() }
+            }
+            .task {
+                // Notifications may have been turned off in iOS Settings since the reminder was enabled.
+                let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+                notificationsDenied = reminder && status == .denied
             }
         }
     }
@@ -175,6 +221,7 @@ struct PrivacyView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Meiri Hanzi uses the date on your iPhone to choose a lesson. Lessons, stroke diagrams and your settings stay on this iPhone. The app has no account, advertising, analytics or tracking, and keeps no record of the characters you view. Speech uses Apple's speech synthesizer.")
+            Text("Daily reminders are scheduled on this iPhone and sent by iOS without a server.")
             Link("Privacy policy", destination: URL(string: "https://meiri-hanzi.veeso.dev/privacy.html")!)
             Spacer()
         }
