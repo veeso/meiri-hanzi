@@ -56,6 +56,17 @@ struct HomeView: View {
         return .now
     }
 
+    /// UI tests would meet the system prompt in every launch, so only a test that sets
+    /// `UITEST_FIRST_RUN_REMINDER` sees it.
+    private static var asksAboutReminders: Bool {
+        #if DEBUG
+            let environment = ProcessInfo.processInfo.environment
+            return environment["UITEST_FIRST_RUN_REMINDER"] == "1" || !environment.keys.contains { $0.hasPrefix("UITEST_") }
+        #else
+            return true
+        #endif
+    }
+
     private static let schedule: Schedule = {
         #if DEBUG
             // Let UI tests show lessons with words and sentences before the catalog has any.
@@ -112,7 +123,7 @@ struct HomeView: View {
         .onAppear {
             applyAppearance()
             // A cold launch may not deliver a scene phase change.
-            rescheduleReminders()
+            rescheduleReminders(askFirst: Self.asksAboutReminders)
         }
         .onChange(of: appearance) { applyAppearance() }
         .sheet(isPresented: $showingSettings) { SettingsView(collection: $collection) }
@@ -148,9 +159,12 @@ struct HomeView: View {
     }
 
     /// Replacing the pending reminders cancels today's, so any activation counts as a visit.
-    private func rescheduleReminders() {
+    private func rescheduleReminders(askFirst: Bool = false) {
         let selection = Self.schedule.selection(saved: collection)
-        Task { await Reminders.reschedule(at: Self.lessonTime, collections: selection, schedule: Self.schedule) }
+        Task {
+            if askFirst { await Reminders.askOnFirstLaunch() }
+            await Reminders.reschedule(at: Self.lessonTime, collections: selection, schedule: Self.schedule)
+        }
     }
 
     private func applyAppearance() {

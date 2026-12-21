@@ -15,10 +15,10 @@ out of this release.
 
 The current build rotates 3,000 Everyday Chinese characters and bundles the
 HSK lessons. Settings picks one or more collections, stroke playback and
-appearance. An optional 6 PM reminder shows the day's Hanzi. It ships one reading with up to two English meanings per
-character, directional stroke playback, a History grid, a rectangular
-Lock Screen widget and a small Home Screen widget. Today and History share the
-lesson view.
+appearance. An optional 6 PM reminder shows the day's Hanzi. It ships one
+reading with up to two English meanings per character, directional stroke
+playback, a History grid, a rectangular Lock Screen widget and a small Home
+Screen widget. Today and History share the lesson view.
 Each lesson also bundles an example sentence and, unless a gap is recorded,
 one to three common words. The lesson screen shows them from [#12][12].
 The site already uses the supplied artwork and has an interactive preview.
@@ -287,6 +287,10 @@ state on each change. Keep back navigation and accessible controls available.
 
 ## Daily reminder
 
+The first launch shows the iOS notification prompt once, with no screen of
+our own before it. Allowing it turns the reminder on. Refusing leaves it
+off, and Settings can turn it on later.
+
 At 18:00 local time, send one local notification with the day's Hanzi
 to learners who turned on the reminder and have not opened the app that
 day. Its title reads "想 is today's Hanzi". Its body gives the primary
@@ -314,9 +318,10 @@ Open a sheet from the top right of Today. Keep the two existing tabs.
 - Stroke speed defaults to Normal. Automatic playback defaults to off.
 - Appearance defaults to System and also offers Light and Dark. It applies
   to the open Settings sheet at once.
-- Daily reminder defaults to off. Turning it on asks iOS for permission.
-  When permission is denied, the row explains how to allow it in iOS
-  Settings.
+- Daily reminder turns on when the learner allows notifications at the first
+  launch, and stays off when they refuse. The row turns it on or off later. It
+  asks iOS for permission when iOS has not been asked. When permission is
+  denied, the row explains how to allow it in iOS Settings.
 - Include About, data sources, licenses and privacy. Preserve access to
   the stroke data export with its license.
 

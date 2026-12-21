@@ -61,6 +61,13 @@ extension Reminders {
         }
     }
 
+    /// The first launch shows the iOS notification prompt, and allowing it turns the reminder on.
+    /// iOS records the answer, so nothing else is stored and the prompt never repeats.
+    static func askOnFirstLaunch() async {
+        guard await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .notDetermined else { return }
+        if await requestAuthorization() { UserDefaults.standard.set(true, forKey: key) }
+    }
+
     /// Asks iOS for `.alert` and `.sound`; returns whether reminders may be sent.
     static func requestAuthorization() async -> Bool {
         (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false

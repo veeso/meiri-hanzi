@@ -127,6 +127,19 @@ final class SettingsTests: XCTestCase {
         XCTAssertEqual(again.value as? String, "1", "The reminder preference persists")
     }
 
+    /// Needs a pristine installation: iOS asks only once, so the test is skipped after any earlier answer.
+    @MainActor
+    func testFirstLaunchAsksOnceAndAllowingTurnsTheReminderOn() throws {
+        let app = launch(environment: ["UITEST_FIRST_RUN_REMINDER": "1"])
+        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Allow"]
+        try XCTSkipUnless(allow.waitForExistence(timeout: 5), "iOS already has an answer for this installation")
+        allow.tap()
+        openSettings(in: app)
+        let reminder = app.switches["Daily reminder"]
+        reveal(reminder, in: app)
+        XCTAssertEqual(reminder.value as? String, "1", "Allowing notifications on the first launch turns the reminder on")
+    }
+
     @MainActor
     func testCreditsLicensesAboutAndPrivacyLiveInSettings() {
         let app = launch()
