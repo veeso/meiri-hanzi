@@ -23,7 +23,7 @@ Screen widget. Today and History share the lesson view.
 Each lesson also bundles an example sentence and, unless a gap is recorded,
 one to three common words. The lesson screen shows them from [#12][12].
 The site pairs an interactive sample with app screenshots and both
-widgets. Its support link opens the contact section below the FAQ.
+widgets. Its support link opens the contact page, `support.html`.
 Settings and the App Store listing use `privacy.html` for the app and
 widgets. `website-privacy.html` covers the site and interactive demo.
 
