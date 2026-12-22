@@ -104,7 +104,7 @@ struct HistoryGrid: View {
     }
 }
 
-/// Lessons of the 30-day window in a horizontal pager, oldest on the left.
+/// Lessons of the 30-day window in a horizontal pager, newest on the left as in the grid.
 struct HistoryPager: View {
     let days: [DailyLesson]
     @Binding var selection: Date?
@@ -112,33 +112,37 @@ struct HistoryPager: View {
     @State private var visits = 0
 
     var body: some View {
-        ScrollView(.horizontal) {
-            LazyHStack(spacing: 0) {
-                ForEach(days.reversed()) { day in
-                    let isActive = day.date == selection
-                    LessonView(day: day)
-                        // Each change rebuilds the old and new pages, which stops speech and restarts writing.
-                        // The count keeps a page from reviving the state of its earlier visit.
-                        .id("\(day.date.timeIntervalSince1970)-\(day.lesson.character)-\(isActive ? "active\(visits)" : "inactive")")
-                        .accessibilityHidden(!isActive)
-                        .environment(\.isActivePage, isActive)
-                        .containerRelativeFrame(.horizontal)
-                        .id(day.date)
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal) {
+                LazyHStack(spacing: 0) {
+                    ForEach(days) { day in
+                        let isActive = day.date == selection
+                        LessonView(day: day)
+                            // Each change rebuilds the old and new pages, which stops speech and restarts writing.
+                            // The count keeps a page from reviving the state of its earlier visit.
+                            .id("\(day.date.timeIntervalSince1970)-\(day.lesson.character)-\(isActive ? "active\(visits)" : "inactive")")
+                            .accessibilityHidden(!isActive)
+                            .environment(\.isActivePage, isActive)
+                            .containerRelativeFrame(.horizontal)
+                            .id(day.date)
+                    }
                 }
+                .scrollTargetLayout()
             }
-            .scrollTargetLayout()
-        }
-        .scrollTargetBehavior(.paging)
-        .scrollPosition(id: $selection)
-        .onChange(of: selection) { visits += 1 }
-        .scrollIndicators(.hidden)
-        // Page across the full width so a landscape safe area does not show the next lesson.
-        .ignoresSafeArea(.container, edges: .horizontal)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                step("Previous day", systemImage: "chevron.left", newer: false)
-                step("Next day", systemImage: "chevron.right", newer: true)
+            .scrollTargetBehavior(.paging)
+            .scrollPosition(id: $selection)
+            // scrollPosition alone opens the second page as the first one.
+            .onAppear { if let selection { proxy.scrollTo(selection) } }
+            .onChange(of: selection) { visits += 1 }
+            .scrollIndicators(.hidden)
+            // Page across the full width so a landscape safe area does not show the next lesson.
+            .ignoresSafeArea(.container, edges: .horizontal)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    step("Next day", systemImage: "chevron.left", newer: true)
+                    step("Previous day", systemImage: "chevron.right", newer: false)
+                }
             }
         }
     }
