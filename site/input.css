@@ -54,8 +54,6 @@ h1 em { color: var(--red); letter-spacing: -.06em; }
 .primary svg { width: 16px; }
 .primary:hover { background: #882115; }
 .explore svg { transform: rotate(90deg); }
-.release { color: #514d46; margin-top: 17px; font-size: 14px; }
-.release span { margin: 0 4px; }
 .phone {
   position: relative;
   justify-self: center;

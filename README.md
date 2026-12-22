@@ -2,9 +2,12 @@
 
 ![Meiri Hanzi wordmark](site/assets/logotype.png)
 
-[Meiri Hanzi](https://meiri-hanzi.veeso.dev/) is a free app in development
-for iPhone and iPad. Learn one simplified Chinese character per day,
-starting on the Lock Screen.
+[Meiri Hanzi](https://meiri-hanzi.veeso.dev/) is a free app for iPhone and
+iPad. Learn one simplified Chinese character per day, starting on the Lock Screen.
+
+[![Download on the App Store](site/assets/app_store.svg)][app-store]
+
+[app-store]: https://apps.apple.com/app/id6850231375
 
 - The rectangular widget shows a Hanzi, pinyin and up to two English meanings.
 - A small Home Screen widget shows the same lesson on rice paper with the
@@ -26,11 +29,10 @@ choose in Settings. Speech uses an iOS Mandarin voice. No account or server is r
 
 ![Meiri Hanzi website with an interactive sample lesson](site/assets/preview.jpg)
 
-## Release plan
+## Lessons and collections
 
-The features above describe the starter build. The approved release targets
-3,000 everyday characters, seven HSK 3.0 collections covering levels
-1 through 9, alternative readings and a History grid. The HSK collections follow the November 2025 exam syllabus.
+The seven HSK 3.0 collections cover levels 1 through 9 and follow the
+November 2025 exam syllabus.
 
 The [website screenshots](https://meiri-hanzi.veeso.dev/#features) show
 how [common words](docs/spec.md#common-words) illustrate different
