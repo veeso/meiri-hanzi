@@ -284,10 +284,11 @@ accessibility text sizes.
 
 Tapping a cell opens the shared lesson. Swipe between adjacent dates
 within the 30-day window, including across month boundaries. Stop at
-the ends. Swipe left for the following day and right for the day before, as
-in a calendar. Previous day and Next day buttons in the navigation bar do the
-same without swiping and are disabled at the ends. Reset speech and writing
-state on each change. Keep back navigation and accessible controls available.
+the ends. Pages follow the grid, with the newer day on the left. Swipe right
+for the following day and left for the day before. In the navigation bar, the
+left arrow is Next day and the right arrow is Previous day. They do the same
+without swiping and are disabled at the ends. Reset speech and writing state
+on each change. Keep back navigation and accessible controls available.
 
 ## Daily reminder
 

@@ -52,6 +52,8 @@ final class HistoryTests: XCTestCase {
         let app = launch()
         open(1, in: app)
         XCTAssertEqual(canvas(app).label, "疆")
+        // A page off screen still answers queries, so check where it is.
+        XCTAssertTrue(app.windows.firstMatch.frame.contains(canvas(app).frame), "The tapped day is the one on screen")
         XCTAssertTrue(app.staticTexts["Saturday, March 13"].exists)
         app.navigationBars.buttons.element(boundBy: 0).tap()
         open(29, in: app)
@@ -64,14 +66,16 @@ final class HistoryTests: XCTestCase {
         let app = launch()
         open(1, in: app)
         let canvas = canvas(app)
-        app.swipeLeft()
+        app.swipeRight()
         waitForDate("Sunday, March 14", in: app)
         XCTAssertEqual(canvas.label, "行")
         XCTAssertFalse(app.buttons["Next day"].isEnabled)
-        app.swipeLeft()
+        XCTAssertTrue(app.buttons["Previous day"].isEnabled)
+        app.swipeRight()
         XCTAssertEqual(canvas.label, "行", "Today is the newest end")
-        app.swipeRight()
-        app.swipeRight()
+        app.swipeLeft()
+        waitForDate("Saturday, March 13", in: app)
+        app.swipeLeft()
         waitForDate("Friday, March 12", in: app)
         XCTAssertEqual(canvas.label, "勿")
         app.buttons["Next day"].tap()
@@ -80,7 +84,8 @@ final class HistoryTests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
         open(29, in: app)
         XCTAssertFalse(app.buttons["Previous day"].isEnabled)
-        app.swipeRight()
+        XCTAssertTrue(app.buttons["Next day"].isEnabled)
+        app.swipeLeft()
         XCTAssertTrue(app.staticTexts["Saturday, February 13"].exists, "The oldest day is the other end")
     }
 
@@ -89,9 +94,22 @@ final class HistoryTests: XCTestCase {
         let app = launch()
         open(14, in: app)
         XCTAssertTrue(app.staticTexts["Sunday, February 28"].exists)
-        app.swipeLeft()
+        app.swipeRight()
         waitForDate("Monday, March 1", in: app)
         XCTAssertFalse(app.staticTexts["Sunday, February 28"].exists)
+    }
+
+    @MainActor
+    func testArrowsFollowTheGridOrder() {
+        let app = launch()
+        open(14, in: app)
+        let next = app.buttons["Next day"]
+        let previous = app.buttons["Previous day"]
+        XCTAssertLessThan(next.frame.midX, previous.frame.midX, "The newer day is on the left, as in the grid")
+        next.tap()
+        waitForDate("Monday, March 1", in: app)
+        previous.tap()
+        waitForDate("Sunday, February 28", in: app)
     }
 
     @MainActor
@@ -103,9 +121,9 @@ final class HistoryTests: XCTestCase {
         let total = try XCTUnwrap(try Int(XCTUnwrap(counter.label.split(separator: " ").last)))
         app.buttons["Previous stroke"].tap()
         XCTAssertEqual(counter.label, "Stroke \(total - 1) of \(total)")
-        app.swipeLeft()
-        waitForDate("Sunday, March 14", in: app)
         app.swipeRight()
+        waitForDate("Sunday, March 14", in: app)
+        app.swipeLeft()
         waitForDate("Saturday, March 13", in: app)
         XCTAssertEqual(counter.label, "Stroke \(total) of \(total)")
     }
