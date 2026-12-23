@@ -1,0 +1,23 @@
+import Foundation
+@testable import Meiri_Hanzi
+import Testing
+
+struct SavedCharactersTests {
+    @Test func restoresOnlyKnownUniqueCharactersInStoredOrder() {
+        let schedule = Schedule.shared
+        #expect(SavedCharacters.selection(saved: nil, schedule: schedule).isEmpty)
+        #expect(SavedCharacters.selection(saved: "", schedule: schedule).isEmpty)
+        let raw = "山,unknown,行,,山,学,行"
+        #expect(SavedCharacters.selection(saved: raw, schedule: schedule) == ["山", "行", "学"])
+        #expect(schedule.lesson(for: "unknown") == nil)
+        #expect(schedule.lesson(for: "行")?.gloss == "go; okay")
+    }
+
+    @Test func resavingMovesOnlyThatCharacterToTheFront() {
+        var ids = ["学", "行", "山"]
+        SavedCharacters.toggle("行", in: &ids)
+        #expect(ids == ["学", "山"])
+        SavedCharacters.toggle("行", in: &ids)
+        #expect(ids == ["行", "学", "山"])
+    }
+}

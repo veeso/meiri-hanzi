@@ -21,7 +21,8 @@ struct MeiriHanziApp: App {
             }
             if ProcessInfo.processInfo.environment["UITEST_SETTINGS"] == "clear" {
                 Schedule.preferences.removeObject(forKey: Schedule.collectionKey)
-                for key in [Appearance.key, StrokePlayback.speedKey, StrokePlayback.autoPlayKey, Reminders.key] {
+                let keys = [Appearance.key, StrokePlayback.speedKey, StrokePlayback.autoPlayKey, Reminders.key, SavedCharacters.key]
+                for key in keys {
                     defaults.removeObject(forKey: key)
                 }
             }
@@ -40,7 +41,12 @@ struct HomeView: View {
     @Environment(\.scenePhase) private var phase
     @AppStorage(Schedule.collectionKey, store: Schedule.preferences) private var collection = Schedule.defaultCollection
     @State private var days = Self.schedule.recent(at: Self.lessonTime, collections: Self.schedule.savedSelection)
-    @State private var showingHistory = false
+    private enum AppTab: Hashable {
+        case today, saved, history
+    }
+
+    @State private var tab = AppTab.today
+    @State private var savedPath: [String] = []
     @State private var historyPath: [Date] = []
     @State private var historyDate: Date?
     @AppStorage(Appearance.key) private var appearance = Appearance.system
@@ -90,7 +96,7 @@ struct HomeView: View {
     #endif
 
     var body: some View {
-        TabView(selection: $showingHistory) {
+        TabView(selection: $tab) {
             NavigationStack {
                 if let today = days.first {
                     LessonView(day: today)
@@ -100,13 +106,24 @@ struct HomeView: View {
                         .navigationBarTitleDisplayMode(.inline)
                         .toolbar {
                             ToolbarItem(placement: .topBarTrailing) {
+                                BookmarkButton(character: today.lesson.character)
+                            }
+                            if #available(iOS 26, *) {
+                                ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                            }
+                            ToolbarItem(placement: .topBarTrailing) {
                                 Button("Settings", systemImage: "gearshape") { showingSettings = true }
                             }
                         }
                 }
             }
             .tabItem { Label("Today", systemImage: "sun.max") }
-            .tag(false)
+            .tag(AppTab.today)
+            NavigationStack(path: $savedPath) {
+                SavedView(schedule: Self.schedule)
+            }
+            .tabItem { Label("Saved", systemImage: "bookmark") }
+            .tag(AppTab.saved)
             NavigationStack(path: $historyPath) {
                 HistoryGrid(days: days) { date in
                     historyDate = date
@@ -118,8 +135,9 @@ struct HomeView: View {
                 }
             }
             .tabItem { Label("History", systemImage: "calendar") }
-            .tag(true)
+            .tag(AppTab.history)
         }
+        .environment(\.lessonSchedule, Self.schedule)
         .onAppear {
             applyAppearance()
             // A cold launch may not deliver a scene phase change.
@@ -154,7 +172,8 @@ struct HomeView: View {
         showingSettings = false
         historyPath = []
         historyDate = nil
-        showingHistory = false
+        savedPath = []
+        tab = .today
         refresh()
     }
 

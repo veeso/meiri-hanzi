@@ -139,6 +139,13 @@ struct HistoryPager: View {
             .ignoresSafeArea(.container, edges: .horizontal)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                // The pages are lazy, so the bar follows the selection instead of any one page.
+                if let day = days.first(where: { $0.date == selection }) {
+                    ToolbarItem(placement: .topBarTrailing) { BookmarkButton(character: day.lesson.character) }
+                    if #available(iOS 26, *) {
+                        ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                    }
+                }
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     step("Next day", systemImage: "chevron.left", newer: true)
                     step("Previous day", systemImage: "chevron.right", newer: false)
