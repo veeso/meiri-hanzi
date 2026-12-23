@@ -18,9 +18,12 @@ iPad. Learn one simplified Chinese character per day, starting on the Lock Scree
 - Tap to open Today, hear the Mandarin readings and follow each stroke.
   See the character in common words and an example sentence.
 - History keeps the last 30 calendar days available, including today.
-- Bookmark a character from Today or History to keep its lesson in Saved,
+- Bookmark a character from a lesson to keep its lesson in Saved,
   even after the date leaves History or you change collections. Saved lists
   the newest bookmark first, and removing one leaves History as it was.
+- Search finds one simplified Hanzi in the whole bundled catalog, offline,
+  even outside your collections and the last 30 days, and opens its full
+  lesson to study or bookmark.
 - An optional reminder at 6 PM shows the day's Hanzi on days you have not
   opened the app. The first launch asks to allow notifications, and Settings
   turns the reminder on or off.

@@ -42,13 +42,15 @@ struct HomeView: View {
     @AppStorage(Schedule.collectionKey, store: Schedule.preferences) private var collection = Schedule.defaultCollection
     @State private var days = Self.schedule.recent(at: Self.lessonTime, collections: Self.schedule.savedSelection)
     private enum AppTab: Hashable {
-        case today, saved, history
+        case today, saved, history, search
     }
 
     @State private var tab = AppTab.today
     @State private var savedPath: [String] = []
     @State private var historyPath: [Date] = []
     @State private var historyDate: Date?
+    @State private var searchPath: [String] = []
+    @State private var searchQuery = ""
     @AppStorage(Appearance.key) private var appearance = Appearance.system
     @State private var showingSettings = false
 
@@ -136,6 +138,11 @@ struct HomeView: View {
             }
             .tabItem { Label("History", systemImage: "calendar") }
             .tag(AppTab.history)
+            NavigationStack(path: $searchPath) {
+                SearchView(schedule: Self.schedule, query: $searchQuery, path: $searchPath)
+            }
+            .tabItem { Label("Search", systemImage: "magnifyingglass") }
+            .tag(AppTab.search)
         }
         .environment(\.lessonSchedule, Self.schedule)
         .onAppear {
@@ -173,6 +180,8 @@ struct HomeView: View {
         historyPath = []
         historyDate = nil
         savedPath = []
+        searchPath = []
+        searchQuery = ""
         tab = .today
         refresh()
     }
