@@ -70,11 +70,13 @@ final class SearchTests: XCTestCase {
         app.tabBars.buttons["Search"].tap()
         let field = app.textFields["hanziQuery"]
         XCTAssertTrue(app.staticTexts["Find a character"].waitForExistence(timeout: 5))
+        XCTAssertEqual(field.placeholderValue, "Hanzi or pinyin")
+        XCTAssertTrue(app.staticTexts["Type or paste one simplified Hanzi or enter pinyin, with or without tones."].exists)
         field.tap()
         field.typeText("龘")
         XCTAssertTrue(app.staticTexts["No lesson for “龘”"].waitForExistence(timeout: 5))
         field.typeText("学")
-        XCTAssertTrue(app.staticTexts["Enter one Hanzi"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Enter one Hanzi or one pinyin syllable"].waitForExistence(timeout: 5))
         XCTAssertEqual(field.value as? String, "龘学")
         XCTAssertFalse(app.buttons["searchLesson"].exists)
         app.buttons["clearHanzi"].tap()
@@ -86,5 +88,78 @@ final class SearchTests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         XCTAssertEqual(field.value as? String, "疆")
+    }
+
+    @MainActor
+    func testPinyinSubmitAndRecovery() {
+        let app = launch()
+        app.tabBars.buttons["Search"].tap()
+        let field = app.textFields["hanziQuery"]
+        field.tap()
+        field.typeText("xyz")
+        XCTAssertTrue(app.staticTexts["No results for “xyz”"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Try another syllable or a simplified Hanzi."].exists)
+        let clear = app.buttons["clearHanzi"]
+        clear.tap()
+        XCTAssertTrue(app.staticTexts["Find a character"].waitForExistence(timeout: 5))
+        field.typeText("ri\n")
+        let row = app.buttons["searchLesson"]
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertEqual(row.label, "日, rì, sun; day")
+        XCTAssertFalse(app.buttons["lessonBookmark"].exists)
+        clear.tap()
+        field.tap()
+        field.typeText("ba\n")
+        let grouped = app.buttons.matching(NSPredicate(format: "label == %@", "吧, ba, suggestion particle, bā, bar")).firstMatch
+        XCTAssertTrue(grouped.waitForExistence(timeout: 5))
+        clear.tap()
+        field.tap()
+        field.typeText("háng\n")
+        let rows = app.buttons.matching(identifier: "searchLesson")
+        XCTAssertTrue(rows.matching(NSPredicate(format: "label == %@", "行, háng, row; profession")).firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(rows.matching(NSPredicate(format: "label BEGINSWITH %@", "夯")).firstMatch.exists)
+    }
+
+    @MainActor
+    func testAlternateReadingOpensOriginalLesson() {
+        let app = launch()
+        app.tabBars.buttons["Search"].tap()
+        let field = app.textFields["hanziQuery"]
+        field.tap()
+        field.typeText("hang\n")
+        let rows = app.buttons.matching(identifier: "searchLesson")
+        let row = rows.matching(NSPredicate(format: "label == %@", "行, háng, row; profession")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertGreaterThan(rows.count, 1)
+        row.tap()
+        XCTAssertTrue(app.buttons["Listen to xíng"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Listen to háng"].exists)
+        XCTAssertEqual(app.buttons["lessonBookmark"].label, "Save character")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertEqual(field.value as? String, "hang")
+    }
+
+    @MainActor
+    func testNewResultsStartAtTheTop() {
+        let app = launch()
+        app.tabBars.buttons["Search"].tap()
+        let field = app.textFields["hanziQuery"]
+        field.tap()
+        field.typeText("ji")
+        let list = app.scrollViews.firstMatch
+        let rows = app.buttons.matching(identifier: "searchLesson")
+        XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 5))
+        let top = rows.firstMatch.frame.minY
+        // Drag above the keyboard, which covers the lower half of the list.
+        for _ in 0 ..< 2 {
+            let start = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45))
+            start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -250)))
+        }
+        XCTAssertLessThan(rows.firstMatch.frame.minY, top)
+        field.typeText("n")
+        let first = rows.matching(NSPredicate(format: "label CONTAINS %@", "jīn")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        XCTAssertEqual(rows.element(boundBy: 0).frame.minY, top, accuracy: 1)
     }
 }

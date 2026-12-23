@@ -11,6 +11,15 @@ struct Lesson: Codable, Equatable {
             self.meanings = meanings
             self.audioOverride = audioOverride
         }
+
+        /// The pinyin in lowercase without tone marks. The diaeresis stays, so nǚ never equals nu.
+        var syllable: String { Self.toneless(pinyin) }
+
+        static func toneless(_ pinyin: String) -> String {
+            let toneMarks: Set<Unicode.Scalar> = ["\u{0304}", "\u{0301}", "\u{030C}", "\u{0300}"]
+            let text = pinyin.trimmingCharacters(in: .whitespacesAndNewlines).lowercased().decomposedStringWithCanonicalMapping
+            return String(String.UnicodeScalarView(text.unicodeScalars.filter { !toneMarks.contains($0) }))
+        }
     }
 
     /// A common word or an example sentence.
@@ -29,11 +38,7 @@ struct Lesson: Codable, Equatable {
     var pinyin: String { readings.first?.pinyin ?? "" }
     var gloss: String { readings.first?.meanings.joined(separator: "; ") ?? "" }
     /// The primary reading without tone marks, so sound-alike characters compare equal.
-    var syllable: String {
-        let toneMarks: Set<Unicode.Scalar> = ["\u{0304}", "\u{0301}", "\u{030C}", "\u{0300}"]
-        let text = pinyin.trimmingCharacters(in: .whitespacesAndNewlines).lowercased().decomposedStringWithCanonicalMapping
-        return String(String.UnicodeScalarView(text.unicodeScalars.filter { !toneMarks.contains($0) }))
-    }
+    var syllable: String { readings.first?.syllable ?? "" }
 
     static let sample = Lesson(
         character: "想",
