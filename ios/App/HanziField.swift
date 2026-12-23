@@ -16,14 +16,14 @@ struct HanziField: UIViewRepresentable {
 
     func makeUIView(context: Context) -> UITextField {
         let field = UITextField()
-        field.placeholder = "One simplified Hanzi"
+        field.placeholder = "Hanzi or pinyin"
         field.font = .preferredFont(forTextStyle: .body)
         field.adjustsFontForContentSizeCategory = true
         field.autocorrectionType = .no
         field.autocapitalizationType = .none
         field.spellCheckingType = .no
         field.returnKeyType = .search
-        field.accessibilityLabel = "Hanzi to search"
+        field.accessibilityLabel = "Hanzi or pinyin"
         field.accessibilityIdentifier = "hanziQuery"
         field.delegate = context.coordinator
         field.addTarget(context.coordinator, action: #selector(Coordinator.changed), for: .editingChanged)

@@ -1,10 +1,21 @@
 import SwiftUI
 
-/// One lesson in a list: the character, its primary reading and meanings. Wrap it in a link.
+/// One character in a list with its readings and meanings. Wrap it in a link.
 struct LessonRow: View {
-    let lesson: Lesson
+    let character: String
+    let readings: [Lesson.Reading]
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .subheadline) private var glossSize = 14.0
+
+    init(character: String, readings: [Lesson.Reading]) {
+        self.character = character
+        self.readings = readings
+    }
+
+    /// The row for a lesson, with its primary reading only.
+    init(lesson: Lesson) {
+        self.init(character: lesson.character, readings: Array(lesson.readings.prefix(1)))
+    }
 
     var body: some View {
         // Large text needs the whole width, so the reading moves under the character.
@@ -13,14 +24,16 @@ struct LessonRow: View {
             : AnyLayout(HStackLayout(spacing: 12))
         HStack(spacing: 12) {
             layout {
-                Text(lesson.character)
+                Text(character)
                     .font(.largeTitle)
                     .frame(minWidth: 36)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(lesson.pinyin).font(.system(.title3, design: .serif))
-                    Text(lesson.gloss)
-                        .font(.system(size: glossSize))
-                        .foregroundStyle(.secondary)
+                    ForEach(readings.indices, id: \.self) { index in
+                        Text(readings[index].pinyin).font(.system(.title3, design: .serif))
+                        Text(readings[index].meanings.joined(separator: "; "))
+                            .font(.system(size: glossSize))
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 .multilineTextAlignment(.leading)
             }

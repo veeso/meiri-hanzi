@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Looks up one Hanzi in the whole catalog and opens its lesson without a date or collection.
+/// Looks up a Hanzi or a pinyin syllable in the whole catalog and opens a lesson without a date or collection.
 struct SearchView: View {
     let schedule: Schedule
     @Binding var query: String
@@ -78,26 +78,51 @@ struct SearchView: View {
         switch HanziSearch(query, schedule: schedule) {
         case .empty:
             CenteredMessage(systemImage: "magnifyingglass", title: "Find a character",
-                            detail: "Type or paste one simplified Hanzi to search all collections.")
+                            detail: "Type or paste one simplified Hanzi or enter pinyin, with or without tones.")
         case let .unknown(character):
             CenteredMessage(systemImage: "magnifyingglass", title: "No lesson for “\(character)”",
                             detail: "Try another simplified Hanzi.")
+        case let .noResults(syllable):
+            CenteredMessage(systemImage: "magnifyingglass", title: "No results for “\(syllable)”",
+                            detail: "Try another syllable or a simplified Hanzi.")
         case .invalid:
-            CenteredMessage(systemImage: "magnifyingglass", title: "Enter one Hanzi",
-                            detail: "Use a single simplified character, like 学.")
+            CenteredMessage(systemImage: "magnifyingglass", title: "Enter one Hanzi or one pinyin syllable",
+                            detail: "Try 学, ma or mā.")
         case let .match(lesson):
-            ScrollView {
-                NavigationLink(value: lesson.character) { LessonRow(lesson: lesson) }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("\(lesson.character), \(lesson.pinyin), \(lesson.gloss)")
-                    .accessibilityIdentifier("searchLesson")
-                    .background(Color(uiColor: .secondarySystemGroupedBackground))
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
-                    .frame(maxWidth: 600)
-                    .frame(maxWidth: .infinity)
-                    .padding(.horizontal, 16)
-            }
+            list([.init(character: lesson.character, readings: Array(lesson.readings.prefix(1)))])
+        case let .pinyin(hits):
+            list(hits)
         }
+    }
+
+    private func list(_ hits: [HanziSearch.Hit]) -> some View {
+        ScrollView {
+            LazyVStack(spacing: 0) {
+                ForEach(hits, id: \.character) { hit in
+                    NavigationLink(value: hit.character) { LessonRow(character: hit.character, readings: hit.readings) }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(label(hit))
+                        .accessibilityIdentifier("searchLesson")
+                    if hit.character != hits.last?.character {
+                        Divider()
+                    }
+                }
+            }
+            .background(Color(uiColor: .secondarySystemGroupedBackground))
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .frame(maxWidth: 600)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 16)
+            .padding(.bottom, 12)
+        }
+        // New results start at the top instead of keeping the previous list's scroll position.
+        .id(query)
+    }
+
+    /// The character, then each reading and its meanings, read as one element.
+    private func label(_ hit: HanziSearch.Hit) -> String {
+        ([hit.character] + hit.readings.flatMap { [$0.pinyin, $0.meanings.joined(separator: "; ")] })
+            .joined(separator: ", ")
     }
 
     private func submit() {

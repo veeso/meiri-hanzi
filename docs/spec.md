@@ -314,22 +314,36 @@ History or the widgets. Characters without a lesson and repeats are ignored.
 
 ## Search
 
-Search is the fourth tab. Learners type or paste one simplified Hanzi to find
-its lesson offline, whatever their collections and the 30-day window. The app
-trims surrounding whitespace and accepts a single Unicode ideograph. It reads
-the field once the keyboard commits its text, so the letters a Chinese
-keyboard composes raise no error and show no result.
+Search is the fourth tab. Learners type or paste one simplified Hanzi, or one
+pinyin syllable, with or without its tone mark, to find lessons offline,
+whatever their collections and the 30-day window. The app trims surrounding
+whitespace. It accepts a single Unicode ideograph, or one to six letters from a
+to z and ü in either case, six being the longest bundled syllable, plus tone
+marks. v stands for ü, as on Chinese keyboards. Tone numbers, other accents,
+spaces inside the text and longer input are invalid. It reads the field once
+the keyboard commits its text, so the letters a Chinese keyboard composes raise
+no error and show no result.
 
-A match shows one row like Saved's. Tapping it, or pressing Search on the
-keyboard, opens the full lesson titled Search, with the bookmark button and no
-date or collection name. Back keeps the query. Otherwise the space below the
+A syllable matches whole readings only, primary and alternative. Without a tone
+mark it matches every tone, neutral included, so fei finds fēi and féi. With
+one it matches that exact pinyin, so fēi leaves out féi. ü stays distinct from
+u, so nü and nv find nǚ and nu does not. Matches list each character once, in
+catalog order, with only the readings that match and their meanings, in lesson
+order. So hang lists 行 with háng alone, and its lesson still leads with xíng. A
+Hanzi match shows one row with the primary reading, as in Saved.
+
+Tapping a row opens the full lesson titled Search, with the bookmark button and
+no date or collection name. Pressing Search on the keyboard opens the lesson
+only for a Hanzi. For pinyin it hides the keyboard and keeps the list, even
+with one match. Back keeps the query and results. Otherwise the space below the
 field explains what to do:
 
-| Text                       | Headline           | Explanation                                                   |
-| -------------------------- | ------------------ | ------------------------------------------------------------- |
-| Nothing                    | Find a character   | Type or paste one simplified Hanzi to search all collections. |
-| One Hanzi without a lesson | No lesson for “龘” | Try another simplified Hanzi.                                 |
-| Anything else              | Enter one Hanzi    | Use a single simplified character, like 学.                   |
+| Text                       | Headline                               | Explanation                                                                |
+| -------------------------- | -------------------------------------- | -------------------------------------------------------------------------- |
+| Nothing                    | Find a character                       | Type or paste one simplified Hanzi or enter pinyin, with or without tones. |
+| One Hanzi without a lesson | No lesson for “龘”                     | Try another simplified Hanzi.                                              |
+| A syllable without matches | No results for “xyz”                   | Try another syllable or a simplified Hanzi.                                |
+| Anything else              | Enter one Hanzi or one pinyin syllable | Try 学, ma or mā.                                                          |
 
 Clear empties the field and keeps editing. Switching tabs keeps the query and
 the open lesson. The widget link and a reminder tap reset both. The app stores
@@ -411,9 +425,9 @@ Check VoiceOver reading order, Mandarin character pronunciation, dates,
 current stroke announcements, contrast and large text on small iPhones.
 Check that VoiceOver reads each common word, its pinyin and its meaning
 together before moving to the next word. A Search match reads as one element
-with its character, reading and meanings. Cover Settings, every lesson
-route and both widgets. Keep controls reachable and offer a way to
-move between dates without swiping.
+with its character, then each matching reading and its meanings. Cover
+Settings, every lesson route and both widgets. Keep controls reachable and offer
+a way to move between dates without swiping.
 Respect Reduce Motion and avoid relying on color alone.
 
 ## Licensing
