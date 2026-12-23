@@ -19,8 +19,9 @@ appearance. An optional 6 PM reminder shows the day's Hanzi. The current
 iPhone and iPad build includes up to two English meanings per reading,
 alternative readings where applicable, directional stroke
 playback, a History grid, a rectangular Lock Screen widget and a small Home
-Screen widget. Today, History and Saved share the lesson view. Learners
-bookmark characters to reopen them from [Saved](#saved).
+Screen widget. Today, History, Saved and Search share the lesson view.
+Learners bookmark characters to reopen them from [Saved](#saved) and look up
+any bundled character in [Search](#search).
 Each lesson also bundles an example sentence and, unless a gap is recorded,
 one to three common words. The lesson screen shows them from [#12][12].
 The site pairs an interactive sample with app screenshots and both
@@ -205,8 +206,8 @@ and the app.
 
 ## Today and lesson design
 
-`ios/App/MeiriHanziApp.swift` owns the Today, Saved and History tabs, in
-that order. Refresh on activation and significant time changes. Drop a
+`ios/App/MeiriHanziApp.swift` owns the Today, Saved, History and Search tabs,
+in that order. Refresh on activation and significant time changes. Drop a
 selected date when it leaves the window. All tabs use
 `ios/App/LessonView.swift`.
 
@@ -296,7 +297,8 @@ on each change. Keep back navigation and accessible controls available.
 
 A bookmark button in the navigation bar saves or removes the character of
 the lesson on screen. It sits left of the Settings gear on Today and left of
-the day arrows in History, where it follows the visible day. A tap gives one
+the day arrows in History, where it follows the visible day. Lessons opened
+from Saved and Search show it on its own. A tap gives one
 light haptic and changes nothing else on screen.
 
 Saved lists each bookmarked character once, newest first, with its primary
@@ -309,6 +311,30 @@ The app stores only the characters, comma-separated in its standard
 defaults, and looks each one up in the bundled catalog. Bookmarks survive
 relaunches, collection changes and the 30-day window, and never change Today,
 History or the widgets. Characters without a lesson and repeats are ignored.
+
+## Search
+
+Search is the fourth tab. Learners type or paste one simplified Hanzi to find
+its lesson offline, whatever their collections and the 30-day window. The app
+trims surrounding whitespace and accepts a single Unicode ideograph. It reads
+the field once the keyboard commits its text, so the letters a Chinese
+keyboard composes raise no error and show no result.
+
+A match shows one row like Saved's. Tapping it, or pressing Search on the
+keyboard, opens the full lesson titled Search, with the bookmark button and no
+date or collection name. Back keeps the query. Otherwise the space below the
+field explains what to do:
+
+| Text                       | Headline           | Explanation                                                   |
+| -------------------------- | ------------------ | ------------------------------------------------------------- |
+| Nothing                    | Find a character   | Type or paste one simplified Hanzi to search all collections. |
+| One Hanzi without a lesson | No lesson for “龘” | Try another simplified Hanzi.                                 |
+| Anything else              | Enter one Hanzi    | Use a single simplified character, like 学.                   |
+
+Clear empties the field and keeps editing. Switching tabs keeps the query and
+the open lesson. The widget link and a reminder tap reset both. The app stores
+no query or search history, and a lookup never changes Today, History or the
+widgets.
 
 ## Daily reminder
 
@@ -371,8 +397,8 @@ launches.
   and clear Home Screens drop the paper and tint the seal. Both families use the shared selection and calendar logic in `ios/Shared`.
 - Supply today and seven future local midnights. Request a new timeline at
   the end. WidgetKit controls the actual refresh time.
-- Both widgets open `meirihanzi://today`. Dismiss sheets and reset History
-  and Saved navigation. Verify cold launch and an already open app. Smoke test the
+- Both widgets open `meirihanzi://today`. Dismiss sheets, reset History,
+  Saved and Search navigation and empty the Search field. Verify cold launch and an already open app. Smoke test the
   route after installing on a booted simulator.
 
 ```sh
@@ -384,7 +410,8 @@ xcrun simctl openurl booted meirihanzi://today
 Check VoiceOver reading order, Mandarin character pronunciation, dates,
 current stroke announcements, contrast and large text on small iPhones.
 Check that VoiceOver reads each common word, its pinyin and its meaning
-together before moving to the next word. Cover Settings, every lesson
+together before moving to the next word. A Search match reads as one element
+with its character, reading and meanings. Cover Settings, every lesson
 route and both widgets. Keep controls reachable and offer a way to
 move between dates without swiping.
 Respect Reduce Motion and avoid relying on color alone.
