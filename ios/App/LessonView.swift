@@ -1,11 +1,23 @@
 import SwiftUI
 
 struct LessonView: View {
-    let day: DailyLesson
+    let lesson: Lesson
+    /// The date and collection of a lesson opened from the daily schedule.
+    private let day: DailyLesson?
     @State private var speech = ReadingSpeech()
     @State private var noVoice = false
     @State private var split = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    init(day: DailyLesson) {
+        lesson = day.lesson
+        self.day = day
+    }
+
+    init(lesson: Lesson) {
+        self.lesson = lesson
+        day = nil
+    }
 
     /// Put the listen button under its pinyin once the text is too large to share a row.
     private func readingRow(alignment: HorizontalAlignment, @ViewBuilder content: () -> some View) -> some View {
@@ -64,35 +76,39 @@ struct LessonView: View {
 
     private func writing(gridWidth: CGFloat) -> some View {
         VStack(spacing: 24) {
-            Text(day.date, format: .dateTime.weekday(.wide).month(.wide).day())
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-            StrokePlayer(character: day.lesson.character, gridWidth: gridWidth)
+            if let day {
+                Text(day.date, format: .dateTime.weekday(.wide).month(.wide).day())
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            StrokePlayer(character: lesson.character, gridWidth: gridWidth)
         }
     }
 
     private func details(alignment: HorizontalAlignment) -> some View {
         VStack(alignment: alignment, spacing: 24) {
-            Text(day.collectionName)
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 4)
-                .background(Color(uiColor: .secondarySystemGroupedBackground), in: Capsule())
-                .accessibilityIdentifier("lessonCollection")
+            if let day {
+                Text(day.collectionName)
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(Color(uiColor: .secondarySystemGroupedBackground), in: Capsule())
+                    .accessibilityIdentifier("lessonCollection")
+            }
             readingRow(alignment: alignment) {
-                Text(day.lesson.pinyin).font(.system(.largeTitle, design: .serif))
-                if let primary = day.lesson.readings.first {
+                Text(lesson.pinyin).font(.system(.largeTitle, design: .serif))
+                if let primary = lesson.readings.first {
                     listenButton(for: primary)
                 }
             }
-            Text(day.lesson.gloss).font(.title2).foregroundStyle(.secondary)
+            Text(lesson.gloss).font(.title2).foregroundStyle(.secondary)
                 .multilineTextAlignment(alignment == .center ? .center : .leading)
-            if day.lesson.readings.count > 1 {
+            if lesson.readings.count > 1 {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Other readings").sectionHeader()
-                    ForEach(Array(day.lesson.readings.dropFirst()), id: \.pinyin) { reading in
+                    ForEach(Array(lesson.readings.dropFirst()), id: \.pinyin) { reading in
                         readingRow(alignment: .leading) {
                             VStack(alignment: .leading) {
                                 Text(reading.pinyin).font(.system(.title2, design: .serif))
@@ -105,10 +121,10 @@ struct LessonView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            if !day.lesson.words.isEmpty {
+            if !lesson.words.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Common words").sectionHeader()
-                    ForEach(Array(day.lesson.words.enumerated()), id: \.offset) { _, word in
+                    ForEach(Array(lesson.words.enumerated()), id: \.offset) { _, word in
                         VStack(alignment: .leading) {
                             Text(word.chinese).font(.title2)
                             Text("\(Text(word.pinyin).font(.system(.body, design: .serif)))  \(Text(word.english).foregroundStyle(.secondary))")
@@ -119,7 +135,7 @@ struct LessonView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            if let sentence = day.lesson.sentence {
+            if let sentence = lesson.sentence {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Example sentence").sectionHeader()
                     VStack(alignment: .leading) {
@@ -137,7 +153,7 @@ struct LessonView: View {
 
     private func listenButton(for reading: Lesson.Reading) -> some View {
         Button("Listen to \(reading.pinyin)", systemImage: "speaker.wave.2.fill") {
-            noVoice = !speech.play(reading, of: day.lesson.character)
+            noVoice = !speech.play(reading, of: lesson.character)
         }
         .labelStyle(.iconOnly)
         .buttonStyle(.bordered)

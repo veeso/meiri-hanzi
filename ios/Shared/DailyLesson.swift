@@ -116,6 +116,11 @@ struct Schedule {
         )
     }
 
+    /// The catalog lesson for `character`, whatever the date or selection; `nil` when the catalog has none.
+    func lesson(for character: String) -> Lesson? {
+        lessonsByCharacter[character]
+    }
+
     /// The shipped collections among `ids`, once each, in menu order; the default when none remain.
     private func shipped(_ ids: [String]) -> [String] {
         let menu = Schedule.collectionNames.map(\.id)

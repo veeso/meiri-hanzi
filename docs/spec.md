@@ -19,7 +19,8 @@ appearance. An optional 6 PM reminder shows the day's Hanzi. The current
 iPhone and iPad build includes up to two English meanings per reading,
 alternative readings where applicable, directional stroke
 playback, a History grid, a rectangular Lock Screen widget and a small Home
-Screen widget. Today and History share the lesson view.
+Screen widget. Today, History and Saved share the lesson view. Learners
+bookmark characters to reopen them from [Saved](#saved).
 Each lesson also bundles an example sentence and, unless a gap is recorded,
 one to three common words. The lesson screen shows them from [#12][12].
 The site pairs an interactive sample with app screenshots and both
@@ -204,9 +205,10 @@ and the app.
 
 ## Today and lesson design
 
-`ios/App/MeiriHanziApp.swift` owns the Today and History tabs. Refresh on
-activation and significant time changes. Drop a selected date when it
-leaves the window. Both tabs use `ios/App/LessonView.swift`.
+`ios/App/MeiriHanziApp.swift` owns the Today, Saved and History tabs, in
+that order. Refresh on activation and significant time changes. Drop a
+selected date when it leaves the window. All tabs use
+`ios/App/LessonView.swift`.
 
 Lead with the date, complete character on a practice grid, the name of the
 collection that supplied the character, primary pinyin, speech and meanings.
@@ -228,7 +230,7 @@ Keep the native SwiftUI layout usable at large text sizes.
 
 ### Common words
 
-In both Today and History, show **Common words** after the readings and
+In every lesson, show **Common words** after the readings and
 meanings, before the example sentence. List the words in lesson order.
 Show each Chinese word on its own line with its pinyin and English
 meaning together underneath. Allow the text to wrap at larger sizes. Hide
@@ -290,6 +292,24 @@ left arrow is Next day and the right arrow is Previous day. They do the same
 without swiping and are disabled at the ends. Reset speech and writing state
 on each change. Keep back navigation and accessible controls available.
 
+## Saved
+
+A bookmark button in the navigation bar saves or removes the character of
+the lesson on screen. It sits left of the Settings gear on Today and left of
+the day arrows in History, where it follows the visible day. A tap gives one
+light haptic and changes nothing else on screen.
+
+Saved lists each bookmarked character once, newest first, with its primary
+reading and meanings. Tapping a row opens the full lesson without a date or
+collection name. Removing a bookmark there updates the list and leaves the
+lesson open. Saving the character again moves it to the top. An empty list
+explains how to add a character.
+
+The app stores only the characters, comma-separated in its standard
+defaults, and looks each one up in the bundled catalog. Bookmarks survive
+relaunches, collection changes and the 30-day window, and never change Today,
+History or the widgets. Characters without a lesson and repeats are ignored.
+
 ## Daily reminder
 
 The first launch shows the iOS notification prompt once, with no screen of
@@ -314,7 +334,7 @@ Today as the widget link does.
 
 ## Settings
 
-Open a sheet from the top right of Today. Keep the two existing tabs.
+Open a sheet from the top right of Today. Settings is not a tab.
 
 - Collections default to Everyday Chinese. Offer HSK 1 through 6
   and a combined HSK 7–9, labeled without "3.0" as learners know them.
@@ -352,7 +372,7 @@ launches.
 - Supply today and seven future local midnights. Request a new timeline at
   the end. WidgetKit controls the actual refresh time.
 - Both widgets open `meirihanzi://today`. Dismiss sheets and reset History
-  navigation. Verify cold launch and an already open app. Smoke test the
+  and Saved navigation. Verify cold launch and an already open app. Smoke test the
   route after installing on a booted simulator.
 
 ```sh
@@ -364,8 +384,8 @@ xcrun simctl openurl booted meirihanzi://today
 Check VoiceOver reading order, Mandarin character pronunciation, dates,
 current stroke announcements, contrast and large text on small iPhones.
 Check that VoiceOver reads each common word, its pinyin and its meaning
-together before moving to the next word. Cover Settings, both lesson
-routes and both widgets. Keep controls reachable and offer a way to
+together before moving to the next word. Cover Settings, every lesson
+route and both widgets. Keep controls reachable and offer a way to
 move between dates without swiping.
 Respect Reduce Motion and avoid relying on color alone.
 
