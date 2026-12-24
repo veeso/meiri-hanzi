@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+
 import SwiftUI
 
 /// The saved characters, newest first. Opens each lesson without a date or collection.

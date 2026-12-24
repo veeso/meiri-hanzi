@@ -1,12 +1,19 @@
 # Licenses and notices
 
-Meiri Hanzi application code is Copyright 2026 veeso.dev di Christian
-Visintin and is licensed under the [Elastic License 2.0](LICENSE).
-Application code covers the Swift sources, project files, tools, workflows,
-documentation and the website's HTML, CSS and JavaScript.
+Copyright 2026 veeso.dev di Christian Visintin and contributors.
+Starting with 0.3.0, these terms apply to our work:
 
-Bundled content listed below is not application code. Each item keeps the
-terms shown here, and the Elastic License 2.0 does not change them.
+- The Swift sources, project files, tools, workflows and website code
+  are subject to the [Mozilla Public License 2.0](LICENSE) (MPL-2.0).
+- Original project documentation, including the README and `docs/`, is
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Original educational text, including readings, meanings, words, sentences
+  and translations, is [CC BY-SA 4.0][cc]. Credit Meiri Hanzi and its
+  contributors, link to the license and indicate changes.
+
+No grant above covers third-party material, branding, artwork or official
+HSK classifications. The following terms apply even when different sources
+appear in the same file. Earlier releases retain the terms in their tags.
 
 ## Bundled content
 
@@ -29,8 +36,8 @@ terms shown here, and the Elastic License 2.0 does not change them.
 - File: [lesson catalog][lessons].
 - Source: written for Meiri Hanzi. They do not come from the Make Me a
   Hanzi `dictionary.txt`, which is LGPL-3.0-or-later and is not bundled.
-- Terms: Copyright 2026 veeso.dev di Christian Visintin, under the Elastic
-  License 2.0.
+- Terms: [CC BY-SA 4.0][cc] for our original text. The Unicode notice below
+  also applies to material derived from Unihan.
 
 ### Everyday Chinese data
 
@@ -61,18 +68,21 @@ terms shown here, and the Elastic License 2.0 does not change them.
   through `schedules.json`.
 - Levels: from the recognition character list (认读字) of 《中文水平考试 HSK
   考试大纲》, published by the Center for Language Education and Cooperation
-  in November 2025. Source: chinesetest.cn. CTI (汉考国际) holds the
-  copyright and has granted no open license for the list. The levels are
-  used as factual data. They were read from the `ofou/hsk` mirror, MIT
+  in November 2025. Source: chinesetest.cn. Level assignments are quoted
+  from the Chinese Test Service Website via the `ofou/hsk` mirror, MIT
   licensed (`data/hsk/LICENSE-ofou-hsk.txt`).
 - Readings and meanings in `hsk-catalog.json`: drafted from Unihan 17.0.0,
   Copyright Unicode, Inc., under the Unicode License v3
   (`data/everyday/LICENSE-Unicode.txt`), then rewritten for Meiri Hanzi.
 - Stroke coverage for all 3,088 characters is verified against the pinned
   Make Me a Hanzi file. The outlines are bundled in the app.
-- Residual risk: CTI has not granted redistribution rights. The owner
-  accepted this risk on 2026-12-19. Remove or replace the levels if CTI
-  objects.
+- The mirror's MIT license does not establish rights to the syllabus.
+  No open license is granted here for the official character or vocabulary
+  lists, including level assignments in catalogs and generated schedules.
+  We treat level assignments as facts. [CTI's legal notice](https://www.chinesetest.cn/legal-notice)
+  limits reproduction and does not grant general redistribution rights.
+  The owner accepted this risk on 2026-12-19. Remove or replace the levels
+  if CTI objects.
 - Edition, level assignment and review status: [HSK 3.0 data][hsk].
 
 ### Common words and example sentences
@@ -87,11 +97,11 @@ terms shown here, and the Elastic License 2.0 does not change them.
   licensed [CC BY-SA 4.0][cc]. Meiri Hanzi selected the words, rewrote the
   English meanings and converted numbered tones to tone marks. A few words
   were written for Meiri Hanzi where CC-CEDICT had none; each batch lists
-  them. All words are shared under CC BY-SA 4.0, which does not extend to
-  the rest of the lesson catalog or the app.
+  them. All words are shared under CC BY-SA 4.0. This does not license
+  application code or HSK classifications.
 - Ranking: wordfreq 3.1.1 data, CC BY-SA 4.0, as for Everyday Chinese.
 - Sentences and their translations: written for Meiri Hanzi. Copyright
-  2026 veeso.dev di Christian Visintin, under the Elastic License 2.0.
+  2026 veeso.dev di Christian Visintin, under [CC BY-SA 4.0][cc].
 - The app bundles the unmodified license as `CC-BY-SA-4.0.txt` and offers
   the catalog and license under **Settings**, then **Credits and licenses**.
 - Batches, content rules and review status: [Words and sentences][examples].
@@ -106,31 +116,43 @@ terms shown here, and the Elastic License 2.0 does not change them.
   records the earliest level for each multi-character spelling.
 - Word readings and meanings adapted from the existing Common words are
   shared under [CC BY-SA 4.0][cc]. New example sentences and translations
-  are written for Meiri Hanzi under the Elastic License 2.0.
+  are written for Meiri Hanzi under [CC BY-SA 4.0][cc].
 
 ### Name and artwork
 
 - Files: the logo, logotype, app icon, favicon, touch icon, social preview,
-  screenshots and widget images in `site/assets` and the app's asset catalog.
+  screenshots and widget images in `assets/`, `site/assets/` and the app's
+  asset catalog.
 - Source: the project owner supplied the branding. The social preview
   shows the website. App screenshots and widget renders show the bundled
   content under its respective licenses above.
 - Terms: Copyright 2026 veeso.dev di Christian Visintin. All rights
-  reserved. The Elastic License 2.0 grants no rights to the Meiri Hanzi
-  name or artwork.
+  reserved for our artwork. You may identify Meiri Hanzi as the source.
+  Use your own name, icon and artwork for a distributed fork. Do not imply
+  endorsement or present a fork as an official release. This policy does
+  not limit rights under applicable law or the licenses of embedded content.
+- Apple's App Store badge (`site/assets/app_store.svg`) belongs to Apple.
+  Follow [Apple's marketing guidelines](https://developer.apple.com/app-store/marketing/guidelines/).
 
 ### Hero landscape
 
 - File: `site/assets/mountains.webp`, used only on the website.
 - Source: generated with an AI image tool by the project owner for Meiri
   Hanzi.
-- Terms: the owner has cleared it for use. The Elastic License 2.0 does not
-  cover it.
+- Terms: cleared for this site only. No reuse rights are granted here.
 
 ### Speech
 
 The app uses the iOS speech synthesizer and the website uses the browser's
 speech service. Neither bundles voices or recordings.
+
+## Development and website dependencies
+
+- [SwiftUI Agent Skill](https://github.com/twostraws/SwiftUI-Agent-Skill)
+  in `.agents/skills/swiftui-pro` is by Paul Hudson, under the
+  [MIT license](licenses/SwiftUI-Agent-Skill.txt).
+- `site/output.css` includes Tailwind CSS 3.4.17 by Tailwind Labs, Inc.,
+  under the [MIT license](site/assets/LICENSE-Tailwind.txt).
 
 ## Stroke data downloads
 
@@ -165,15 +187,14 @@ Keep these precautions for every release:
 - Show the license and the data export in the app's **Credits and
   licenses** page in Settings.
 - State that the App Store terms do not restrict the outlines.
-- Tag each release so the exact outlines it ships stay downloadable from
-  this repository without DRM.
+- Before distribution, publish the matching `v<marketing version>` tag and
+  verify that the source and notices linked in Settings are accessible.
+  Keep the exact outlines and lesson catalog downloadable without DRM.
 
 The owner accepted on 2026-12-19 the same residual risk for the CC BY-SA 4.0
-words: the license forbids technological measures that restrict its rights,
-and App Store distribution applies DRM. The precautions above apply to them
-too: the license text is bundled unmodified, **Credits and licenses** in Settings
-offers the catalog and license, and each release tag keeps the exact catalog
-downloadable from this repository.
+words. Review this risk for all CC BY-SA lesson text: the license forbids
+technological measures that restrict its rights, and App Store distribution
+applies DRM. Keep the unmodified license and catalog export in Settings.
 
 Record the source, changes and reuse terms of any new content in this file
 before bundling it. This covers HSK lists, dictionaries, new example

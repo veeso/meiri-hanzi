@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+
 import Foundation
 
 /// The characters a learner kept, newest first. Only the characters are stored; lessons come from the catalog.

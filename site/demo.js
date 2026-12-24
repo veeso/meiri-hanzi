@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+
 const element = id => document.getElementById(id);
 let samples = [];
 let index = 0;

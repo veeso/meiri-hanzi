@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MPL-2.0
+
 """Regression tests for the stroke and website sample generator."""
 
 import hashlib

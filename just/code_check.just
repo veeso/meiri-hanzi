@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MPL-2.0
+
 # Format Markdown, JSON, TOML, YAML, and Swift files.
 [group('code-check')]
 fmt args="":

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MPL-2.0
+
 """Rebuild the app's separate Arphic-licensed stroke resource."""
 import hashlib
 import json

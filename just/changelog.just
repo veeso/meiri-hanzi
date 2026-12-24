@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MPL-2.0
+
 # Preview unreleased Conventional Commits for a version.
 [group('changelog')]
 changelog_preview version:

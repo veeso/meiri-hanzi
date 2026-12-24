@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+
 import SwiftUI
 
 /// One character in a list with its readings and meanings. Wrap it in a link.

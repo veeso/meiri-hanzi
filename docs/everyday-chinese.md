@@ -51,7 +51,7 @@ serves only the latest release, so the release is not archived here.
   `data/everyday/LICENSE-Unicode.txt`.
 - CC-CEDICT is CC BY-SA 4.0. `candidates.json` is adapted from it and shared
   under the same terms. It is not bundled in the app.
-- The app code stays under the Elastic License 2.0. See [NOTICE](../NOTICE.md).
+- The app code uses [MPL-2.0](../LICENSE). See [NOTICE](../NOTICE.md).
 
 ## Files
 

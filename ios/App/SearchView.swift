@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+
 import SwiftUI
 
 /// Looks up a Hanzi or a pinyin syllable in the whole catalog and opens a lesson without a date or collection.

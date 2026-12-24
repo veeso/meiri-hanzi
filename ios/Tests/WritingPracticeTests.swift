@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+
 import CoreGraphics
 @testable import Meiri_Hanzi
 import Testing

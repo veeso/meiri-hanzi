@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MPL-2.0
+
 """Tests for the HSK 3.0 collection tool."""
 
 import unittest

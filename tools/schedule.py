@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MPL-2.0
+
 """Build the shuffled daily orders and the bundled lesson catalog."""
 from __future__ import annotations
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+
 import CoreGraphics
 
 /// One attempt at writing a character from memory, a stroke at a time.

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MPL-2.0
+
 """Build and check the standalone word lesson data."""
 from __future__ import annotations
 

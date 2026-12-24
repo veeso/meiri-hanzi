@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MPL-2.0
+
 """Curate the Everyday Chinese collection: rank, select, draft and check."""
 from __future__ import annotations
 
