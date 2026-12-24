@@ -41,6 +41,7 @@ enum Appearance: String, CaseIterable {
 
 struct SettingsView: View {
     @Binding var collection: String
+    @Binding var includeWords: Bool
     @AppStorage(StrokePlayback.speedKey) private var speed = StrokeSpeed.normal
     @AppStorage(StrokePlayback.autoPlayKey) private var autoPlay = false
     @AppStorage(Appearance.key) private var appearance = Appearance.system
@@ -78,7 +79,7 @@ struct SettingsView: View {
                         reminder = granted
                         notificationsDenied = !granted
                     }
-                    await Reminders.reschedule(at: .now, collections: selection, schedule: .shared)
+                    await Reminders.reschedule(at: .now, collections: selection, includeWords: includeWords, schedule: .shared)
                 }
             }
         )
@@ -104,10 +105,13 @@ struct SettingsView: View {
                         .foregroundStyle(.primary)
                         .accessibilityAddTraits(isSelected ? .isSelected : [])
                     }
+                    Toggle("Include words in daily lessons", isOn: $includeWords)
                 } header: {
                     Text("Collection")
                 } footer: {
-                    Text("Lessons mix characters from every selected collection.")
+                    Text(includeWords
+                        ? "Lessons mix characters and words from every selected collection."
+                        : "Lessons mix characters from every selected collection.")
                 }
                 Section("Playback") {
                     Picker("Stroke speed", selection: $speed) {
@@ -135,7 +139,7 @@ struct SettingsView: View {
                     if notificationsDenied {
                         Text("Notifications for Meiri Hanzi are off in iOS Settings.")
                     } else {
-                        Text("At 6 PM with the day’s Hanzi, only on days you haven’t opened Meiri Hanzi.")
+                        Text("At 6 PM with the day’s lesson, only on days you haven’t opened Meiri Hanzi.")
                     }
                 }
                 Section {
@@ -193,6 +197,10 @@ struct CreditsView: View {
                 {
                     if let data = Bundle.main.url(forResource: "lessons", withExtension: "json") {
                         ShareLink(items: [data, url]) { Label("Share lessons and license", systemImage: "square.and.arrow.up") }
+                    }
+                    Text("Word lessons are a separate catalog. Its words, meanings and example sentences are shared under CC BY-SA 4.0. Its HSK levels follow the November 2025 vocabulary list, from the same source as above.")
+                    if let data = Bundle.main.url(forResource: "catalog", withExtension: "json") {
+                        ShareLink(items: [data, url]) { Label("Share word lessons and license", systemImage: "square.and.arrow.up") }
                     }
                     Text(license).font(.footnote).textSelection(.enabled)
                 }

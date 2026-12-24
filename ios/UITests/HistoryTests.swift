@@ -133,6 +133,7 @@ final class HistoryTests: XCTestCase {
     @MainActor
     private func launch(contentSize: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
+        app.launchEnvironment["UITEST_HANZI_ONLY"] = "1"
         let date = Calendar(identifier: .gregorian).date(from: DateComponents(year: 2027, month: 3, day: 14, hour: 12))!
         app.launchEnvironment["UITEST_LESSON_TIME"] = String(date.timeIntervalSince1970)
         // The labels and headings spell out dates, so pin the locale.

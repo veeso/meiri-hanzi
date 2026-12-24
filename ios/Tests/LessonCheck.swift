@@ -150,7 +150,8 @@ enum LessonCheck {
                 // The day before an update still shows the earlier version, so it neighbors the first entry.
                 if index > 0, let start {
                     // A missing lesson falls back to the sample and is reported with its own version.
-                    guard let before = schedule.days(from: start, offsets: [-1], collections: [id], zone: calendar.timeZone).first?.lesson,
+                    guard let shown = schedule.days(from: start, offsets: [-1], collections: [id], includeWords: false, zone: calendar.timeZone).first,
+                          case let .hanzi(before) = shown.content,
                           lessons[before.character] == before,
                           let first = lessons[version.order[0]]
                     else { continue }

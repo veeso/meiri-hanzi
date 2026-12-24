@@ -106,9 +106,11 @@ appear in the same file. Earlier releases retain the terms in their tags.
   the catalog and license under **Settings**, then **Credits and licenses**.
 - Batches, content rules and review status: [Words and sentences][examples].
 
-### Standalone word catalog (not bundled)
+### Word lesson catalog
 
-- Files and review status: [Word lesson catalog](docs/words.md).
+- Files: `data/words/catalog.json`, bundled in the app, and
+  `ios/Widget/word-summaries.json`, the same entries without sentences,
+  bundled in the widget. See [Word lesson catalog](docs/words.md).
 - Levels: derived from the November 2025 vocabulary list of the HSK exam
   syllabus. Source: chinesetest.cn. The source rights caveat above applies
   to this list as well. The `ofou/hsk` mirror is MIT licensed
@@ -117,6 +119,8 @@ appear in the same file. Earlier releases retain the terms in their tags.
 - Word readings and meanings adapted from the existing Common words are
   shared under [CC BY-SA 4.0][cc]. New example sentences and translations
   are written for Meiri Hanzi under [CC BY-SA 4.0][cc].
+- The app offers the catalog and the CC BY-SA 4.0 license under
+  **Settings**, then **Credits and licenses**.
 
 ### Name and artwork
 
@@ -194,7 +198,7 @@ Keep these precautions for every release:
 The owner accepted on 2026-12-19 the same residual risk for the CC BY-SA 4.0
 words. Review this risk for all CC BY-SA lesson text: the license forbids
 technological measures that restrict its rights, and App Store distribution
-applies DRM. Keep the unmodified license and catalog export in Settings.
+applies DRM. Keep the unmodified license and both catalog exports in Settings.
 
 Record the source, changes and reuse terms of any new content in this file
 before bundling it. This covers HSK lists, dictionaries, new example

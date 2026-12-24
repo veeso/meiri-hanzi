@@ -10,32 +10,40 @@ Starting with 0.3.0, Meiri Hanzi is open source under the [MPL-2.0 license](LICE
 
 [app-store]: https://apps.apple.com/app/id6850231375
 
-- The rectangular widget shows a Hanzi, pinyin and up to two English meanings.
+- The rectangular widget shows a Hanzi or a word with its pinyin and meaning.
 - A small Home Screen widget shows the same lesson on rice paper with the
   每日汉字 seal.
 - Settings picks one or more collections (Everyday Chinese and HSK levels in
   any mix), stroke playback and appearance. Lessons mix the selected
-  collections and name the one each character came from.
+  collections and name the one each lesson came from.
+- **Include words in daily lessons**, on by default, mixes whole words with
+  characters in Today, History, both widgets and the reminder. Turn it off for
+  the original character-only schedule.
+- Tap a common word to open its word lesson, with its HSK level, meaning and a
+  translated example, and hear the whole word. Swipe or tap between its
+  characters while the word stays on screen, and open either character's
+  lesson. This works offline with daily words on or off.
 - Tap to open Today, hear the Mandarin readings and follow each stroke.
   See the character in common words and an example sentence.
 - Practice writing traces the character in the same square, one stroke at a
   time, with or without guides.
 - History keeps the last 30 calendar days available, including today.
-- Bookmark a character from a lesson to keep its lesson in Saved,
-  even after the date leaves History or you change collections. Saved lists
-  the newest bookmark first, and removing one leaves History as it was.
+- Bookmark a character or word from its lesson to keep it in Saved, even after
+  the date leaves History or you change collections. Saved lists the newest
+  bookmark first, and removing one leaves History as it was.
 - Search finds one simplified Hanzi, or every character read as one pinyin
   syllable, in the whole bundled catalog. A tone mark narrows the list to that
   tone. It works offline, even outside your collections and the last 30 days,
   and opens the full lesson to study or bookmark.
-- An optional reminder at 6 PM shows the day's Hanzi on days you have not
-  opened the app. The first launch asks to allow notifications, and Settings
-  turns the reminder on or off.
+- An optional reminder at 6 PM shows the day's Hanzi or word on days you have
+  not opened the app. The first launch asks to allow notifications, and
+  Settings turns the reminder on or off.
 
-The app and widget use the same local calendar date and a curated set of
-3,000 Everyday Chinese characters in a shuffled order. Lessons and diagrams
-ship with the app, including those for the seven HSK collections you can
-choose in Settings. Speech uses an iOS Mandarin voice. No account or server is required.
+The app and widget use the same local calendar date and a curated set of 3,000
+Everyday Chinese characters in a shuffled order. Lessons, diagrams and 7,297
+word lessons ship with the app, including those for the seven HSK collections
+you can choose in Settings. Speech uses an iOS Mandarin voice. No account or
+server is required.
 
 ![Meiri Hanzi website with an interactive sample lesson](site/assets/preview.jpg)
 
@@ -131,9 +139,11 @@ that every word and sentence uses a reading its lesson teaches. Run
 `python3 -m unittest tools.test_examples` for the tool's unit tests. See
 [docs/examples.md](docs/examples.md).
 
-The [standalone word catalog](docs/words.md) records whole-word HSK levels
-and accounts for every distinct Common word with a lesson or an exclusion.
-It is repository data only and does not change word lookup in the app.
+The [word catalog](docs/words.md) records whole-word HSK levels and accounts
+for every distinct Common word with a lesson or an exclusion. The app bundles
+it as its word lessons. `python3 -m tools.words bundle` writes the dated word
+orders and the widget's summaries, and `python3 -m tools.words check`
+validates the catalog and fails when those files are stale.
 
 `just schedule build` generates `ios/Shared/lessons.json` from the two data
 catalogs and writes `ios/Shared/schedules.json` from the seeds recorded in

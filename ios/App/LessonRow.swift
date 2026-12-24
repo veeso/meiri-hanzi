@@ -2,7 +2,7 @@
 
 import SwiftUI
 
-/// One character in a list with its readings and meanings. Wrap it in a link.
+/// One character or word in a list with its readings and meanings. Wrap it in a link.
 struct LessonRow: View {
     let character: String
     let readings: [Lesson.Reading]
@@ -26,8 +26,11 @@ struct LessonRow: View {
             : AnyLayout(HStackLayout(spacing: 12))
         HStack(spacing: 12) {
             layout {
+                // A word of four characters keeps one line.
                 Text(character)
                     .font(.largeTitle)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
                     .frame(minWidth: 36)
                 VStack(alignment: .leading, spacing: 3) {
                     ForEach(readings.indices, id: \.self) { index in

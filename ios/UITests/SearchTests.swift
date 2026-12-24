@@ -4,13 +4,14 @@ import XCTest
 
 final class SearchTests: XCTestCase {
     @MainActor
-    private func launch() -> XCUIApplication {
+    private func launch(hanziOnly: Bool = true) -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()
         let cal = Calendar(identifier: .gregorian)
         let date = cal.date(from: DateComponents(year: 2027, month: 3, day: 14, hour: 12))!
         app.launchEnvironment["UITEST_LESSON_TIME"] = String(date.timeIntervalSince1970)
         app.launchEnvironment["UITEST_SETTINGS"] = "clear"
+        if hanziOnly { app.launchEnvironment["UITEST_HANZI_ONLY"] = "1" }
         app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         addTeardownBlock { @MainActor in
@@ -19,6 +20,62 @@ final class SearchTests: XCTestCase {
             app.terminate()
         }
         return app
+    }
+
+    @MainActor
+    func testExploreWordAndBothCharacters() {
+        for enabled in [true, false] {
+            let app = launch(hanziOnly: false)
+            defer { app.terminate() }
+            if !enabled {
+                app.buttons["Settings"].tap()
+                let toggle = app.switches["Include words in daily lessons"]
+                for _ in 0 ..< 4 where !toggle.isHittable {
+                    app.swipeUp()
+                }
+                toggle.switches.firstMatch.tap()
+                app.buttons["Done"].tap()
+            }
+            let tabs = app.tabBars.buttons
+            tabs["Search"].tap()
+            let field = app.textFields["hanziQuery"]
+            field.tap()
+            field.typeText("学")
+            app.buttons["searchLesson"].tap()
+            let student = app.buttons.matching(identifier: "commonWord")
+                .matching(NSPredicate(format: "label BEGINSWITH %@", "学生")).firstMatch
+            for _ in 0 ..< 4 where !student.isHittable {
+                app.swipeUp()
+            }
+            student.tap()
+            let title = app.staticTexts["wordSpelling"]
+            XCTAssertTrue(title.waitForExistence(timeout: 5))
+            XCTAssertEqual(title.label, "学生")
+            for text in ["HSK 1", "xuéshēng", "student", "她是大学里的学生。",
+                         "Tā shì dàxué lǐ de xuéshēng.", "She is a student at the university."]
+            {
+                XCTAssertTrue(app.staticTexts[text].exists, text)
+            }
+            XCTAssertTrue(app.buttons["Listen to xuéshēng"].exists)
+            let card = app.buttons["openWordCharacter"]
+            XCTAssertEqual(card.label, "Open 学")
+            card.swipeLeft()
+            XCTAssertTrue(app.buttons["生"].isSelected)
+            XCTAssertTrue(title.isHittable)
+            for character in ["生", "学"] {
+                app.buttons[character].tap()
+                XCTAssertEqual(card.label, "Open \(character)")
+                card.tap()
+                let canvas = app.descendants(matching: .any)["strokeCanvas"].firstMatch
+                XCTAssertTrue(canvas.waitForExistence(timeout: 5))
+                XCTAssertEqual(canvas.label, character)
+                app.navigationBars.buttons.element(boundBy: 0).tap()
+                XCTAssertTrue(title.waitForExistence(timeout: 5))
+            }
+            tabs["Today"].tap()
+            let current = app.descendants(matching: .any)[enabled ? "wordSpelling" : "strokeCanvas"].firstMatch
+            XCTAssertEqual(current.label, enabled ? "打滚" : "行")
+        }
     }
 
     @MainActor

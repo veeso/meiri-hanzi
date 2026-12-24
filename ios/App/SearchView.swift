@@ -33,7 +33,7 @@ struct SearchView: View {
                     .navigationTitle("Search")
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
-                        ToolbarItem(placement: .topBarTrailing) { BookmarkButton(character: character) }
+                        ToolbarItem(placement: .topBarTrailing) { BookmarkButton(spelling: character) }
                     }
             }
         }

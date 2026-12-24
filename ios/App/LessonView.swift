@@ -2,6 +2,18 @@
 
 import SwiftUI
 
+/// The lesson a date of the schedule shows.
+struct DailyLessonView: View {
+    let day: DailyLesson
+
+    var body: some View {
+        switch day.content {
+        case let .hanzi(lesson): LessonView(lesson: lesson, day: day)
+        case let .word(word): WordLessonView(word: word, day: day)
+        }
+    }
+}
+
 struct LessonView: View {
     let lesson: Lesson
     /// The date and collection of a lesson opened from the daily schedule.
@@ -14,17 +26,9 @@ struct LessonView: View {
     @State private var speech = ReadingSpeech()
     @State private var noVoice = false
     @State private var split = false
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.lessonSchedule) private var schedule
 
-    init(day: DailyLesson) {
-        self.init(lesson: day.lesson, day: day)
-    }
-
-    init(lesson: Lesson) {
-        self.init(lesson: lesson, day: nil)
-    }
-
-    private init(lesson: Lesson, day: DailyLesson?) {
+    init(lesson: Lesson, day: DailyLesson? = nil) {
         self.lesson = lesson
         self.day = day
         strokes = StrokeBook.shared?.strokes(for: lesson.character) ?? []
@@ -33,14 +37,6 @@ struct LessonView: View {
             autoPlay: UserDefaults.standard.bool(forKey: StrokePlayback.autoPlayKey),
             reduceMotion: StrokePlayer.effectiveReduceMotion(UIAccessibility.isReduceMotionEnabled)
         ))
-    }
-
-    /// Put the listen button under its pinyin once the text is too large to share a row.
-    private func readingRow(alignment: HorizontalAlignment, @ViewBuilder content: () -> some View) -> some View {
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: alignment))
-            : AnyLayout(HStackLayout())
-        return layout(content)
     }
 
     /// Landscape windows, such as a rotated iPhone or the open iPhone Duo, show two columns.
@@ -87,11 +83,7 @@ struct LessonView: View {
             speech.stop()
             playback.pause()
         }
-        .alert("Mandarin voice unavailable", isPresented: $noVoice) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("In Settings, open Accessibility > Spoken Content > Voices > Chinese (China mainland) and download a voice. Then try again.")
-        }
+        .mandarinVoiceAlert(isPresented: $noVoice)
     }
 
     private func writing(gridWidth: CGFloat) -> some View {
@@ -118,7 +110,7 @@ struct LessonView: View {
                     .background(Color(uiColor: .secondarySystemGroupedBackground), in: Capsule())
                     .accessibilityIdentifier("lessonCollection")
             }
-            readingRow(alignment: alignment) {
+            ReadingRow(alignment: alignment) {
                 Text(lesson.pinyin).font(.system(.largeTitle, design: .serif))
                 if let primary = lesson.readings.first {
                     listenButton(for: primary)
@@ -130,7 +122,7 @@ struct LessonView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Other readings").sectionHeader()
                     ForEach(Array(lesson.readings.dropFirst()), id: \.pinyin) { reading in
-                        readingRow(alignment: .leading) {
+                        ReadingRow(alignment: .leading) {
                             VStack(alignment: .leading) {
                                 Text(reading.pinyin).font(.system(.title2, design: .serif))
                                 Text(reading.meanings.joined(separator: "; ")).foregroundStyle(.secondary)
@@ -146,12 +138,7 @@ struct LessonView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Common words").sectionHeader()
                     ForEach(Array(lesson.words.enumerated()), id: \.offset) { _, word in
-                        VStack(alignment: .leading) {
-                            Text(word.chinese).font(.title2)
-                            Text("\(Text(word.pinyin).font(.system(.body, design: .serif)))  \(Text(word.english).foregroundStyle(.secondary))")
-                        }
-                        .accessibilityElement(children: .combine)
-                        .accessibilityIdentifier("commonWord")
+                        commonWord(word)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -172,14 +159,82 @@ struct LessonView: View {
         }
     }
 
+    /// A common word opens its word lesson when the catalog has one.
+    @ViewBuilder private func commonWord(_ word: Lesson.Example) -> some View {
+        let text = VStack(alignment: .leading) {
+            Text(word.chinese).font(.title2)
+            Text("\(Text(word.pinyin).font(.system(.body, design: .serif)))  \(Text(word.english).foregroundStyle(.secondary))")
+        }
+        if let entry = schedule.word(for: word.chinese) {
+            NavigationLink {
+                WordLessonView(word: entry)
+                    .navigationTitle("Word")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) { BookmarkButton(spelling: entry.chinese) }
+                    }
+            } label: {
+                HStack {
+                    text.multilineTextAlignment(.leading)
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("commonWord")
+        } else {
+            text
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("commonWord")
+        }
+    }
+
     private func listenButton(for reading: Lesson.Reading) -> some View {
-        Button("Listen to \(reading.pinyin)", systemImage: "speaker.wave.2.fill") {
+        ListenButton(pinyin: reading.pinyin) {
             noVoice = !speech.play(reading, of: lesson.character)
         }
-        .labelStyle(.iconOnly)
-        .buttonStyle(.bordered)
-        .buttonBorderShape(.circle)
-        .controlSize(.large)
+    }
+}
+
+/// Pinyin with its listen button, which moves below once the text is too large to share a row.
+struct ReadingRow<Content: View>: View {
+    let alignment: HorizontalAlignment
+    @ViewBuilder let content: Content
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: alignment))
+            : AnyLayout(HStackLayout())
+        layout { content }
+    }
+}
+
+struct ListenButton: View {
+    let pinyin: String
+    let play: () -> Void
+
+    var body: some View {
+        Button("Listen to \(pinyin)", systemImage: "speaker.wave.2.fill", action: play)
+            .labelStyle(.iconOnly)
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.circle)
+            .controlSize(.large)
+    }
+}
+
+extension View {
+    /// Explains how to get a voice when speech found none.
+    func mandarinVoiceAlert(isPresented: Binding<Bool>) -> some View {
+        alert("Mandarin voice unavailable", isPresented: isPresented) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("In Settings, open Accessibility > Spoken Content > Voices > Chinese (China mainland) and download a voice. Then try again.")
+        }
     }
 }
 

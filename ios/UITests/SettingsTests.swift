@@ -64,6 +64,63 @@ final class SettingsTests: XCTestCase {
     }
 
     @MainActor
+    func testDailyWordsFollowTheSwitch() {
+        let app = launch(hanziOnly: false)
+        let title = app.staticTexts["wordSpelling"]
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertEqual(title.label, "打滚")
+        let tabs = app.tabBars.buttons
+        tabs["History"].tap()
+        let cells = app.buttons.matching(identifier: "historyDay")
+        XCTAssertTrue(cells.element(boundBy: 0).label.hasSuffix("打滚"))
+        XCTAssertTrue(cells.element(boundBy: 1).label.hasSuffix("福"))
+        cells.element(boundBy: 0).tap()
+        let card = app.buttons["openWordCharacter"]
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        card.swipeLeft()
+        XCTAssertEqual(card.label, "Open 滚")
+        // A swipe past the last character stays on the word instead of turning to the day before.
+        card.swipeLeft()
+        XCTAssertEqual(card.label, "Open 滚")
+        XCTAssertEqual(title.label, "打滚")
+        app.buttons["Previous day"].tap()
+        let canvas = app.descendants(matching: .any)["strokeCanvas"].firstMatch
+        XCTAssertTrue(canvas.waitForExistence(timeout: 5))
+        XCTAssertEqual(canvas.label, "福")
+        tabs["Today"].tap()
+        openSettings(in: app)
+        let key = "Include words in daily lessons"
+        let toggle = app.switches[key]
+        for _ in 0 ..< 4 where !toggle.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertEqual(toggle.value as? String, "1")
+        toggle.switches.firstMatch.tap()
+        app.buttons["Done"].tap()
+        XCTAssertEqual(canvas.label, "行")
+        tabs["History"].tap()
+        XCTAssertEqual(canvas.label, "疆")
+        tabs["Today"].tap()
+        openSettings(in: app)
+        XCTAssertTrue(app.buttons["Everyday Chinese"].isSelected)
+        app.buttons["HSK 1"].tap()
+        app.buttons["Everyday Chinese"].tap()
+        app.buttons["Done"].tap()
+        app.terminate()
+        let again = launch(hanziOnly: false)
+        openSettings(in: again)
+        XCTAssertTrue(again.buttons["HSK 1"].isSelected)
+        let saved = again.switches[key]
+        for _ in 0 ..< 4 where !saved.isHittable {
+            again.swipeUp()
+        }
+        XCTAssertEqual(saved.value as? String, "0")
+        saved.switches.firstMatch.tap()
+        again.buttons["Done"].tap()
+        XCTAssertEqual(again.staticTexts["wordSpelling"].label, "学生")
+    }
+
+    @MainActor
     func testPlaybackDefaultsToNormalWithoutAutoplayAndSaves() {
         let app = launch()
         openSettings(in: app)
@@ -87,6 +144,7 @@ final class SettingsTests: XCTestCase {
         let app = launch()
         XCTAssertFalse(try isDark(app), "System appearance is light on the simulator")
         openSettings(in: app)
+        reveal(app.buttons["System"], in: app)
         XCTAssertTrue(app.buttons["System"].isSelected)
         app.buttons["Dark"].tap()
         XCTAssertTrue(try isDark(app), "The open Settings sheet must follow the new appearance")
@@ -97,6 +155,7 @@ final class SettingsTests: XCTestCase {
         let relaunched = launch()
         XCTAssertTrue(try isDark(relaunched), "Appearance must persist across launches")
         openSettings(in: relaunched)
+        reveal(relaunched.buttons["System"], in: relaunched)
         relaunched.buttons["System"].tap()
         XCTAssertFalse(try isDark(relaunched), "The open Settings sheet must follow System too")
         relaunched.buttons["Done"].tap()
@@ -158,6 +217,7 @@ final class SettingsTests: XCTestCase {
         for label in [
             "Mozilla Public License 2.0", "Unicode License v3", "ofou/hsk MIT license",
             "Make Me a Hanzi", "Share data and license", "CC-CEDICT", "Share lessons and license",
+            "Share word lessons and license",
         ] {
             let element = app.descendants(matching: .any)[label].firstMatch
             reveal(element, in: app)
@@ -188,8 +248,9 @@ final class SettingsTests: XCTestCase {
     }
 
     @MainActor
-    private func launch(environment: [String: String] = [:]) -> XCUIApplication {
+    private func launch(hanziOnly: Bool = true, environment: [String: String] = [:]) -> XCUIApplication {
         let app = XCUIApplication()
+        if hanziOnly { app.launchEnvironment["UITEST_HANZI_ONLY"] = "1" }
         let time = Calendar(identifier: .gregorian).date(from: Self.lessonTime)!
         app.launchEnvironment["UITEST_LESSON_TIME"] = String(time.timeIntervalSince1970)
         app.launchEnvironment.merge(environment) { $1 }

@@ -7,6 +7,7 @@ final class ReadingSpeechTests: XCTestCase {
     @MainActor
     func testEachReadingHasItsOwnListenButton() throws {
         let app = XCUIApplication()
+        app.launchEnvironment["UITEST_HANZI_ONLY"] = "1"
         let lesson = try XCTUnwrap(Calendar(identifier: .gregorian).date(from: DateComponents(year: 2027, month: 3, day: 14, hour: 12)))
         app.launchEnvironment["UITEST_LESSON_TIME"] = String(lesson.timeIntervalSince1970)
         app.launch()

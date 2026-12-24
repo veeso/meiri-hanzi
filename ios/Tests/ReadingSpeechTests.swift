@@ -45,6 +45,14 @@ struct ReadingSpeechTests {
         #expect(synthesizer.events == ["stop", "speak 行", "stop", "speak 航", "stop"])
     }
 
+    @Test func speaksAWholeWordAsWritten() {
+        let synthesizer = FakeSynthesizer()
+        let speech = ReadingSpeech(synthesizer: synthesizer, voice: { _ in AVSpeechSynthesisVoice() })
+
+        #expect(speech.play("银行"))
+        #expect(synthesizer.events == ["stop", "speak 银行"])
+    }
+
     @Test func missingVoiceSpeaksNothing() {
         let synthesizer = FakeSynthesizer()
         let speech = ReadingSpeech(synthesizer: synthesizer, voice: { _ in nil })

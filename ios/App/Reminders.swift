@@ -3,7 +3,7 @@
 import UIKit
 import UserNotifications
 
-/// The optional daily reminder: one local notification per day for the next 30 days, each carrying that day's character.
+/// The optional daily reminder: one local notification per day for the next 30 days, each carrying that day's character or word.
 /// Replacing the pending set on every activation cancels today's reminder, so the pending reminder is the "not opened yet" flag.
 enum Reminders {
     static let key = "dailyReminder"
@@ -20,22 +20,32 @@ enum Reminders {
         let body: String
     }
 
-    static func requests(at now: Date, collections: [String], schedule: Schedule = .shared, zone: TimeZone = .current) -> [Request] {
+    static func requests(at now: Date, collections: [String], includeWords: Bool,
+                         schedule: Schedule = .shared, zone: TimeZone = .current) -> [Request]
+    {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = zone
-        return schedule.days(from: now, offsets: Array(1 ... dayCount), collections: collections, zone: zone).map { day in
+        return schedule.days(from: now, offsets: Array(1 ... dayCount), collections: collections, includeWords: includeWords, zone: zone).map { day in
             let parts = calendar.dateComponents([.year, .month, .day], from: day.date)
             let date = DateComponents(calendar: Calendar(identifier: .gregorian), year: parts.year, month: parts.month, day: parts.day, hour: hour)
-            let lesson = day.lesson
-            let body = if let word = lesson.words.first {
-                "\(lesson.pinyin), “\(lesson.gloss)”. You’ll see it in \(word.chinese), \(word.english)."
-            } else {
-                "It’s read \(lesson.pinyin) and means “\(lesson.gloss)”."
+            let title: String
+            let body: String
+            switch day.content {
+            case let .hanzi(lesson):
+                title = "\(lesson.character) is today’s Hanzi"
+                body = if let word = lesson.words.first {
+                    "\(lesson.pinyin), “\(lesson.gloss)”. You’ll see it in \(word.chinese), \(word.english)."
+                } else {
+                    "It’s read \(lesson.pinyin) and means “\(lesson.gloss)”."
+                }
+            case let .word(word):
+                title = "\(word.chinese) is today’s word"
+                body = "\(word.pinyin), “\(word.english)”."
             }
             return Request(
                 id: String(format: "reminder-%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0),
                 date: date,
-                title: "\(lesson.character) is today’s Hanzi",
+                title: title,
                 body: body
             )
         }
@@ -46,14 +56,28 @@ extension Reminders {
     /// Posted on the main thread when the learner taps a reminder.
     static let tapped = Notification.Name("ReminderTapped")
 
+    /// The latest replacement of the pending reminders.
+    @MainActor private static var replacement: Task<Void, Never>?
+
     /// Removes every pending reminder, then adds `requests(...)` when the preference is on
-    /// and notifications are authorized or provisional.
-    static func reschedule(at now: Date, collections: [String], schedule: Schedule) async {
+    /// and notifications are authorized or provisional. Calls run in order, so the latest choices finish last.
+    @MainActor
+    static func reschedule(at now: Date, collections: [String], includeWords: Bool, schedule: Schedule) async {
+        let previous = replacement
+        let task = Task {
+            await previous?.value
+            await replace(at: now, collections: collections, includeWords: includeWords, schedule: schedule)
+        }
+        replacement = task
+        await task.value
+    }
+
+    private static func replace(at now: Date, collections: [String], includeWords: Bool, schedule: Schedule) async {
         let center = UNUserNotificationCenter.current()
         center.removeAllPendingNotificationRequests()
         let status = await center.notificationSettings().authorizationStatus
         guard UserDefaults.standard.bool(forKey: key), status == .authorized || status == .provisional else { return }
-        for request in requests(at: now, collections: collections, schedule: schedule) {
+        for request in requests(at: now, collections: collections, includeWords: includeWords, schedule: schedule) {
             let content = UNMutableNotificationContent()
             content.title = request.title
             content.body = request.body

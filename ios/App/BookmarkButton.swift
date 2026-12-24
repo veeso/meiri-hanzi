@@ -3,23 +3,24 @@
 import SwiftUI
 
 extension EnvironmentValues {
-    /// The catalog that lesson screens resolve saved characters against.
+    /// The catalog that lesson screens resolve saved characters and words against.
     @Entry var lessonSchedule = Schedule.shared
 }
 
-/// Saves or removes one character. Lesson screens put it in their navigation bar.
+/// Saves or removes one character or word. Lesson screens put it in their navigation bar.
 struct BookmarkButton: View {
-    let character: String
+    let spelling: String
     @AppStorage(SavedCharacters.key) private var saved = ""
     @Environment(\.lessonSchedule) private var schedule
     /// Counts taps, so only a tap gives feedback and not a swipe or a launch.
     @State private var taps = 0
 
     var body: some View {
-        let isSaved = SavedCharacters.selection(saved: saved, schedule: schedule).contains(character)
-        Button(isSaved ? "Remove from Saved" : "Save character", systemImage: isSaved ? "bookmark.fill" : "bookmark") {
+        let isSaved = SavedCharacters.selection(saved: saved, schedule: schedule).contains(spelling)
+        let save = spelling.count > 1 ? "Save word" : "Save character"
+        Button(isSaved ? "Remove from Saved" : save, systemImage: isSaved ? "bookmark.fill" : "bookmark") {
             var ids = SavedCharacters.selection(saved: saved, schedule: schedule)
-            SavedCharacters.toggle(character, in: &ids)
+            SavedCharacters.toggle(spelling, in: &ids)
             saved = ids.joined(separator: ",")
             taps += 1
         }
