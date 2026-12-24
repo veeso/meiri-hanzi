@@ -2,44 +2,52 @@
 
 import SwiftUI
 
-/// The saved characters, newest first. Opens each lesson without a date or collection.
+/// The saved characters and words, newest first. Opens each lesson without a date or collection.
 struct SavedView: View {
     let schedule: Schedule
     @AppStorage(SavedCharacters.key) private var saved = ""
 
     var body: some View {
-        let lessons = SavedCharacters.selection(saved: saved, schedule: schedule).compactMap { schedule.lesson(for: $0) }
+        let spellings = SavedCharacters.selection(saved: saved, schedule: schedule)
         Group {
-            if lessons.isEmpty {
-                CenteredMessage(systemImage: "bookmark", title: "No saved characters",
+            if spellings.isEmpty {
+                CenteredMessage(systemImage: "bookmark", title: "Nothing saved yet",
                                 detail: "Tap the bookmark in a lesson to keep it here.")
             } else {
-                list(lessons)
+                list(spellings)
             }
         }
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle("Saved")
-        .navigationDestination(for: String.self) { character in
-            if let lesson = schedule.lesson(for: character) {
-                LessonView(lesson: lesson)
-                    .navigationTitle("Saved")
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .topBarTrailing) { BookmarkButton(character: character) }
-                    }
-            }
+        .navigationDestination(for: String.self) { spelling in
+            destination(spelling)
+                .navigationTitle("Saved")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) { BookmarkButton(spelling: spelling) }
+                }
         }
     }
 
-    private func list(_ lessons: [Lesson]) -> some View {
+    @ViewBuilder private func destination(_ spelling: String) -> some View {
+        if let lesson = schedule.lesson(for: spelling) {
+            LessonView(lesson: lesson)
+        } else if let word = schedule.word(for: spelling) {
+            WordLessonView(word: word)
+        }
+    }
+
+    private func list(_ spellings: [String]) -> some View {
         ScrollView {
             LazyVStack(spacing: 0) {
-                ForEach(lessons, id: \.character) { lesson in
-                    NavigationLink(value: lesson.character) { LessonRow(lesson: lesson) }
+                ForEach(spellings, id: \.self) { spelling in
+                    let row = row(spelling)
+                    NavigationLink(value: spelling) { row }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("\(lesson.character), \(lesson.pinyin), \(lesson.gloss)")
+                        .accessibilityLabel(([spelling] + row.readings.flatMap { [$0.pinyin, $0.meanings.joined(separator: "; ")] })
+                            .joined(separator: ", "))
                         .accessibilityIdentifier("savedLesson")
-                    if lesson.character != lessons.last?.character {
+                    if spelling != spellings.last {
                         Divider()
                     }
                 }
@@ -50,6 +58,15 @@ struct SavedView: View {
             .frame(maxWidth: .infinity)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
+        }
+    }
+
+    /// A character shows its primary reading, a word its only one.
+    private func row(_ spelling: String) -> LessonRow {
+        if let word = schedule.word(for: spelling) {
+            LessonRow(character: spelling, readings: [Lesson.Reading(pinyin: word.pinyin, meanings: [word.english])])
+        } else {
+            LessonRow(character: spelling, readings: Array((schedule.lesson(for: spelling)?.readings ?? []).prefix(1)))
         }
     }
 }

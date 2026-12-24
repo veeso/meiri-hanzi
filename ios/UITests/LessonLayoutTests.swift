@@ -121,6 +121,7 @@ final class LessonLayoutTests: XCTestCase {
     @MainActor
     private func launch(fromHistory: Bool, lessons: String? = nil, contentSize: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
+        app.launchEnvironment["UITEST_HANZI_ONLY"] = "1"
         let calendar = Calendar(identifier: .gregorian)
         let lesson = calendar.date(from: Self.lessonDate)!
         // History opens yesterday's lesson.

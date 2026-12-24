@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 import csv
+import datetime
 import hashlib
 import io
 import json
@@ -17,6 +18,9 @@ import unicodedata
 from tools import everyday, examples, hsk, schedule
 
 DATA = everyday.ROOT / "data" / "words"
+SUMMARIES = everyday.ROOT / "ios" / "Widget" / "word-summaries.json"
+ORDERS = everyday.ROOT / "ios" / "Shared" / "word-orders.json"
+EPOCH = "2026-01-01"
 LEVELS_URL = "https://github.com/ofou/hsk/releases/download/data-2026-11/vocabulary.csv"
 LEVELS_SHA256 = "e46f4c700a2a2634e669ae39349898767220a460100a8f81d689de7fa0c22e84"
 INDEX_SHA256 = "3e5079c513f259c22648ffc8105200d869d2cf83adba366fc042c51f34eeda9b"
@@ -175,13 +179,53 @@ def problems(
     return issues
 
 
-def check(*, require_complete: bool = True) -> int:
+def resources(rows: list[dict]) -> tuple[list[dict], dict[str, list[dict]]]:
+    """The widget summaries and the first dated order of each collection."""
+    rows = sorted(rows, key=lambda row: row["chinese"])
+    summaries = [{k: v for k, v in row.items() if k != "sentence"} for row in rows]
+    members = defaultdict(list)
+    for row in rows:
+        members[f"hsk{row['hsk']}" if row["hsk"] else "everyday"].append(row["chinese"])
+    orders = {
+        collection: [{"start": EPOCH, "order": sorted(
+            spellings, key=lambda word: (hashlib.sha256(word.encode("utf-8")).digest(), word))}]
+        for collection, spellings in sorted(members.items())
+    }
+    return summaries, orders
+
+
+def stale_resources(rows: list[dict]) -> list[str]:
+    """Shipped word resources that no longer match the catalog."""
+    return [
+        f"{path.name}: missing or stale; run python3 -m tools.words bundle"
+        for path, value in zip((SUMMARIES, ORDERS), resources(rows))
+        if not path.exists() or everyday._read_json(path) != value
+    ]
+
+
+def bundle() -> None:
+    """Write the resources the app ships. A started order is never rewritten."""
+    summaries, orders = resources(everyday._read_json(DATA / "catalog.json"))
+    if ORDERS.exists():
+        today = datetime.date.today().isoformat()
+        for collection, versions in everyday._read_json(ORDERS).items():
+            for version in versions:
+                if version["start"] <= today and version not in orders.get(collection, []):
+                    raise ValueError(f"{collection} {version['start']}: this started order would "
+                                     "change; add a new dated version instead")
+    everyday._write_json(SUMMARIES, summaries)
+    everyday._write_json(ORDERS, orders)
+
+
+def check(*, require_complete: bool = True, shipped: bool = True) -> int:
     levels = read_levels()
     variants, supported = common_words()
     common = set(variants)
     rows = everyday._read_json(DATA / "catalog.json")
     excluded = everyday._read_json(DATA / "exclusions.json")
     issues = problems(rows, excluded, common, levels, supported, require_complete=False)
+    if not issues and require_complete and shipped:
+        issues = stale_resources(rows)
     if issues:
         print(*issues, sep="\n", file=sys.stderr)
         return 1
@@ -213,12 +257,17 @@ def main(argv: list[str] | None = None) -> int:
     audits = commands.add_parser("check", help="Validate word lessons and report coverage")
     audits.add_argument("--allow-pending", action="store_true", help="Check entries before coverage is complete")
     commands.add_parser("pending", help="Print the remaining Common words and source variants")
+    commands.add_parser("bundle", help="Write the word resources the app ships")
     args = parser.parse_args(argv)
     try:
         if args.command == "levels":
             build_levels(args.file)
         elif args.command == "check":
             return check(require_complete=not args.allow_pending)
+        elif args.command == "bundle":
+            if check(shipped=False):
+                return 1
+            bundle()
         else:
             levels = read_levels()
             variants, _ = common_words()

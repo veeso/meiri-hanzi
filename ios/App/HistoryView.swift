@@ -86,7 +86,12 @@ struct HistoryGrid: View {
                     .padding(.vertical, 3)
                     .background(isToday ? Color.vermilion : Color(uiColor: .tertiarySystemFill))
                 VStack(spacing: 2) {
-                    Text(day.lesson.character).font(.title)
+                    // A word of four characters shrinks to fit the cell.
+                    Text(day.spelling)
+                        .font(.title)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.4)
+                        .padding(.horizontal, 2)
                     Text(day.date, format: .dateTime.day())
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.secondary)
@@ -101,7 +106,7 @@ struct HistoryGrid: View {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(isToday ? "Today, " : "")\(date), \(day.lesson.character)")
+        .accessibilityLabel("\(isToday ? "Today, " : "")\(date), \(day.spelling)")
         .accessibilityIdentifier("historyDay")
     }
 }
@@ -119,10 +124,10 @@ struct HistoryPager: View {
                 LazyHStack(spacing: 0) {
                     ForEach(days) { day in
                         let isActive = day.date == selection
-                        LessonView(day: day)
+                        DailyLessonView(day: day)
                             // Each change rebuilds the old and new pages, which stops speech and restarts writing.
                             // The count keeps a page from reviving the state of its earlier visit.
-                            .id("\(day.date.timeIntervalSince1970)-\(day.lesson.character)-\(isActive ? "active\(visits)" : "inactive")")
+                            .id("\(day.date.timeIntervalSince1970)-\(day.spelling)-\(isActive ? "active\(visits)" : "inactive")")
                             .accessibilityHidden(!isActive)
                             .environment(\.isActivePage, isActive)
                             .containerRelativeFrame(.horizontal)
@@ -143,7 +148,7 @@ struct HistoryPager: View {
             .toolbar {
                 // The pages are lazy, so the bar follows the selection instead of any one page.
                 if let day = days.first(where: { $0.date == selection }) {
-                    ToolbarItem(placement: .topBarTrailing) { BookmarkButton(character: day.lesson.character) }
+                    ToolbarItem(placement: .topBarTrailing) { BookmarkButton(spelling: day.spelling) }
                     if #available(iOS 26, *) {
                         ToolbarSpacer(.fixed, placement: .topBarTrailing)
                     }

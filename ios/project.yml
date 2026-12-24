@@ -22,6 +22,8 @@ targets:
     sources:
       - App
       - Shared
+      - path: ../data/words/catalog.json
+        buildPhase: resources
       - path: ../data/everyday/LICENSE-Unicode.txt
         buildPhase: resources
       - path: ../data/hsk/LICENSE-ofou-hsk.txt

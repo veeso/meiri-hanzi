@@ -15,6 +15,12 @@ struct SavedCharactersTests {
         #expect(schedule.lesson(for: "行")?.gloss == "go; okay")
     }
 
+    @Test func restoresSavedWordsAmongTheCharacters() {
+        // 蜗牛 has no word lesson, because 蜗 has no Hanzi lesson.
+        let raw = "山,学生,蜗牛,行,学生,一丝不苟"
+        #expect(SavedCharacters.selection(saved: raw, schedule: .shared) == ["山", "学生", "行", "一丝不苟"])
+    }
+
     @Test func resavingMovesOnlyThatCharacterToTheFront() {
         var ids = ["学", "行", "山"]
         SavedCharacters.toggle("行", in: &ids)

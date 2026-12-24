@@ -2,7 +2,8 @@
 
 Issue [#39][issue] prepares an offline catalog for word lessons and search.
 The catalog accounts for every distinct Common word from Everyday Chinese
-through HSK 7–9. The data is in `data/words/` and is not bundled in the app.
+through HSK 7–9. The data is in `data/words/`. The app bundles
+`catalog.json` as its word lessons.
 
 ## Files and format
 
@@ -88,15 +89,22 @@ Download `vocabulary.csv` from the pinned [release][csv] and run:
 ```sh
 python3 -m tools.words levels path/to/vocabulary.csv
 python3 -m unittest tools.test_words
+python3 -m tools.words bundle
 python3 -m tools.words check
 python3 -m tools.words pending
 ```
 
-The strict check fails if any Common word lacks both a lesson and an
-exclusion. It verifies the index, required fields, pinyin syllable counts,
-the presence of the spelling and matching pinyin in the example, and Hanzi
-stroke coverage. Correct readings, word boundaries, meaning and natural
-phrasing still need editorial review.
+`bundle` writes `ios/Widget/word-summaries.json`, the catalog without
+sentences for the widget, and `ios/Shared/word-orders.json`, the dated daily
+order of each collection. It refuses to change an order that has started. See
+[daily words](spec.md#daily-words). `levels.json` and `exclusions.json` are
+not bundled.
+
+The strict check fails if either file is stale or if any Common word lacks both
+a lesson and an exclusion. It verifies the index, required fields, pinyin
+syllable counts, the presence of the spelling and matching pinyin in the
+example, and Hanzi stroke coverage. Correct readings, word boundaries, meaning
+and natural phrasing still need editorial review.
 
 [issue]: https://github.com/veeso/meiri-hanzi/issues/39
 [csv]: https://github.com/ofou/hsk/releases/tag/data-2026-11

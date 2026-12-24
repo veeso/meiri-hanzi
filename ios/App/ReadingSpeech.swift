@@ -9,7 +9,7 @@ protocol SpeechSynthesizing: AnyObject {
 
 extension AVSpeechSynthesizer: SpeechSynthesizing {}
 
-/// Speaks one lesson reading at a time with a Mandarin voice.
+/// Speaks one lesson reading or word at a time with a Mandarin voice.
 final class ReadingSpeech {
     private let synthesizer: any SpeechSynthesizing
     private let voice: (String) -> AVSpeechSynthesisVoice?
@@ -22,13 +22,19 @@ final class ReadingSpeech {
         self.voice = voice
     }
 
-    /// Stops any current utterance, then speaks the reading's override or the character.
-    /// Returns false, speaking nothing, when no zh-CN voice is installed.
+    /// Speaks the reading's override or the character, as `play(_:)` does.
     @discardableResult
     func play(_ reading: Lesson.Reading, of character: String) -> Bool {
+        play(reading.audioOverride ?? character)
+    }
+
+    /// Stops any current utterance, then speaks `text`.
+    /// Returns false, speaking nothing, when no zh-CN voice is installed.
+    @discardableResult
+    func play(_ text: String) -> Bool {
         guard let voice = voice("zh-CN") else { return false }
         synthesizer.stopSpeaking(at: .immediate)
-        let utterance = AVSpeechUtterance(string: reading.audioOverride ?? character)
+        let utterance = AVSpeechUtterance(string: text)
         utterance.voice = voice
         utterance.rate = 0.42
         synthesizer.speak(utterance)

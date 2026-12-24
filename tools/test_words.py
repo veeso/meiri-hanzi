@@ -1,8 +1,11 @@
 # SPDX-License-Identifier: MPL-2.0
 
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 import io
+from pathlib import Path
+import tempfile
 import unittest
+from unittest import mock
 
 from tools import words
 
@@ -73,6 +76,36 @@ class WordTests(unittest.TestCase):
                      'Ménkǒu yǒu yī liàng chūzūchē̄.', 'Ménkǒu yǒu yī liàng chū#zūchē.'):
             with self.subTest(pinyin=text):
                 self.assertTrue(check({**taxi, 'sentence': {**taxi['sentence'], 'pinyin': text}}))
+
+    def test_widget_projection_and_frozen_order(self):
+        rows = words.everyday._read_json(words.DATA / 'catalog.json')
+        summaries, orders = words.resources(rows)
+        self.assertEqual(summaries, [{k: v for k, v in row.items()
+                                      if k != 'sentence'} for row in rows])
+        self.assertEqual(orders['hsk1'][0]['order'][:2], ['汉字', '好吃'])
+        self.assertEqual(orders['everyday'][0]['order'][:2], ['吭声', '扰攘'])
+        self.assertEqual(words.resources(list(reversed(rows))), (summaries, orders))
+        for key, versions in orders.items():
+            expected = [r['chinese'] for r in rows
+                        if ('hsk' + r['hsk'] if r['hsk'] else 'everyday') == key]
+            self.assertEqual(versions[0]['start'], '2026-01-01')
+            self.assertCountEqual(versions[0]['order'], expected)
+
+    def test_bundle_keeps_started_orders_and_check_rejects_stale_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            orders = Path(directory) / 'orders.json'
+            summaries = Path(directory) / 'summaries.json'
+            with mock.patch.multiple(words, ORDERS=orders, SUMMARIES=summaries), \
+                    redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                self.assertEqual(words.main(['check']), 1)
+                self.assertEqual(words.main(['bundle']), 0)
+                self.assertEqual(words.main(['check']), 0)
+                shipped = words.everyday._read_json(orders)
+                shipped['hsk1'][0]['order'].reverse()
+                words.everyday._write_json(orders, shipped)
+                self.assertEqual(words.main(['check']), 1)
+                self.assertEqual(words.main(['bundle']), 1)
+                self.assertEqual(words.everyday._read_json(orders), shipped)
 
     def test_neutral_tones_can_be_unmarked(self):
         row = dict(chinese='着呢', pinyin='zhene', english='still; emphatic particle',

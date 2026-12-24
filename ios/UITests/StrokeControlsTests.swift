@@ -158,6 +158,7 @@ final class StrokeControlsTests: XCTestCase {
     @MainActor
     private func launchLesson(fromHistory: Bool, speed: String? = "slow", autoplay: Bool? = false, lessonDate: DateComponents? = nil, appearance: String? = nil, clockStep: Double? = nil, reduceMotion: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
+        app.launchEnvironment["UITEST_HANZI_ONLY"] = "1"
         // Date headings follow the simulator's region unless the test pins it.
         app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         if let speed { app.launchArguments += ["-strokeSpeed", speed] }

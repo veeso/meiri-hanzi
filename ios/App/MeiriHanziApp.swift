@@ -23,6 +23,7 @@ struct MeiriHanziApp: App {
             }
             if ProcessInfo.processInfo.environment["UITEST_SETTINGS"] == "clear" {
                 Schedule.preferences.removeObject(forKey: Schedule.collectionKey)
+                Schedule.preferences.removeObject(forKey: Schedule.includeWordsInDailyLessonsKey)
                 let keys = [Appearance.key, StrokePlayback.speedKey, StrokePlayback.autoPlayKey, Reminders.key, SavedCharacters.key]
                 for key in keys {
                     defaults.removeObject(forKey: key)
@@ -42,7 +43,11 @@ struct MeiriHanziApp: App {
 struct HomeView: View {
     @Environment(\.scenePhase) private var phase
     @AppStorage(Schedule.collectionKey, store: Schedule.preferences) private var collection = Schedule.defaultCollection
-    @State private var days = Self.schedule.recent(at: Self.lessonTime, collections: Self.schedule.savedSelection)
+    @State private var includeWords = Schedule.savedIncludeWords
+    @State private var days = Self.schedule.recent(at: Self.lessonTime, collections: Self.schedule.savedSelection,
+                                                   includeWords: Self.scheduled(Schedule.savedIncludeWords))
+    /// Counts widget and reminder opens, which rebuild the stacks to drop pushed word lessons.
+    @State private var opens = 0
     private enum AppTab: Hashable {
         case today, saved, history, search
     }
@@ -77,13 +82,23 @@ struct HomeView: View {
         #endif
     }
 
+    /// Whether the schedule mixes in words. UI tests of fixed characters leave them out.
+    private static func scheduled(_ includeWords: Bool) -> Bool {
+        #if DEBUG
+            if ProcessInfo.processInfo.environment["UITEST_HANZI_ONLY"] == "1" { return false }
+        #endif
+        return includeWords
+    }
+
     private static let schedule: Schedule = {
         #if DEBUG
             // Let UI tests show lessons with words and sentences before the catalog has any.
             if let value = ProcessInfo.processInfo.environment["UITEST_LESSONS"],
                let lessons = try? JSONDecoder().decode([Lesson].self, from: Data(value.utf8))
             {
-                return Schedule(lessons: lessons + Schedule.shared.lessons, collections: Schedule.shared.collections)
+                let shared = Schedule.shared
+                return Schedule(lessons: lessons + shared.lessons, collections: shared.collections,
+                                words: shared.words, wordOrders: shared.wordOrders)
             }
         #endif
         return .shared
@@ -103,14 +118,14 @@ struct HomeView: View {
         TabView(selection: $tab) {
             NavigationStack {
                 if let today = days.first {
-                    LessonView(day: today)
-                        // A new collection can show another character on the same date.
-                        .id("\(today.date.timeIntervalSince1970)-\(today.lesson.character)")
+                    DailyLessonView(day: today)
+                        // A new collection can show another lesson on the same date.
+                        .id("\(today.date.timeIntervalSince1970)-\(today.spelling)")
                         .navigationTitle("Meiri Hanzi")
                         .navigationBarTitleDisplayMode(.inline)
                         .toolbar {
                             ToolbarItem(placement: .topBarTrailing) {
-                                BookmarkButton(character: today.lesson.character)
+                                BookmarkButton(spelling: today.spelling)
                             }
                             if #available(iOS 26, *) {
                                 ToolbarSpacer(.fixed, placement: .topBarTrailing)
@@ -121,11 +136,13 @@ struct HomeView: View {
                         }
                 }
             }
+            .id(opens)
             .tabItem { Label("Today", systemImage: "sun.max") }
             .tag(AppTab.today)
             NavigationStack(path: $savedPath) {
                 SavedView(schedule: Self.schedule)
             }
+            .id(opens)
             .tabItem { Label("Saved", systemImage: "bookmark") }
             .tag(AppTab.saved)
             NavigationStack(path: $historyPath) {
@@ -138,11 +155,13 @@ struct HomeView: View {
                     HistoryPager(days: days, selection: $historyDate)
                 }
             }
+            .id(opens)
             .tabItem { Label("History", systemImage: "calendar") }
             .tag(AppTab.history)
             NavigationStack(path: $searchPath) {
                 SearchView(schedule: Self.schedule, query: $searchQuery, path: $searchPath)
             }
+            .id(opens)
             .tabItem { Label("Search", systemImage: "magnifyingglass") }
             .tag(AppTab.search)
         }
@@ -153,11 +172,17 @@ struct HomeView: View {
             rescheduleReminders(askFirst: Self.asksAboutReminders)
         }
         .onChange(of: appearance) { applyAppearance() }
-        .sheet(isPresented: $showingSettings) { SettingsView(collection: $collection) }
+        .sheet(isPresented: $showingSettings) { SettingsView(collection: $collection, includeWords: $includeWords) }
         .onChange(of: historyPath) {
             if historyPath.isEmpty { historyDate = nil }
         }
         .onChange(of: collection) {
+            refresh()
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+        .onChange(of: includeWords) {
+            // The widgets read the saved value, so save it before reloading them.
+            Schedule.preferences.set(includeWords, forKey: Schedule.includeWordsInDailyLessonsKey)
             refresh()
             WidgetCenter.shared.reloadAllTimelines()
         }
@@ -184,16 +209,18 @@ struct HomeView: View {
         savedPath = []
         searchPath = []
         searchQuery = ""
+        opens += 1
         tab = .today
         refresh()
     }
 
     /// Replacing the pending reminders cancels today's, so any activation counts as a visit.
     private func rescheduleReminders(askFirst: Bool = false) {
-        let selection = Self.schedule.selection(saved: collection)
         Task {
             if askFirst { await Reminders.askOnFirstLaunch() }
-            await Reminders.reschedule(at: Self.lessonTime, collections: selection, schedule: Self.schedule)
+            // Read the choices after the permission prompt, which can stay up while they change.
+            await Reminders.reschedule(at: Self.lessonTime, collections: Self.schedule.selection(saved: collection),
+                                       includeWords: Self.scheduled(includeWords), schedule: Self.schedule)
         }
     }
 
@@ -206,7 +233,8 @@ struct HomeView: View {
     }
 
     private func refresh() {
-        days = Self.schedule.recent(at: Self.lessonTime, collections: Self.schedule.selection(saved: collection))
+        days = Self.schedule.recent(at: Self.lessonTime, collections: Self.schedule.selection(saved: collection),
+                                    includeWords: Self.scheduled(includeWords))
         if let selected = historyDate, !days.contains(where: { $0.date == selected }) {
             historyPath = []
             historyDate = nil

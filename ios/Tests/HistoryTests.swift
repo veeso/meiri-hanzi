@@ -10,7 +10,7 @@ struct HistoryTests {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = shanghai
         let now = try #require(calendar.date(from: DateComponents(year: 2027, month: 3, day: 14, hour: 12)))
-        let days = Schedule.shared.recent(at: now, zone: shanghai)
+        let days = Schedule.shared.recent(at: now, includeWords: false, zone: shanghai)
         let months = History.months(days, calendar: calendar)
         #expect(months.map(\.days.count) == [14, 16])
         let march = try #require(calendar.date(from: DateComponents(year: 2027, month: 3, day: 1)))
@@ -22,7 +22,7 @@ struct HistoryTests {
     @Test func adjacentStopsAtBothEnds() throws {
         let utc = try #require(TimeZone(identifier: "UTC"))
         let now = try Date("2027-03-14T12:00:00Z", strategy: .iso8601)
-        let days = Schedule.shared.recent(at: now, zone: utc)
+        let days = Schedule.shared.recent(at: now, includeWords: false, zone: utc)
         let date = days.map(\.date)
         #expect(History.adjacent(to: date[1], newer: true, in: days) == date[0])
         #expect(History.adjacent(to: date[1], newer: false, in: days) == date[2])

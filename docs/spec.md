@@ -20,14 +20,17 @@ iPhone and iPad build includes up to two English meanings per reading,
 alternative readings where applicable, directional stroke
 playback, a History grid, a rectangular Lock Screen widget and a small Home
 Screen widget. Today, History, Saved and Search share the lesson view.
-Learners bookmark characters to reopen them from [Saved](#saved) and look up
-any bundled character in [Search](#search).
+Learners bookmark characters and words to reopen them from [Saved](#saved) and
+look up any bundled character in [Search](#search).
 Each lesson also bundles an example sentence and, unless a gap is recorded,
 one to three common words. The lesson screen shows them from [#12][12].
 The site pairs an interactive sample with app screenshots and both
 widgets. Its support link opens the contact page, `support.html`.
 Settings and the App Store listing use `privacy.html` for the app and
 widgets. `website-privacy.html` covers the site and interactive demo.
+
+**Include words in daily lessons**, on by default, mixes
+[daily words](#daily-words) into Today, History, the widgets and the reminder.
 
 The sections below describe the approved release. Track progress in the
 [GitHub issues][issues]. A linked issue describes work to verify or complete.
@@ -137,10 +140,10 @@ belongs to one recorded batch.
 
 Editorial corrections can update wording without changing the schedule.
 
-The [standalone word catalog](words.md) prepares future offline word lessons
-and search. It assigns HSK levels from the November 2025 vocabulary list
-by whole word. It does not change the bundled Hanzi lessons, their strokes
-or their daily order.
+The [word catalog](words.md) supplies the offline [word lessons](#word-lessons).
+It assigns HSK levels from the November 2025 vocabulary list by whole word.
+It does not change the bundled Hanzi lessons, their strokes or the Hanzi
+order.
 
 ## Daily selection
 
@@ -203,6 +206,26 @@ app, so only `just schedule check` enforces them, for each shipped order.
 The tests check that every one of the 255 possible selections shows each
 character once per cycle without neighbors that share a toneless syllable.
 
+### Daily words
+
+**Include words in daily lessons** is on unless the App Group holds a Boolean
+`false` under `includeWordsInDailyLessons`. A missing or invalid value
+includes words. Off gives exactly the Hanzi order above.
+
+`python3 -m tools.words bundle` writes `ios/Shared/word-orders.json`, each
+collection's dated word order, and `ios/Widget/word-summaries.json`, the
+catalog without sentences for the widget. The first version starts on January
+1, 2026 and sorts words by the SHA-256 of their spelling. The command never
+changes a version that has started, and `python3 -m tools.words check` fails
+when either file is stale. A change in membership or order needs a new version
+with a future start date, which the command does not write yet.
+
+With words on, the word orders of the selected collections interleave in
+proportion to their sizes, ties following menu order. That word stream then
+interleaves with the Hanzi order in the same way, Hanzi first on ties. Words
+have no sound rule. Each Hanzi and word appears once per cycle, counted from
+the latest start among the picked Hanzi and word versions.
+
 Switching collections intentionally recalculates Today and all 30 dates
 immediately. Returning to the original selection restores its assignments.
 Test switching, relaunch, cycle boundaries, dates before the epoch,
@@ -257,10 +280,26 @@ xuésheng  student
 xuéxiào  school
 ```
 
+Each word with an entry in the word catalog opens its
+[word lesson](#word-lessons), whether or not daily words are on. Other words
+stay as text.
+
+### Word lessons
+
+A word lesson shows the whole word, its collection or HSK level, pinyin,
+English meaning and an example sentence with pinyin and translation. Its
+characters sit side by side under the word. Tap one or swipe its card to select
+it while the word stays on screen, then tap the card to open the full Hanzi
+lesson. Swiping the card never turns a History page. In landscape the word and
+characters take the left half and the details the right. Word lessons speak the
+whole word and can be [saved](#saved), and have no writing practice. Opening a
+word from a lesson works offline and never changes Today.
+
 ### Pronunciation
 
 Use iOS text to speech with a Mandarin zh-CN voice. Each reading gets a
-separate play control. Compare the sound with its pinyin on iPhone.
+separate play control, and each word lesson has one that speaks the whole
+word as written. Compare the sound with its pinyin on iPhone.
 For a misread or alternative reading, store a same-sounding character in
 `audioOverride` and verify it by ear on iPhone. The app bundles no
 recordings. Stop any previous utterance first. Explain
@@ -299,13 +338,13 @@ choice are not saved.
 
 ## History
 
-Show a five-column grid at normal text sizes, newest first, grouped under
-month and year headings. Each cell shows the Hanzi and day of month.
-Hide pinyin and glosses until the learner opens the lesson. Highlight today
-in red with an additional accessible marker. Adapt the grid for larger text.
-Each cell is a calendar page: the abbreviated weekday in a band, the Hanzi
-and the day of month below. Today's band reads Today. Use three columns at
-accessibility text sizes.
+Show a five-column grid at normal text sizes, newest first, grouped under month
+and year headings. Each cell shows the Hanzi or word and day of month. Hide pinyin and
+glosses until the learner opens the lesson. Highlight today in red with an
+additional accessible marker. Adapt the grid for larger text. Each cell is a
+calendar page: the abbreviated weekday in a band, the Hanzi or word and the day
+of month below. Today's band reads Today. Use three columns at accessibility
+text sizes.
 
 Tapping a cell opens the shared lesson. Swipe between adjacent dates
 within the 30-day window, including across month boundaries. Stop at
@@ -317,22 +356,24 @@ on each change. Keep back navigation and accessible controls available.
 
 ## Saved
 
-A bookmark button in the navigation bar saves or removes the character of
-the lesson on screen. It sits left of the Settings gear on Today and left of
+A bookmark button in the navigation bar saves or removes the character or word
+of the lesson on screen. It sits left of the Settings gear on Today and left of
 the day arrows in History, where it follows the visible day. Lessons opened
-from Saved and Search show it on its own. A tap gives one
-light haptic and changes nothing else on screen.
+from Saved, Search and Common words show it on its own. A tap gives one light
+haptic and changes nothing else on screen.
 
-Saved lists each bookmarked character once, newest first, with its primary
-reading and meanings. Tapping a row opens the full lesson without a date or
-collection name. Removing a bookmark there updates the list and leaves the
-lesson open. Saving the character again moves it to the top. An empty list
-explains how to add a character.
+Saved lists each bookmarked character and word once, in one list, newest first.
+A character shows its primary reading and meanings, a word its pinyin and
+meaning. Tapping a row opens the full lesson without a date. A character lesson
+names no collection, and a word lesson still shows its collection or HSK level.
+Removing a bookmark there updates the list and leaves the lesson open. Saving
+it again moves it to the top. An empty list explains how to add a lesson.
 
-The app stores only the characters, comma-separated in its standard
-defaults, and looks each one up in the bundled catalog. Bookmarks survive
-relaunches, collection changes and the 30-day window, and never change Today,
-History or the widgets. Characters without a lesson and repeats are ignored.
+The app stores only the spellings, comma-separated in its standard defaults,
+and looks each one up in the bundled catalogs. Bookmarks survive relaunches,
+collection and daily words changes and the 30-day window, and never change
+Today, History or the widgets. Spellings without a lesson and repeats are
+ignored.
 
 ## Search
 
@@ -378,17 +419,17 @@ The first launch shows the iOS notification prompt once, with no screen of
 our own before it. Allowing it turns the reminder on. Refusing leaves it
 off, and Settings can turn it on later.
 
-At 18:00 local time, send one local notification with the day's Hanzi
-to learners who turned on the reminder and have not opened the app that
-day. Its title reads "想 is today's Hanzi". Its body gives the primary
-pinyin and meanings and the first common word, as in "xiǎng, ‘think;
-want to’. You'll see it in 想要, to want." A lesson without common
-words reads "It's read xiǎng and means ‘think; want to’." A reminder is
-scheduled for every day by default, and opening the app in any way,
-including from a widget or a reminder, cancels that day's. The app keeps
-one dated reminder for each of the next 30 days, starting tomorrow, and
-replaces them on every activation, collection change and significant
-time change.
+At 18:00 local time, send one local notification with the day's Hanzi to
+learners who turned on the reminder and have not opened the app that day. Its
+title reads "想 is today's Hanzi". Its body gives the primary pinyin and
+meanings and the first common word, as in "xiǎng, ‘think; want to’. You'll see
+it in 想要, to want." A lesson without common words reads "It's read xiǎng and
+means ‘think; want to’." On a word's day the title reads "学生 is today's word"
+and the body "xuéshēng, ‘student’." A reminder is scheduled for every day by
+default, and opening the app in any way, including from a widget or a reminder,
+cancels that day's. The app keeps one dated reminder for each of the next 30
+days, starting tomorrow, and replaces them on every activation, collection
+change, daily words change and significant time change.
 
 The app stores no visit record. Reminders follow the device's time zone
 and stop after 30 days without opening the app. Tapping a reminder opens
@@ -402,6 +443,9 @@ Open a sheet from the top right of Today. Settings is not a tab.
   and a combined HSK 7–9, labeled without "3.0" as learners know them.
   Learners select one or more in any mix, and the last selected collection
   cannot be deselected.
+- **Include words in daily lessons** sits below the collections, defaults to
+  on and applies to all of them. Changing it keeps the selection, refreshes
+  Today, History and the pending reminders and reloads both widgets.
 - Stroke speed defaults to Normal. Automatic playback defaults to off.
 - Appearance defaults to System and also offers Light and Dark. It applies
   to the open Settings sheet at once.
@@ -423,14 +467,16 @@ launches.
 ## Widgets
 
 - `ios/Widget/DailyWidget.swift` currently supports the rectangular
-  accessory below the clock. Stack the bold character, regular primary
+  accessory below the clock. Stack the bold character or word, regular
   pinyin and secondary English meanings. Respect the system tint.
   Check the longest text against light and dark wallpapers.
 - The small Home Screen widget shows the same information on rice paper with
   the 每日汉字 seal, in light and dark. It draws the character from
   `ios/Widget/glyphs.txt`, Kaiti outlines without medians written by
-  `just strokes`, and falls back to text when an outline is missing. Tinted
+  `just strokes`, and falls back to text when an outline is missing. A word is
+  set in text and shrinks to fit beside the seal. Tinted
   and clear Home Screens drop the paper and tint the seal. Both families use the shared selection and calendar logic in `ios/Shared`.
+- Both widgets follow the daily words switch.
 - Supply today and seven future local midnights. Request a new timeline at
   the end. WidgetKit controls the actual refresh time.
 - Both widgets open `meirihanzi://today`. Dismiss sheets, reset History,
@@ -447,7 +493,9 @@ Check VoiceOver reading order, Mandarin character pronunciation, dates,
 current stroke announcements, contrast and large text on small iPhones.
 Check that VoiceOver reads each common word, its pinyin and its meaning
 together before moving to the next word. A Search match reads as one element
-with its character, then each matching reading and its meanings. Cover
+with its character, then each matching reading and its meanings. A word
+lesson's character buttons announce their position and selection, and its card
+reads the character, pinyin and meaning. Cover
 Settings, every lesson route and both widgets. Keep controls reachable and offer
 a way to move between dates without swiping.
 Respect Reduce Motion and avoid relying on color alone.

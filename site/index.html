@@ -9,7 +9,7 @@ SPDX-License-Identifier: MPL-2.0
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="apple-itunes-app" content="app-id=6850231375">
   <title>Meiri Hanzi 每日汉字 | Learn one Chinese character a day</title>
-  <meta name="description" content="Learn one simplified Chinese character a day on iPhone and iPad. Hear Mandarin readings, follow stroke order and see each Hanzi in words and sentences.">
+  <meta name="description" content="Learn a simplified Chinese character or word a day on iPhone and iPad. Hear Mandarin readings, follow stroke order and explore each Hanzi in words.">
   <link rel="canonical" href="https://meiri-hanzi.veeso.dev/">
   <link rel="icon" href="assets/favicon.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -34,12 +34,12 @@ SPDX-License-Identifier: MPL-2.0
       "downloadUrl": "https://apps.apple.com/app/id6850231375",
       "image": "https://meiri-hanzi.veeso.dev/assets/preview.jpg",
       "logo": "https://meiri-hanzi.veeso.dev/assets/logo.png",
-      "description": "Learn one simplified Chinese character a day with Mandarin audio, pinyin, English meanings, stroke order, common words and example sentences.",
+      "description": "Learn a simplified Chinese character or word a day with Mandarin audio, pinyin, English meanings, stroke order, word lessons and example sentences.",
       "operatingSystem": "iOS 17 or later, iPadOS 17 or later",
       "applicationCategory": "EducationalApplication",
       "applicationSubCategory": "Language Learning",
       "author": {"@type": "Person", "name": "Christian Visintin", "url": "https://veeso.dev", "email": "info@veeso.dev"},
-      "featureList": ["Home Screen and Lock Screen widgets", "3,000 Everyday Chinese characters", "HSK levels 1–9", "30 days of review", "Optional daily reminder"],
+      "featureList": ["Home Screen and Lock Screen widgets", "3,000 Everyday Chinese characters", "Word lessons", "HSK levels 1–9", "30 days of review", "Optional daily reminder"],
       "screenshot": [
         "https://meiri-hanzi.veeso.dev/assets/lesson.webp",
         "https://meiri-hanzi.veeso.dev/assets/strokes.webp",
@@ -72,7 +72,7 @@ SPDX-License-Identifier: MPL-2.0
         <div class="intro">
           <p class="eyebrow"><span></span> Daily Chinese for iPhone and iPad</p>
           <h1>One Hanzi.<br><em>Every day.</em></h1>
-          <p class="lead">Learn one Chinese character a day, right from your Lock Screen. Hear it in Mandarin and follow each stroke.</p>
+          <p class="lead">Learn one Chinese character or word a day, right from your Lock Screen. Hear it in Mandarin and follow the strokes of each Hanzi.</p>
           <div class="flex items-center gap-6 flex-wrap">
             <button type="button" class="primary" id="try"><svg aria-hidden="true"><use href="#play"/></svg> Try stroke order</button>
             <a class="explore" href="#features">Explore features <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -119,6 +119,7 @@ SPDX-License-Identifier: MPL-2.0
         <div>
           <h2>One character, two readings</h2>
           <p>In <span lang="zh-Hans">旅行</span> (to travel), <span lang="zh-Hans">行</span> sounds like <em>xíng</em>. In <span lang="zh-Hans">银行</span> (bank), it’s <em>háng</em>. Listen to both readings and see the character in a sentence.</p>
+          <p>Tap a common word such as <span lang="zh-Hans">学生</span> (student) to open its own lesson, then step between <span lang="zh-Hans">学</span> and <span lang="zh-Hans">生</span> and open either one.</p>
           <p>Tap the Home Screen or Lock Screen widget to open today’s lesson.</p>
           <div class="widgets">
             <img src="assets/home-widget.webp" width="340" height="340" loading="lazy" alt="Home Screen widget showing 行, xíng, go or okay">
@@ -134,21 +135,21 @@ SPDX-License-Identifier: MPL-2.0
         </figure>
         <figure>
           <a href="assets/history.webp"><img src="assets/history.webp" width="660" height="1434" loading="lazy" alt="Enlarge the History calendar with a character for each day"></a>
-          <figcaption><h2>30 days of review</h2><p>Missed a day? Tap a date in History, then swipe between lessons.</p></figcaption>
+          <figcaption><h2>30 days of review</h2><p>Missed a day? Tap a date in History, then swipe between characters and words.</p></figcaption>
         </figure>
         <figure>
           <a href="assets/collections.webp"><img src="assets/collections.webp" width="660" height="1434" loading="lazy" alt="Enlarge Settings with Everyday Chinese and seven HSK collections"></a>
-          <figcaption><h2>Choose your characters</h2><p>Start with 3,000 everyday characters or mix in the HSK levels you’re studying, from 1 through 9.</p></figcaption>
+          <figcaption><h2>Choose your lessons</h2><p>Start with everyday Chinese or mix in the HSK levels you’re studying, from 1 through 9. Whole words are included by default. Turn them off to study characters only.</p></figcaption>
         </figure>
       </div>
     </section>
     <section class="wrap faq" id="faq">
       <h2>Questions</h2>
       <div>
-        <details><summary>What does Meiri Hanzi mean?</summary><p><span lang="zh-Hans">每日汉字</span> (měirì hànzì) means “daily Chinese characters.” Each day brings one character from a selection of 3,000 common simplified Hanzi.</p></details>
+        <details><summary>What does Meiri Hanzi mean?</summary><p><span lang="zh-Hans">每日汉字</span> (měirì hànzì) means “daily Chinese characters.” Each day brings one character from a selection of 3,000 common simplified Hanzi, or a word made of them. Turn off words in Settings to study characters only.</p></details>
         <details><summary>How do I add the widgets?</summary><p>Once the app is installed, touch and hold your Lock Screen. Choose Customize, select Lock Screen, then tap the widget area below the clock. Select Meiri Hanzi and add the rectangular widget. For the Home Screen, touch and hold an empty area, tap Edit, then Add Widget, and choose Meiri Hanzi.</p></details>
-        <details><summary>When does the character change?</summary><p>The lesson changes at local midnight. People with the same collections and local date see the same character. Your device controls when the widgets refresh.</p></details>
-        <details><summary>Can I get a daily reminder?</summary><p>Yes. Allow notifications and turn on the reminder in Settings. At 6 PM local time, you’ll see the day’s character if you haven’t opened the app that day.</p></details>
+        <details><summary>When does the lesson change?</summary><p>The lesson changes at local midnight. People with the same collections, word setting and local date see the same lesson. Your device controls when the widgets refresh.</p></details>
+        <details><summary>Can I get a daily reminder?</summary><p>Yes. Allow notifications and turn on the reminder in Settings. At 6 PM local time, you’ll see the day’s character or word if you haven’t opened the app that day.</p></details>
         <details><summary>Can I learn offline?</summary><p>Yes. The lessons and stroke diagrams are included in the app. Download a Mandarin voice on your device for offline pronunciation.</p></details>
         <details><summary>Is Meiri Hanzi free?</summary><p>Yes. All lessons and both widgets are free, with no ads or subscriptions. You’ll need iOS 17 or iPadOS 17 or later.</p></details>
         <div id="support">
