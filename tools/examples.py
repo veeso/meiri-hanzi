@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MPL-2.0
+
 """Prepare and check common words and example sentences (#10)."""
 from __future__ import annotations
 
@@ -56,7 +58,7 @@ CREDITS = (
 TERMS = (
     "Words: adapted from CC-CEDICT, shared under CC BY-SA 4.0 "
     "(https://creativecommons.org/licenses/by-sa/4.0/). Sentences: written for "
-    "Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, Elastic License 2.0."
+    "Meiri Hanzi, Copyright 2026 veeso.dev di Christian Visintin, CC BY-SA 4.0."
 )
 NOTICE = (
     "Batch records for the common words and example sentences of #10. "

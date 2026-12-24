@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MPL-2.0
+
 """Build the HSK 3.0 collections: levels, lessons and checks."""
 from __future__ import annotations
 

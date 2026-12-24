@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MPL-2.0
+
 ios_project := "ios/Meiri Hanzi.xcodeproj"
 ios_scheme := "Meiri Hanzi"
 ios_destination := env("IOS_DESTINATION", "platform=iOS Simulator,name=iPhone 17")

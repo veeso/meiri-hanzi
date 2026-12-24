@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+
 import XCTest
 
 final class SettingsTests: XCTestCase {
@@ -149,8 +151,14 @@ final class SettingsTests: XCTestCase {
         openSettings(in: app)
         reveal(app.buttons["Credits and licenses"], in: app)
         app.buttons["Credits and licenses"].tap()
+        XCTAssertTrue(app.navigationBars["Credits and licenses"].waitForExistence(timeout: 5))
+        let source = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Source code for version '")).firstMatch
+        XCTAssertTrue(source.exists)
         // Older iOS versions report links and offscreen rows as other element types.
-        for label in ["Make Me a Hanzi", "Share data and license", "CC-CEDICT", "Share words and license"] {
+        for label in [
+            "Mozilla Public License 2.0", "Unicode License v3", "ofou/hsk MIT license",
+            "Make Me a Hanzi", "Share data and license", "CC-CEDICT", "Share lessons and license",
+        ] {
             let element = app.descendants(matching: .any)[label].firstMatch
             reveal(element, in: app)
             XCTAssertTrue(element.exists, "\(label) is on the Credits and licenses page")

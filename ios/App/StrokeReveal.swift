@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+
 import SwiftUI
 
 /// Reveals each pen station's part of the outline with a flat front.

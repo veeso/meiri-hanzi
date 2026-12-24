@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MPL-2.0
+
 from contextlib import redirect_stdout
 import io
 import unittest

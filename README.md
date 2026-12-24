@@ -4,6 +4,7 @@
 
 [Meiri Hanzi](https://meiri-hanzi.veeso.dev/) is a free app for iPhone and
 iPad. Learn one simplified Chinese character per day, starting on the Lock Screen.
+Starting with 0.3.0, Meiri Hanzi is open source under the [MPL-2.0 license](LICENSE).
 
 [![Download on the App Store](site/assets/app_store.svg)][app-store]
 
@@ -145,9 +146,14 @@ selection, targets or release settings.
 
 ## License
 
-The application code is licensed under the [Elastic License 2.0](LICENSE).
-Bundled content such as the stroke outlines and the artwork keeps its own
-terms. [NOTICE.md](NOTICE.md) lists each source, its changes and its terms.
+The [Mozilla Public License 2.0](LICENSE) covers the app, widgets, tools and
+website code. Releases before 0.3.0 keep the terms in their release tags.
+See [Contributing](CONTRIBUTING.md) to submit changes or build a fork.
+
+Our original lesson text is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+and our documentation is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The name, artwork and HSK classifications are excluded. [Licenses and notices](NOTICE.md)
+explains the separate terms for these and other resources.
 
 [source]: https://github.com/skishore/makemeahanzi
 [apl]: ios/App/ARPHICPL.TXT

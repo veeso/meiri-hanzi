@@ -28,6 +28,7 @@
 		37A6DB8B1141E20205C4AEEA /* ScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F0357501EE042048890D60E /* ScheduleTests.swift */; };
 		3E437DEC0C174029EB700366 /* lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = CE86BF5F85EF06553B8735A9 /* lessons.json */; };
 		3E468E313B92AE4319478262 /* HistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77E5F1E7CAD0308E8AD38CB0 /* HistoryTests.swift */; };
+		4067EA3E041F65F59CEBFE22 /* LICENSE-Unicode.txt in Resources */ = {isa = PBXBuildFile; fileRef = F3F76CC3EC97E516C83C7CA0 /* LICENSE-Unicode.txt */; };
 		43328B1FF1F68FDFF5B3D092 /* glyphs.txt in Resources */ = {isa = PBXBuildFile; fileRef = 7EDE0FE7714BA29D1018C15B /* glyphs.txt */; };
 		4363CFA81F5849F692B73983 /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7B38F47A307CC4CB7CE34F3 /* Reminders.swift */; };
 		468B7179D681E8B11545C6E9 /* LessonRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769628FF229647C0DED774A2 /* LessonRow.swift */; };
@@ -67,6 +68,7 @@
 		CC1DA8D81FD73B27DE3D5CA7 /* SettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 867A328B3C15EAE706CAA1C1 /* SettingsTests.swift */; };
 		CE9991C47E6244A2C7BBD691 /* ReadingSpeech.swift in Sources */ = {isa = PBXBuildFile; fileRef = B875B0A9E5C056FCB1238417 /* ReadingSpeech.swift */; };
 		D5BF55070AB39F1C0B299E4A /* StrokePlaybackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A6BC4106F341B9E33747E4F /* StrokePlaybackTests.swift */; };
+		D699679A55EBA81A10B309A8 /* LICENSE-ofou-hsk.txt in Resources */ = {isa = PBXBuildFile; fileRef = F84348DE3DC9E4A5A9D6E523 /* LICENSE-ofou-hsk.txt */; };
 		DAE5562F90934826B3886DE6 /* lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = CE86BF5F85EF06553B8735A9 /* lessons.json */; };
 		E44446428060A361C2FD2C58 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61CADF7D4AD72346D7ED599 /* HistoryView.swift */; };
 		F13A6F982C55B3A413B633E9 /* HistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0BB8BC68CA3814D83AB348 /* HistoryTests.swift */; };
@@ -134,7 +136,7 @@
 		4F0357501EE042048890D60E /* ScheduleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleTests.swift; sourceTree = "<group>"; };
 		4F71ACCC705D2D41AFB2EA7F /* schedules.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = schedules.json; sourceTree = "<group>"; };
 		51030336C3D2F417E1589D68 /* CC-BY-SA-4.0.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "CC-BY-SA-4.0.txt"; sourceTree = "<group>"; };
-		5698E00A48B88F44FD2F46A6 /* MeiriHanziTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MeiriHanziTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5698E00A48B88F44FD2F46A6 /* MeiriHanziTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MeiriHanziTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		68AB93D4470B750510F07FEF /* SavedCharactersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedCharactersTests.swift; sourceTree = "<group>"; };
 		6921AADC97D37ABCF6F352D2 /* hsk-catalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "hsk-catalog.json"; sourceTree = "<group>"; };
 		769628FF229647C0DED774A2 /* LessonRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonRow.swift; sourceTree = "<group>"; };
@@ -151,18 +153,18 @@
 		A5B68997139570FF324DC367 /* strokes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = strokes.json; sourceTree = "<group>"; };
 		A61CADF7D4AD72346D7ED599 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		A6476B409329C8531A6915AF /* StrokeBookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokeBookTests.swift; sourceTree = "<group>"; };
-		A64CF150A6A70BD2A6E8A85F /* DailyWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DailyWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A64CF150A6A70BD2A6E8A85F /* DailyWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = DailyWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A76E28FBA7CDB5BC5AB9F0EF /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
 		A7B38F47A307CC4CB7CE34F3 /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
 		AA0BB8BC68CA3814D83AB348 /* HistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryTests.swift; sourceTree = "<group>"; };
 		AFC39C77C8D1E0B786BD99C5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		B2270D1341EFBE7C921C2D69 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B2270D1341EFBE7C921C2D69 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B500AD15A136D96E65ADE4BF /* MeiriHanzi.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MeiriHanzi.entitlements; sourceTree = "<group>"; };
 		B5C8F133DF8BC9794BE3803F /* MeiriHanziApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeiriHanziApp.swift; sourceTree = "<group>"; };
 		B875B0A9E5C056FCB1238417 /* ReadingSpeech.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingSpeech.swift; sourceTree = "<group>"; };
-		B92443C35372A9FA0672D4BC /* ARPHICPL.TXT */ = {isa = PBXFileReference; lastKnownFileType = text; path = ARPHICPL.TXT; sourceTree = "<group>"; };
+		B92443C35372A9FA0672D4BC /* ARPHICPL.TXT */ = {isa = PBXFileReference; path = ARPHICPL.TXT; sourceTree = "<group>"; };
 		BF190EBCA2DB3A756B73A5FA /* SavedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedView.swift; sourceTree = "<group>"; };
-		C0F59BDBF5DDE2A9DD7734B5 /* MeiriHanziUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MeiriHanziUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0F59BDBF5DDE2A9DD7734B5 /* MeiriHanziUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MeiriHanziUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C20E3F4DADD3C98D91DAEA3E /* levels.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = levels.json; sourceTree = "<group>"; };
 		C5CBDB13D4451E16C1055FB1 /* HanziField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HanziField.swift; sourceTree = "<group>"; };
 		CA0B5A561E01E5E8016C8BEE /* StrokeBook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokeBook.swift; sourceTree = "<group>"; };
@@ -171,7 +173,7 @@
 		D20FE01E41857ED50E4E4914 /* HanziSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HanziSearch.swift; sourceTree = "<group>"; };
 		D47685CF1A8FDD9EEB9B517D /* LessonCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonCheck.swift; sourceTree = "<group>"; };
 		D48C5C410925BCC9EF253873 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		DE7E26E807007522C3303CBD /* Meiri Hanzi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Meiri Hanzi.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		DE7E26E807007522C3303CBD /* Meiri Hanzi.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "Meiri Hanzi.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		E258C644C42E36DB0CB52769 /* DailyWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DailyWidget.entitlements; sourceTree = "<group>"; };
 		E2C760348BF51C402609A847 /* BookmarkButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookmarkButton.swift; sourceTree = "<group>"; };
 		E2F3737A545B66A699A45B8A /* ReadingSpeechTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingSpeechTests.swift; sourceTree = "<group>"; };
@@ -179,8 +181,10 @@
 		E5545BE4892CBE8F166F1395 /* WritingPractice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WritingPractice.swift; sourceTree = "<group>"; };
 		EAE20BC7E9A430B77B73459D /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
 		EC0776A797BF92980BCE1BF1 /* StrokeReveal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokeReveal.swift; sourceTree = "<group>"; };
-		EE5502A636BE5E8F22B07224 /* ARPHICPL.TXT */ = {isa = PBXFileReference; lastKnownFileType = text; path = ARPHICPL.TXT; sourceTree = "<group>"; };
+		EE5502A636BE5E8F22B07224 /* ARPHICPL.TXT */ = {isa = PBXFileReference; path = ARPHICPL.TXT; sourceTree = "<group>"; };
+		F3F76CC3EC97E516C83C7CA0 /* LICENSE-Unicode.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LICENSE-Unicode.txt"; sourceTree = "<group>"; };
 		F6EEF317082396DF36399B00 /* HanziSearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HanziSearchTests.swift; sourceTree = "<group>"; };
+		F84348DE3DC9E4A5A9D6E523 /* LICENSE-ofou-hsk.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LICENSE-ofou-hsk.txt"; sourceTree = "<group>"; };
 		F97900B89155C9434563FED8 /* batches.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = batches.json; sourceTree = "<group>"; };
 		FBF229433383CC5E93D1FEF2 /* StrokeControlsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokeControlsTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -247,6 +251,7 @@
 			children = (
 				6921AADC97D37ABCF6F352D2 /* hsk-catalog.json */,
 				C20E3F4DADD3C98D91DAEA3E /* levels.json */,
+				F84348DE3DC9E4A5A9D6E523 /* LICENSE-ofou-hsk.txt */,
 			);
 			path = hsk;
 			sourceTree = "<group>";
@@ -291,6 +296,7 @@
 			children = (
 				0F4A8086AB852D52B45CE162 /* catalog.json */,
 				012A13871AE8142E1DD88900 /* curation.json */,
+				F3F76CC3EC97E516C83C7CA0 /* LICENSE-Unicode.txt */,
 			);
 			path = everyday;
 			sourceTree = "<group>";
@@ -436,8 +442,14 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 2730;
 				TargetAttributes = {
+					2B53EDAB332B63298C672E4F = {
+						DevelopmentTeam = 6855WL4M5H;
+					};
 					CD2AC0D5B6BC369EEF066349 = {
 						TestTargetID = 2B53EDAB332B63298C672E4F;
+					};
+					FB2918504898A19C14B8CF81 = {
+						DevelopmentTeam = 6855WL4M5H;
 					};
 				};
 			};
@@ -492,6 +504,8 @@
 				6F8C416CE9F0BBE328022513 /* ARPHICPL.TXT in Resources */,
 				C69296F99AEBEDE9479CCDB6 /* Assets.xcassets in Resources */,
 				6293B728E172423492CC0F4D /* CC-BY-SA-4.0.txt in Resources */,
+				4067EA3E041F65F59CEBFE22 /* LICENSE-Unicode.txt in Resources */,
+				D699679A55EBA81A10B309A8 /* LICENSE-ofou-hsk.txt in Resources */,
 				52CF1A83ADB45DC04475DDCA /* PrivacyInfo.xcprivacy in Resources */,
 				3E437DEC0C174029EB700366 /* lessons.json in Resources */,
 				3575792000C7106EF19D7F29 /* schedules.json in Resources */,
@@ -633,7 +647,6 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = Widget/DailyWidget.entitlements;
-				CURRENT_PROJECT_VERSION = 20;
 				DEVELOPMENT_TEAM = 6855WL4M5H;
 				INFOPLIST_FILE = Widget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -641,7 +654,6 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.veeso.meirihanzi.widget;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -654,7 +666,6 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = Widget/DailyWidget.entitlements;
-				CURRENT_PROJECT_VERSION = 20;
 				DEVELOPMENT_TEAM = 6855WL4M5H;
 				INFOPLIST_FILE = Widget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -662,7 +673,6 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.veeso.meirihanzi.widget;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -722,7 +732,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 30;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -736,7 +746,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.3.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -801,7 +811,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 30;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -821,7 +831,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.3.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -860,14 +870,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/MeiriHanzi.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 20;
 				DEVELOPMENT_TEAM = 6855WL4M5H;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.veeso.meirihanzi;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -880,14 +888,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/MeiriHanzi.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 20;
 				DEVELOPMENT_TEAM = 6855WL4M5H;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.veeso.meirihanzi;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";

@@ -454,11 +454,15 @@ Respect Reduce Motion and avoid relying on color alone.
 
 ## Licensing
 
-Application source is licensed under the [Elastic License 2.0][license].
+From 0.3.0, application source is open source under [MPL-2.0][license].
+Original lesson text uses [CC BY-SA 4.0][cc] and project documentation uses
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 External content keeps its own terms. [NOTICE.md][notice] records the
 source, modifications and reuse rights of every bundled item. Add HSK data,
 readings, examples, recordings and graphics there before bundling them.
-The app's **Credits and licenses** page in Settings and the website footer link to both files.
+Link to the license and notices from the website and **Credits and licenses**
+in Settings. Link the app to the matching source tag `v<marketing version>`.
+Bundle the Unicode and HSK mirror notices with the app.
 Follow the notice's App Store precautions for every release.
 
 The notice records the [CC-CEDICT][cedict] release, attribution and changes

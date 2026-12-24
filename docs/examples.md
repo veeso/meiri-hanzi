@@ -86,12 +86,9 @@ serves only the latest release, so the release is not archived here.
 
 ## Reuse terms
 
-- Words are adapted from CC-CEDICT and shared under [CC BY-SA 4.0][cc],
-  including the few written for Meiri Hanzi. They stay inside
-  `lessons.json`, and [NOTICE](../NOTICE.md) scopes the license to those
-  fields.
-- Sentences and translations are written for Meiri Hanzi, under the same
-  terms as the readings: Elastic License 2.0.
+- Words adapted from CC-CEDICT and original words, sentences and translations
+  are shared under [CC BY-SA 4.0][cc]. See [NOTICE](../NOTICE.md) for the
+  separate terms that apply to other resources.
 - The app bundles the unmodified CC BY-SA 4.0 text. **Settings**, then **Credits and licenses** offers the
   catalog and the license for export, and each release tag keeps the data
   downloadable.

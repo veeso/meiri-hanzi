@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+
 import Foundation
 @testable import Meiri_Hanzi
 import Testing
@@ -55,6 +57,8 @@ struct ScheduleTests {
         #expect(book.strokes(for: "想").count == 13)
         #expect(Bundle.main.url(forResource: "ARPHICPL", withExtension: "TXT") != nil)
         #expect(Bundle.main.url(forResource: "CC-BY-SA-4.0", withExtension: "txt") != nil)
+        #expect(Bundle.main.url(forResource: "LICENSE-Unicode", withExtension: "txt") != nil)
+        #expect(Bundle.main.url(forResource: "LICENSE-ofou-hsk", withExtension: "txt") != nil)
     }
 
     @Test func archiveAndRollover() throws {

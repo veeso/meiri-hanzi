@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+
 enum StrokeSpeed: String, CaseIterable {
     case slow, normal, fast
 
