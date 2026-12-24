@@ -280,6 +280,23 @@ current drawing position. Manual steps pause playback at a stroke boundary.
 Honor the selected speed on both routes. Reduce Motion takes precedence
 over automatic playback and uses discrete steps.
 
+**Practice writing**, a separate row below the playback controls, pauses
+playback and turns the same square into a writing surface. The controls
+below become the stroke count, a **Show guides** switch, **Restart** and
+**Done**. The learner draws one stroke at a time, and drawing in the square
+never scrolls or pages the lesson. On lift, the app compares the trace with
+the next stroke's median by start, end, direction, length, average distance
+and turns, offline. The limits allow for a fingertip. A trace that follows
+another stroke of the character clearly better is rejected. A match snaps to
+ink. A miss fades with a light haptic and the same stroke
+stays next. The last stroke shows a checkmark and a brief border pulse.
+Reduce Motion removes the fade and the pulse.
+
+Guides start on for each attempt and outline only the next stroke.
+Restart clears the strokes and keeps the guide choice. Done returns to the
+paused playback. Rotating keeps the written strokes. Attempts and the guide
+choice are not saved.
+
 ## History
 
 Show a five-column grid at normal text sizes, newest first, grouped under

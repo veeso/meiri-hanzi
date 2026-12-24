@@ -95,8 +95,69 @@ final class StrokeControlsTests: XCTestCase {
     }
 
     @MainActor
+    func testPracticePausesAndRestoresPlayback() {
+        let app = launchLesson(fromHistory: false, lessonDate: Self.directionalLesson, clockStep: 0.6)
+        let canvas = app.descendants(matching: .any)["strokeCanvas"].firstMatch
+        app.buttons["Replay stroke order"].tap()
+        app.buttons["strokeTestTick"].tap()
+        let held = canvas.screenshot().pngRepresentation
+        let entry = app.buttons["Practice writing"]
+        XCTAssertTrue(entry.waitForExistence(timeout: 3))
+        XCTAssertGreaterThanOrEqual(entry.frame.minY, app.buttons["Pause"].frame.maxY)
+        entry.tap()
+        let toggle = app.switches["Show guides"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 3))
+        XCTAssertEqual(toggle.value as? String, "1")
+        XCTAssertFalse(app.buttons["Pause"].exists)
+        XCTAssertGreaterThanOrEqual(app.buttons["Restart"].frame.minY, toggle.frame.maxY)
+        XCTAssertEqual(app.buttons["Restart"].frame.midY, app.buttons["Done"].frame.midY, accuracy: 2)
+        app.buttons["strokeTestTick"].tap()
+        app.buttons["Done"].tap()
+        XCTAssertTrue(app.buttons["Play stroke order"].waitForExistence(timeout: 3))
+        XCTAssertEqual(canvas.screenshot().pngRepresentation, held)
+    }
+
+    @MainActor
+    func testHistoryDrawingStaysOnPageAndGuidesPreserveInk() {
+        let app = launchLesson(fromHistory: true, lessonDate: Self.directionalLesson)
+        let grid = app.descendants(matching: .any)["strokeCanvas"].firstMatch
+        app.buttons["Practice writing"].tap()
+        let count = app.staticTexts["practiceCount"]
+        XCTAssertTrue(count.waitForExistence(timeout: 3))
+        let frame = grid.frame
+        func draw(_ x: CGFloat, _ y: CGFloat, _ u: CGFloat, _ v: CGFloat) {
+            let a = grid.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y))
+            let b = grid.coordinate(withNormalizedOffset: CGVector(dx: u, dy: v))
+            a.press(forDuration: 0, thenDragTo: b, withVelocity: .fast, thenHoldForDuration: 0)
+        }
+        draw(0.9, 0.5, 0.1, 0.5)
+        draw(0.5, 0.9, 0.5, 0.1)
+        XCTAssertTrue(app.staticTexts["Sunday, March 14"].exists)
+        XCTAssertEqual(grid.frame, frame)
+        XCTAssertEqual(grid.label, "行")
+        draw(0.35, 0.09, 0.16, 0.34)
+        XCTAssertEqual(count.label, "1 of 6 strokes written")
+        let guided = grid.screenshot().pngRepresentation
+        let toggle = app.switches["Show guides"]
+        toggle.tap()
+        XCTAssertNotEqual(grid.screenshot().pngRepresentation, guided)
+        XCTAssertEqual(count.label, "1 of 6 strokes written")
+        draw(0.35, 0.29, 0.08, 0.62)
+        XCTAssertEqual(count.label, "2 of 6 strokes written")
+        app.buttons["Restart"].tap()
+        XCTAssertEqual(count.label, "0 of 6 strokes written")
+        XCTAssertEqual(toggle.value as? String, "0")
+        app.buttons["Done"].tap()
+        app.swipeLeft()
+        XCTAssertTrue(app.staticTexts["Saturday, March 13"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["Practice writing"].exists)
+    }
+
+    @MainActor
     private func launchLesson(fromHistory: Bool, speed: String? = "slow", autoplay: Bool? = false, lessonDate: DateComponents? = nil, appearance: String? = nil, clockStep: Double? = nil, reduceMotion: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
+        // Date headings follow the simulator's region unless the test pins it.
+        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         if let speed { app.launchArguments += ["-strokeSpeed", speed] }
         if let autoplay { app.launchArguments += ["-strokeAutoPlay", autoplay ? "YES" : "NO"] }
         app.launchEnvironment["UITEST_APPEARANCE"] = appearance

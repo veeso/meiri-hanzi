@@ -17,6 +17,8 @@ iPad. Learn one simplified Chinese character per day, starting on the Lock Scree
   collections and name the one each character came from.
 - Tap to open Today, hear the Mandarin readings and follow each stroke.
   See the character in common words and an example sentence.
+- Practice writing traces the character in the same square, one stroke at a
+  time, with or without guides.
 - History keeps the last 30 calendar days available, including today.
 - Bookmark a character from a lesson to keep its lesson in Saved,
   even after the date leaves History or you change collections. Saved lists

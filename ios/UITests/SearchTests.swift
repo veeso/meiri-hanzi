@@ -141,6 +141,35 @@ final class SearchTests: XCTestCase {
     }
 
     @MainActor
+    func testOneStrokePracticeCompletesAndReturnsToSearchLesson() {
+        for reduced in [false, true] {
+            let app = launch()
+            app.terminate()
+            app.launchEnvironment["UITEST_REDUCE_MOTION"] = reduced ? "1" : "0"
+            app.launch()
+            app.tabBars.buttons["Search"].tap()
+            let field = app.textFields["hanziQuery"]
+            field.tap()
+            field.typeText("一")
+            app.buttons.matching(identifier: "searchLesson").firstMatch.tap()
+            let grid = app.descendants(matching: .any)["strokeCanvas"].firstMatch
+            XCTAssertEqual(grid.label, "一")
+            app.buttons["Practice writing"].tap()
+            let left = grid.coordinate(withNormalizedOffset: CGVector(dx: 0.12, dy: 0.50))
+            let right = grid.coordinate(withNormalizedOffset: CGVector(dx: 0.90, dy: 0.49))
+            right.press(forDuration: 0.05, thenDragTo: left)
+            let count = app.staticTexts["practiceCount"]
+            XCTAssertEqual(count.label, "0 of 1 stroke written")
+            left.press(forDuration: 0.05, thenDragTo: right)
+            XCTAssertEqual(count.label, "Complete · 1 of 1 stroke")
+            app.buttons["Done"].tap()
+            XCTAssertTrue(app.buttons["Replay stroke order"].waitForExistence(timeout: 3))
+            XCTAssertEqual(grid.label, "一")
+            app.terminate()
+        }
+    }
+
+    @MainActor
     func testNewResultsStartAtTheTop() {
         let app = launch()
         app.tabBars.buttons["Search"].tap()

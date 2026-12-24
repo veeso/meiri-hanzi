@@ -4,19 +4,33 @@ struct LessonView: View {
     let lesson: Lesson
     /// The date and collection of a lesson opened from the daily schedule.
     private let day: DailyLesson?
+    private let strokes: [StrokeBook.Stroke]
+    // Owned here so that rotating, which swaps the layout below, keeps them.
+    @State private var playback: StrokePlayback
+    @State private var practice: WritingPractice?
+    @State private var showGuides = true
     @State private var speech = ReadingSpeech()
     @State private var noVoice = false
     @State private var split = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(day: DailyLesson) {
-        lesson = day.lesson
-        self.day = day
+        self.init(lesson: day.lesson, day: day)
     }
 
     init(lesson: Lesson) {
+        self.init(lesson: lesson, day: nil)
+    }
+
+    private init(lesson: Lesson, day: DailyLesson?) {
         self.lesson = lesson
-        day = nil
+        self.day = day
+        strokes = StrokeBook.shared?.strokes(for: lesson.character) ?? []
+        _playback = State(initialValue: StrokePlayback(
+            strokeCount: strokes.count,
+            autoPlay: UserDefaults.standard.bool(forKey: StrokePlayback.autoPlayKey),
+            reduceMotion: StrokePlayer.effectiveReduceMotion(UIAccessibility.isReduceMotionEnabled)
+        ))
     }
 
     /// Put the listen button under its pinyin once the text is too large to share a row.
@@ -33,7 +47,8 @@ struct LessonView: View {
     }
 
     var body: some View {
-        Group {
+        // Unlike a Group, the stack stays put while its layouts swap, so `onDisappear` means leaving.
+        ZStack {
             if split {
                 HStack(spacing: 0) {
                     GeometryReader { proxy in
@@ -66,7 +81,10 @@ struct LessonView: View {
         }
         .onGeometryChange(for: Bool.self) { Self.isSplit($0.size) } action: { split = $0 }
         .background(Color(uiColor: .systemGroupedBackground))
-        .onDisappear { speech.stop() }
+        .onDisappear {
+            speech.stop()
+            playback.pause()
+        }
         .alert("Mandarin voice unavailable", isPresented: $noVoice) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -82,7 +100,8 @@ struct LessonView: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
-            StrokePlayer(character: lesson.character, gridWidth: gridWidth)
+            StrokePlayer(character: lesson.character, gridWidth: gridWidth, strokes: strokes,
+                         playback: $playback, practice: $practice, showGuides: $showGuides)
         }
     }
 
@@ -162,6 +181,12 @@ struct LessonView: View {
     }
 }
 
+private extension StrokePlayback {
+    mutating func pause() {
+        if playing { togglePlay() }
+    }
+}
+
 private extension Text {
     func sectionHeader() -> some View {
         font(.system(.title3, design: .serif).bold()).accessibilityAddTraits(.isHeader)
@@ -172,7 +197,11 @@ private struct StrokePlayer: View {
     let character: String
     let gridWidth: CGFloat
     let strokes: [StrokeBook.Stroke]
-    @State private var playback: StrokePlayback
+    @Binding var playback: StrokePlayback
+    @Binding var practice: WritingPractice?
+    @Binding var showGuides: Bool
+    /// Counts restarts, which give the writing surface a clean slate.
+    @State private var restarts = 0
     @AppStorage(StrokePlayback.speedKey) private var speed = StrokeSpeed.normal
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
@@ -188,23 +217,12 @@ private struct StrokePlayer: View {
     #endif
 
     /// Apply the same launch override to the initial UIKit value and to live SwiftUI updates.
-    private static func effectiveReduceMotion(_ systemValue: Bool) -> Bool {
+    fileprivate static func effectiveReduceMotion(_ systemValue: Bool) -> Bool {
         #if DEBUG
             return testReduceMotion ?? systemValue
         #else
             return systemValue
         #endif
-    }
-
-    init(character: String, gridWidth: CGFloat) {
-        self.character = character
-        self.gridWidth = gridWidth
-        strokes = StrokeBook.shared?.strokes(for: character) ?? []
-        _playback = State(initialValue: StrokePlayback(
-            strokeCount: strokes.count,
-            autoPlay: UserDefaults.standard.bool(forKey: StrokePlayback.autoPlayKey),
-            reduceMotion: Self.effectiveReduceMotion(UIAccessibility.isReduceMotionEnabled)
-        ))
     }
 
     var body: some View {
@@ -213,49 +231,12 @@ private struct StrokePlayer: View {
             Text("Stroke order unavailable")
         } else {
             VStack(spacing: 18) {
-                Canvas { context, size in
-                    context.scaleBy(x: size.width / 1024, y: size.height / 1024)
-                    var grid = Path()
-                    for (x, y) in [(0.0, 0.0), (0, 512), (0, 1024), (512, 0)] {
-                        grid.move(to: CGPoint(x: x, y: y))
-                        grid.addLine(to: CGPoint(x: 1024 - x, y: 1024 - y))
-                    }
-                    context.stroke(grid, with: .color(.secondary.opacity(0.4)), style: StrokeStyle(lineWidth: 3, dash: [16, 16]))
-                    let faint = Color.secondary.opacity(0.14)
-                    for (index, stroke) in strokes.enumerated() {
-                        if index < playback.shown {
-                            context.fill(stroke.outline, with: .color(index == playback.highlighted ? .vermilion : .primary))
-                        } else if index == playback.shown, playback.visibleProgress > 0 {
-                            context.fill(stroke.outline, with: .color(faint))
-                            context.fill(stroke.revealedInk(at: playback.visibleProgress), with: .color(.vermilion))
-                        } else {
-                            context.fill(stroke.outline, with: .color(faint))
-                        }
-                    }
+                square
+                if let practice {
+                    practiceControls(practice)
+                } else {
+                    playbackControls
                 }
-                .aspectRatio(1, contentMode: .fit)
-                .frame(maxWidth: gridWidth)
-                .background(Color(uiColor: .systemBackground))
-                .overlay(Rectangle().stroke(.secondary.opacity(0.3)))
-                .accessibilityLabel(Text(character))
-                .accessibilityIdentifier("strokeCanvas")
-                Text("Stroke \(playback.currentStroke) of \(strokes.count)").font(.subheadline.monospacedDigit())
-                HStack(spacing: 30) {
-                    Button("Previous stroke", systemImage: "backward.end.fill") {
-                        playback.stepBackward()
-                    }.disabled(!playback.canStepBackward)
-                    Button(playTitle, systemImage: playIcon) {
-                        playback.togglePlay()
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .buttonBorderShape(.circle)
-                    .controlSize(.large)
-                    Button("Next stroke", systemImage: "forward.end.fill") {
-                        playback.stepForward()
-                    }.disabled(playback.isComplete)
-                }
-                .labelStyle(.iconOnly)
-                .buttonStyle(StrokeButtonStyle())
             }
             #if DEBUG
             .toolbar {
@@ -267,7 +248,7 @@ private struct StrokePlayer: View {
             #endif
             .onChange(of: Self.effectiveReduceMotion(reduceMotion)) { _, value in playback.discrete = value }
             .onChange(of: scenePhase) { _, phase in
-                if phase != .active { pause() }
+                if phase != .active { playback.pause() }
             }
             .task(id: playback.playing && scenePhase == .active) {
                 guard playback.playing, scenePhase == .active else { return }
@@ -286,16 +267,133 @@ private struct StrokePlayer: View {
                     last = now
                 }
             }
-            .onDisappear { pause() }
         }
+    }
+
+    private var square: some View {
+        Canvas { context, size in
+            context.scaleBy(x: size.width / 1024, y: size.height / 1024)
+            var grid = Path()
+            for (x, y) in [(0.0, 0.0), (0, 512), (0, 1024), (512, 0)] {
+                grid.move(to: CGPoint(x: x, y: y))
+                grid.addLine(to: CGPoint(x: 1024 - x, y: 1024 - y))
+            }
+            context.stroke(grid, with: .color(.secondary.opacity(0.4)), style: StrokeStyle(lineWidth: 3, dash: [16, 16]))
+            let faint = Color.secondary.opacity(0.14)
+            for (index, stroke) in strokes.enumerated() {
+                if let practice {
+                    if index < practice.written {
+                        context.fill(stroke.outline, with: .color(.primary))
+                    } else if showGuides, index == practice.written {
+                        // Only the next stroke, edged so that it stands out on its own.
+                        context.fill(stroke.outline, with: .color(faint))
+                        context.stroke(stroke.outline, with: .color(.secondary.opacity(0.7)), lineWidth: 6)
+                    }
+                } else if index < playback.shown {
+                    context.fill(stroke.outline, with: .color(index == playback.highlighted ? .vermilion : .primary))
+                } else if index == playback.shown, playback.visibleProgress > 0 {
+                    context.fill(stroke.outline, with: .color(faint))
+                    context.fill(stroke.revealedInk(at: playback.visibleProgress), with: .color(.vermilion))
+                } else {
+                    context.fill(stroke.outline, with: .color(faint))
+                }
+            }
+        }
+        .aspectRatio(1, contentMode: .fit)
+        .frame(maxWidth: gridWidth)
+        .background(Color(uiColor: .systemBackground))
+        .overlay(Rectangle().stroke(.secondary.opacity(0.3)))
+        .accessibilityLabel(Text(character))
+        .accessibilityIdentifier("strokeCanvas")
+        // With VoiceOver, a double tap hands touches to the square so that it can be written on.
+        .accessibilityDirectTouch(practice != nil, options: .requiresActivation)
+        .overlay {
+            if practice != nil {
+                WritingSurface(practice: $practice, reduceMotion: Self.effectiveReduceMotion(reduceMotion))
+                    .id(restarts)
+            }
+        }
+    }
+
+    @ViewBuilder private var playbackControls: some View {
+        Text("Stroke \(playback.currentStroke) of \(strokes.count)").font(.subheadline.monospacedDigit())
+        HStack(spacing: 30) {
+            Button("Previous stroke", systemImage: "backward.end.fill") {
+                playback.stepBackward()
+            }.disabled(!playback.canStepBackward)
+            Button(playTitle, systemImage: playIcon) {
+                playback.togglePlay()
+            }
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.circle)
+            .controlSize(.large)
+            Button("Next stroke", systemImage: "forward.end.fill") {
+                playback.stepForward()
+            }.disabled(playback.isComplete)
+        }
+        .labelStyle(.iconOnly)
+        .buttonStyle(StrokeButtonStyle())
+        Button {
+            playback.pause()
+            showGuides = true
+            practice = WritingPractice(strokes: strokes)
+        } label: {
+            Label("Practice writing", systemImage: "pencil")
+                .frame(maxWidth: .infinity, minHeight: 30)
+        }
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.capsule)
+        .controlSize(.large)
+        .tint(.vermilion)
+        .frame(maxWidth: gridWidth)
+    }
+
+    @ViewBuilder private func practiceControls(_ attempt: WritingPractice) -> some View {
+        let total = strokes.count
+        let noun = total == 1 ? "stroke" : "strokes"
+        HStack(spacing: 6) {
+            if attempt.complete {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(Color.vermilion)
+                    .accessibilityHidden(true)
+            }
+            Text(attempt.complete ? "Complete · \(total) of \(total) \(noun)" : "\(attempt.written) of \(total) \(noun) written")
+                .multilineTextAlignment(.center)
+                .accessibilityIdentifier("practiceCount")
+        }
+        .font(.subheadline.monospacedDigit())
+        Toggle("Show guides", isOn: $showGuides)
+            .tint(.vermilion)
+            .frame(maxWidth: gridWidth, minHeight: 44)
+        // Large text stacks the buttons rather than truncating them.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) { restartAndDone }
+            VStack(spacing: 12) { restartAndDone }
+        }
+        .buttonBorderShape(.capsule)
+        .controlSize(.large)
+        .tint(.vermilion)
+        .frame(maxWidth: gridWidth)
+    }
+
+    @ViewBuilder private var restartAndDone: some View {
+        Button {
+            practice?.restart()
+            restarts += 1
+        } label: {
+            Text("Restart").lineLimit(1).frame(maxWidth: .infinity, minHeight: 30)
+        }
+        .buttonStyle(.bordered)
+        Button {
+            practice = nil
+        } label: {
+            Text("Done").lineLimit(1).frame(maxWidth: .infinity, minHeight: 30)
+        }
+        .buttonStyle(.borderedProminent)
     }
 
     private func advance(by seconds: Double) {
         playback.advance(by: seconds, speed: speed)
-    }
-
-    private func pause() {
-        if playback.playing { playback.togglePlay() }
     }
 
     private var playTitle: LocalizedStringKey {
@@ -304,6 +402,125 @@ private struct StrokePlayer: View {
 
     private var playIcon: String {
         playback.playing ? "pause.fill" : playback.isComplete ? "arrow.counterclockwise" : "play.fill"
+    }
+}
+
+/// Takes one trace at a time over the practice square and shows what happens to it.
+private struct WritingSurface: View {
+    @Binding var practice: WritingPractice?
+    let reduceMotion: Bool
+    /// The finger's path in the canvas's 1024-unit coordinates.
+    @State private var trace: [CGPoint] = []
+    /// Set when the finger's current trace no longer counts, so that it is not submitted on lift.
+    @State private var discarded = false
+    /// The last rejected trace, while it fades.
+    @State private var miss: [CGPoint] = []
+    @State private var missCount = 0
+    @State private var celebrations = 0
+    /// Also resets when the system cancels the touch, which `onEnded` never reports.
+    @GestureState private var touching = false
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some View {
+        GeometryReader { proxy in
+            let width = proxy.size.width
+            let pen = StrokeStyle(lineWidth: width * 36 / 1024, lineCap: .round, lineJoin: .round)
+            ZStack {
+                if !miss.isEmpty {
+                    FadingTrace(points: miss, pen: pen)
+                        .id(missCount)
+                }
+                TraceShape(points: trace).stroke(Color.vermilion, style: pen)
+                Rectangle()
+                    .strokeBorder(Color.vermilion, lineWidth: 4)
+                    .phaseAnimator([false, true, false], trigger: celebrations) { view, shown in
+                        view.opacity(shown ? 1 : 0)
+                    } animation: { _ in
+                        .easeInOut(duration: 0.25)
+                    }
+            }
+            .contentShape(Rectangle())
+            // Ahead of the scroll views and the History pager, which must not move under a stroke.
+            .highPriorityGesture(drawing(scale: 1024 / max(width, 1)))
+            .onChange(of: proxy.size) { discard() }
+        }
+        .clipped()
+        .sensoryFeedback(.impact(weight: .light), trigger: missCount)
+        .onChange(of: touching) {
+            if !touching {
+                trace = []
+                discarded = false
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { discard() }
+        }
+        .onDisappear { discard() }
+    }
+
+    private func drawing(scale: CGFloat) -> some Gesture {
+        DragGesture(minimumDistance: 0)
+            .updating($touching) { _, touching, _ in touching = true }
+            .onChanged { value in
+                guard !discarded, practice?.complete == false else { return }
+                if trace.isEmpty { miss = [] }
+                trace.append(CGPoint(x: value.location.x * scale, y: value.location.y * scale))
+            }
+            .onEnded { value in
+                if !discarded, !trace.isEmpty {
+                    submit(trace + [CGPoint(x: value.location.x * scale, y: value.location.y * scale)])
+                }
+                trace = []
+                discarded = false
+            }
+    }
+
+    private func submit(_ points: [CGPoint]) {
+        if practice?.submit(points) == true {
+            guard let practice else { return }
+            let total = practice.strokes.count
+            let noun = total == 1 ? "stroke" : "strokes"
+            if practice.complete, !reduceMotion { celebrations += 1 }
+            AccessibilityNotification.Announcement(practice.complete
+                ? "Complete, \(total) of \(total) \(noun)"
+                : "\(practice.written) of \(total) \(noun) written").post()
+        } else {
+            missCount += 1
+            miss = reduceMotion ? [] : points
+            AccessibilityNotification.Announcement("Try again").post()
+        }
+    }
+
+    private func discard() {
+        discarded = touching
+        trace = []
+        miss = []
+    }
+}
+
+private struct FadingTrace: View {
+    let points: [CGPoint]
+    let pen: StrokeStyle
+    @State private var faded = false
+
+    var body: some View {
+        TraceShape(points: points)
+            .stroke(Color.vermilion, style: pen)
+            .opacity(faded ? 0 : 1)
+            .onAppear {
+                withAnimation(.easeOut(duration: 0.25)) { faded = true }
+            }
+    }
+}
+
+private struct TraceShape: Shape {
+    /// Positions in the canvas's 1024-unit coordinates.
+    let points: [CGPoint]
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.addLines(points)
+        return path.applying(CGAffineTransform(scaleX: rect.width / 1024, y: rect.height / 1024))
     }
 }
 
