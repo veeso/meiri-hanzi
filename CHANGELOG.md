@@ -2,6 +2,35 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.2.0
+
+Released on 2026-12-23
+
+### Added
+
+- **site:** add the App Store badge to the homepage and README (#49)
+- save Hanzi lessons for later (#51)
+
+> Bookmark characters from Today or History and reopen them in Saved after collections or dates change.
+
+- find a Hanzi lesson from Search (#52)
+
+> Look up a single character offline across all collections. Open the shared lesson without changing Today or History and allow bookmarking from Search.
+
+- find Hanzi by pinyin, with or without tones (#53)
+
+> Search now takes one pinyin syllable as well as a single Hanzi, across all collections and offline. A syllable without a tone mark matches every tone, so fei finds fēi and féi. With a tone mark it matches that tone only. v stands for ü, as on Chinese keyboards.
+>
+> Each character appears once with only its matching readings, and opens its full lesson. The keyboard Search key opens a lesson only for a Hanzi.
+
+### Fixed
+
+- **history:** match lesson navigation to the calendar order (#50)
+
+> The History calendar shows newer days on the left, but an opened lesson placed them on the right. Swiping right or tapping the left arrow now opens the next day, and swiping left or tapping the right arrow opens the previous day. The arrow pointing past either end of the 30 days is disabled.
+>
+> The pager also scrolls to the tapped day when it appears. On its own it showed the first page instead of the second, which the new order would have made yesterday.
+
 ## 0.1.0
 
 Released on 2026-12-21
