@@ -96,6 +96,18 @@ terms shown here, and the Elastic License 2.0 does not change them.
   the catalog and license under **Settings**, then **Credits and licenses**.
 - Batches, content rules and review status: [Words and sentences][examples].
 
+### Standalone word catalog (not bundled)
+
+- Files and review status: [Word lesson catalog](docs/words.md).
+- Levels: derived from the November 2025 vocabulary list of the HSK exam
+  syllabus. Source: chinesetest.cn. The source rights caveat above applies
+  to this list as well. The `ofou/hsk` mirror is MIT licensed
+  (`data/hsk/LICENSE-ofou-hsk.txt`). The index removes sense numbers and
+  records the earliest level for each multi-character spelling.
+- Word readings and meanings adapted from the existing Common words are
+  shared under [CC BY-SA 4.0][cc]. New example sentences and translations
+  are written for Meiri Hanzi under the Elastic License 2.0.
+
 ### Name and artwork
 
 - Files: the logo, logotype, app icon, favicon, touch icon, social preview,

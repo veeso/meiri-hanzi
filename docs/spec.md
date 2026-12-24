@@ -137,6 +137,11 @@ belongs to one recorded batch.
 
 Editorial corrections can update wording without changing the schedule.
 
+The [standalone word catalog](words.md) prepares future offline word lessons
+and search. It assigns HSK levels from the November 2025 vocabulary list
+by whole word. It does not change the bundled Hanzi lessons, their strokes
+or their daily order.
+
 ## Daily selection
 
 Use the local Gregorian calendar even when the device displays a different
