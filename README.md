@@ -128,6 +128,10 @@ that every word and sentence uses a reading its lesson teaches. Run
 `python3 -m unittest tools.test_examples` for the tool's unit tests. See
 [docs/examples.md](docs/examples.md).
 
+The [standalone word catalog](docs/words.md) records whole-word HSK levels
+and accounts for every distinct Common word with a lesson or an exclusion.
+It is repository data only and does not change word lookup in the app.
+
 `just schedule build` generates `ios/Shared/lessons.json` from the two data
 catalogs and writes `ios/Shared/schedules.json` from the seeds recorded in
 `data/schedule/seeds.json`. Each collection's dated orders live there. A
