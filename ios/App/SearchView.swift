@@ -2,7 +2,7 @@
 
 import SwiftUI
 
-/// Looks up a Hanzi or a pinyin syllable in the whole catalog and opens a lesson without a date or collection.
+/// Looks up Hanzi or pinyin in the whole catalog and opens a lesson without a date or collection.
 struct SearchView: View {
     let schedule: Schedule
     @Binding var query: String
@@ -27,15 +27,13 @@ struct SearchView: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle("Search")
         .navigationBarTitleDisplayMode(.large)
-        .navigationDestination(for: String.self) { character in
-            if let lesson = schedule.lesson(for: character) {
-                LessonView(lesson: lesson)
-                    .navigationTitle("Search")
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .topBarTrailing) { BookmarkButton(spelling: character) }
-                    }
-            }
+        .navigationDestination(for: String.self) { spelling in
+            destination(spelling)
+                .navigationTitle("Search")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) { BookmarkButton(spelling: spelling) }
+                }
         }
         .onChange(of: path) {
             if !path.isEmpty { endEditing() }
@@ -43,6 +41,14 @@ struct SearchView: View {
         // Clear and the widget route empty the query, which also drops any composition.
         .onChange(of: query) {
             if query.isEmpty { isComposing = false }
+        }
+    }
+
+    @ViewBuilder private func destination(_ spelling: String) -> some View {
+        if let lesson = schedule.lesson(for: spelling) {
+            LessonView(lesson: lesson)
+        } else if let word = schedule.word(for: spelling) {
+            WordLessonView(word: word)
         }
     }
 
@@ -79,19 +85,19 @@ struct SearchView: View {
     @ViewBuilder private var result: some View {
         switch HanziSearch(query, schedule: schedule) {
         case .empty:
-            CenteredMessage(systemImage: "magnifyingglass", title: "Find a character",
-                            detail: "Type or paste one simplified Hanzi or enter pinyin, with or without tones.")
+            CenteredMessage(systemImage: "magnifyingglass", title: "Find a character or word",
+                            detail: "Enter simplified Hanzi or pinyin, with or without tones.")
         case let .unknown(character):
             CenteredMessage(systemImage: "magnifyingglass", title: "No lesson for “\(character)”",
                             detail: "Try another simplified Hanzi.")
-        case let .noResults(syllable):
-            CenteredMessage(systemImage: "magnifyingglass", title: "No results for “\(syllable)”",
-                            detail: "Try another syllable or a simplified Hanzi.")
+        case let .noResults(text):
+            CenteredMessage(systemImage: "magnifyingglass", title: "No results for “\(text)”",
+                            detail: "Try another character, word or pinyin spelling.")
         case .invalid:
-            CenteredMessage(systemImage: "magnifyingglass", title: "Enter one Hanzi or one pinyin syllable",
-                            detail: "Try 学, ma or mā.")
-        case let .match(lesson):
-            list([.init(character: lesson.character, readings: Array(lesson.readings.prefix(1)))])
+            CenteredMessage(systemImage: "magnifyingglass", title: "Enter Hanzi or pinyin",
+                            detail: "Try 学, 学生 or xuesheng.")
+        case let .match(hit):
+            list([hit])
         case let .pinyin(hits):
             list(hits)
         }
@@ -121,7 +127,7 @@ struct SearchView: View {
         .id(query)
     }
 
-    /// The character, then each reading and its meanings, read as one element.
+    /// The character or word, then each reading and its meanings, read as one element.
     private func label(_ hit: HanziSearch.Hit) -> String {
         ([hit.character] + hit.readings.flatMap { [$0.pinyin, $0.meanings.joined(separator: "; ")] })
             .joined(separator: ", ")
@@ -129,8 +135,8 @@ struct SearchView: View {
 
     private func submit() {
         endEditing()
-        if case let .match(lesson) = HanziSearch(query, schedule: schedule) {
-            path = [lesson.character]
+        if case let .match(hit) = HanziSearch(query, schedule: schedule) {
+            path = [hit.character]
         }
     }
 

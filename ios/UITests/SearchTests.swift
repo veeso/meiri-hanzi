@@ -79,6 +79,35 @@ final class SearchTests: XCTestCase {
     }
 
     @MainActor
+    func testDirectWordSearch() {
+        let app = launch()
+        app.tabBars.buttons["Search"].tap()
+        let field = app.textFields["hanziQuery"]
+        let row = app.buttons["searchLesson"]
+        let title = app.staticTexts["wordSpelling"]
+        field.tap()
+        field.typeText("xuesheng\n")
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertEqual(row.label, "学生, xuéshēng, student")
+        XCTAssertFalse(title.exists)
+        row.tap()
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertEqual(title.label, "学生")
+        let bookmark = app.buttons["lessonBookmark"]
+        XCTAssertEqual(bookmark.label, "Save word")
+        bookmark.tap()
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertEqual(field.value as? String, "xuesheng")
+        app.buttons["clearHanzi"].tap()
+        field.tap()
+        field.typeText("学生\n")
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertEqual(title.label, "学生")
+        XCTAssertEqual(bookmark.label, "Remove from Saved")
+    }
+
+    @MainActor
     func testLookupKeepsTheActiveDayAndCanBookmark() {
         let app = launch()
         let tabs = app.tabBars.buttons
@@ -128,18 +157,20 @@ final class SearchTests: XCTestCase {
         app.buttons["Done"].tap()
         app.tabBars.buttons["Search"].tap()
         let field = app.textFields["hanziQuery"]
-        XCTAssertTrue(app.staticTexts["Find a character"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Find a character or word"].waitForExistence(timeout: 5))
         XCTAssertEqual(field.placeholderValue, "Hanzi or pinyin")
-        XCTAssertTrue(app.staticTexts["Type or paste one simplified Hanzi or enter pinyin, with or without tones."].exists)
+        XCTAssertTrue(app.staticTexts["Enter simplified Hanzi or pinyin, with or without tones."].exists)
         field.tap()
         field.typeText("龘")
         XCTAssertTrue(app.staticTexts["No lesson for “龘”"].waitForExistence(timeout: 5))
         field.typeText("学")
-        XCTAssertTrue(app.staticTexts["Enter one Hanzi or one pinyin syllable"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["No results for “龘学”"].waitForExistence(timeout: 5))
         XCTAssertEqual(field.value as? String, "龘学")
         XCTAssertFalse(app.buttons["searchLesson"].exists)
+        field.typeText("1")
+        XCTAssertTrue(app.staticTexts["Enter Hanzi or pinyin"].waitForExistence(timeout: 5))
         app.buttons["clearHanzi"].tap()
-        XCTAssertTrue(app.staticTexts["Find a character"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Find a character or word"].waitForExistence(timeout: 5))
         field.typeText("疆\n")
         let canvas = app.descendants(matching: .any)["strokeCanvas"].firstMatch
         XCTAssertTrue(canvas.waitForExistence(timeout: 5))
@@ -157,10 +188,10 @@ final class SearchTests: XCTestCase {
         field.tap()
         field.typeText("xyz")
         XCTAssertTrue(app.staticTexts["No results for “xyz”"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Try another syllable or a simplified Hanzi."].exists)
+        XCTAssertTrue(app.staticTexts["Try another character, word or pinyin spelling."].exists)
         let clear = app.buttons["clearHanzi"]
         clear.tap()
-        XCTAssertTrue(app.staticTexts["Find a character"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Find a character or word"].waitForExistence(timeout: 5))
         field.typeText("ri\n")
         let row = app.buttons["searchLesson"]
         XCTAssertTrue(row.waitForExistence(timeout: 5))
