@@ -8,10 +8,12 @@ struct HanziSearchTests {
     @Test func classifiesCommittedText() {
         let cases: [(String, HanziSearch)] = [
             ("", .empty), (" \n\t", .empty), ("龘", .unknown("龘")),
-            (" 学习 ", .invalid), ("学 生", .invalid), ("。", .invalid), ("👩‍💻", .invalid),
+            ("学 生", .invalid), ("。", .invalid), ("👩‍💻", .invalid),
             ("x", .noResults("x")), (" xyz ", .noResults("xyz")), ("xv", .noResults("xv")),
             ("ma ma", .invalid), ("ma3", .invalid), ("fēi1", .invalid), ("fêi", .invalid), ("māā", .noResults("māā")),
-            ("学ma", .invalid), ("ma!", .invalid), ("zhuangx", .invalid),
+            ("学ma", .invalid), ("ma!", .invalid), ("zhuangx", .noResults("zhuangx")), (" 龘学 ", .noResults("龘学")),
+            ("xuéshèng", .noResults("xuéshèng")), ("xuésheng", .noResults("xuésheng")),
+            ("xue--sheng", .invalid),
         ]
         for (text, expected) in cases {
             #expect(HanziSearch(text, schedule: .shared) == expected)
@@ -19,11 +21,11 @@ struct HanziSearchTests {
     }
 
     @Test func resolvesTheInjectedLessonWithoutAnySchedule() {
-        let lesson = Lesson(character: "学", readings: [
-            .init(pinyin: "xué", meanings: ["study"]),
-        ], words: [], sentence: nil)
+        let study = Lesson.Reading(pinyin: "xué", meanings: ["study"])
+        let lesson = Lesson(character: "学", readings: [study, .init(pinyin: "xiáo", meanings: ["imitate"])],
+                            words: [], sentence: nil)
         let catalog = Schedule(lessons: [lesson], collections: [:])
-        #expect(HanziSearch("\n 学　", schedule: catalog) == .match(lesson))
+        #expect(HanziSearch("\n 学　", schedule: catalog) == .match(.init(character: "学", readings: [study])))
         #expect(HanziSearch("行", schedule: catalog) == .unknown("行"))
     }
 
@@ -98,5 +100,43 @@ struct HanziSearchTests {
             return
         }
         #expect(!hits.contains { $0.character == "女" })
+    }
+
+    @Test func findsStudentBySpellingAndReading() {
+        let student = HanziSearch.Hit(character: "学生", readings: [
+            .init(pinyin: "xuéshēng", meanings: ["student"]),
+        ])
+        #expect(HanziSearch(" 学生 ", schedule: .shared) == .match(student))
+        for input in ["xuesheng", "xuéshēng"] {
+            #expect(HanziSearch(input, schedule: .shared) == .pinyin([student]))
+        }
+    }
+
+    @Test func findsCatalogWordForms() {
+        for (query, spellings) in [
+            ("lvxing", ["履行", "旅行"]), ("lǚxíng", ["履行", "旅行"]),
+            ("yī ge", ["一个"]), ("yige", ["一个"]),
+            ("shàng’àn", ["上岸"]), ("shangan", ["上岸"]),
+            ("yīfān-fēngshùn", ["一帆风顺"]), ("yifanfengshun", ["一帆风顺"]),
+        ] {
+            guard case let .pinyin(rows) = HanziSearch(query, schedule: .shared) else {
+                Issue.record("Missing word for \(query)")
+                continue
+            }
+            #expect(rows.map(\.character) == spellings)
+        }
+        #expect(HanziSearch("luxing", schedule: .shared) == .noResults("luxing"))
+    }
+
+    @Test func combinesCharacterAndWordWithoutChangingCatalogOrder() {
+        let reading = Lesson.Reading(pinyin: "jiě", meanings: ["untie"])
+        let lesson = Lesson(character: "解", readings: [reading], words: [], sentence: nil)
+        let word = WordLesson(chinese: "饥饿", pinyin: "jī'è", english: "hunger", hsk: nil, sentence: nil)
+        let catalog = Schedule(lessons: [lesson], collections: [:], words: [word])
+        #expect(HanziSearch("jie", schedule: catalog) == .pinyin([
+            .init(character: "解", readings: [reading]),
+            .init(character: "饥饿", readings: [.init(pinyin: "jī'è", meanings: ["hunger"])]),
+        ]))
+        #expect(HanziSearch("学生", schedule: catalog) == .noResults("学生"))
     }
 }

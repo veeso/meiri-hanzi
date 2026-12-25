@@ -21,7 +21,7 @@ alternative readings where applicable, directional stroke
 playback, a History grid, a rectangular Lock Screen widget and a small Home
 Screen widget. Today, History, Saved and Search share the lesson view.
 Learners bookmark characters and words to reopen them from [Saved](#saved) and
-look up any bundled character in [Search](#search).
+look up any bundled character or word in [Search](#search).
 Each lesson also bundles an example sentence and, unless a gap is recorded,
 one to three common words. The lesson screen shows them from [#12][12].
 The site pairs an interactive sample with app screenshots and both
@@ -377,36 +377,48 @@ ignored.
 
 ## Search
 
-Search is the fourth tab. Learners type or paste one simplified Hanzi, or one
-pinyin syllable, with or without its tone mark, to find lessons offline,
-whatever their collections and the 30-day window. The app trims surrounding
-whitespace. It accepts a single Unicode ideograph, or one to six letters from a
-to z and ü in either case, six being the longest bundled syllable, plus tone
-marks. v stands for ü, as on Chinese keyboards. Tone numbers, other accents,
-spaces inside the text and longer input are invalid. It reads the field once
-the keyboard commits its text, so the letters a Chinese keyboard composes raise
-no error and show no result.
+Search is the fourth tab. Learners type or paste simplified Hanzi, or pinyin
+with or without tone marks, to find character and word lessons offline,
+whatever their collections, the daily words switch and the 30-day window. The
+app trims surrounding whitespace. It reads the field once the keyboard commits
+its text, so the letters a Chinese keyboard composes raise no error and show no
+result.
 
-A syllable matches whole readings only, primary and alternative. Without a tone
-mark it matches every tone, neutral included, so fei finds fēi and féi. With
-one it matches that exact pinyin, so fēi leaves out féi. ü stays distinct from
-u, so nü and nv find nǚ and nu does not. Matches list each character once, in
-catalog order, with only the readings that match and their meanings, in lesson
-order. So hang lists 行 with háng alone, and its lesson still leads with xíng. A
-Hanzi match shows one row with the primary reading, as in Saved.
+Hanzi match by exact spelling: one ideograph finds its character lesson, and a
+longer spelling finds that word. A match shows one row, a character with its
+primary reading, as in Saved.
 
-Tapping a row opens the full lesson titled Search, with the bookmark button and
-no date or collection name. Pressing Search on the keyboard opens the lesson
-only for a Hanzi. For pinyin it hides the keyboard and keeps the list, even
-with one match. Back keeps the query and results. Otherwise the space below the
-field explains what to do:
+Pinyin takes the letters a to z and ü in either case, plus tone marks. v stands
+for ü, as on Chinese keyboards. It matches whole readings only, never a part of
+one. Without a tone mark it matches every tone, neutral included, so fei finds
+fēi and féi. With one it matches that exact pinyin, so fēi leaves out féi. A
+word with any tone mark therefore needs all its marks. ü stays distinct from u,
+so nü and nv find nǚ and nu does not.
 
-| Text                       | Headline                               | Explanation                                                                |
-| -------------------------- | -------------------------------------- | -------------------------------------------------------------------------- |
-| Nothing                    | Find a character                       | Type or paste one simplified Hanzi or enter pinyin, with or without tones. |
-| One Hanzi without a lesson | No lesson for “龘”                     | Try another simplified Hanzi.                                              |
-| A syllable without matches | No results for “xyz”                   | Try another syllable or a simplified Hanzi.                                |
-| Anything else              | Enter one Hanzi or one pinyin syllable | Try 学, ma or mā.                                                          |
+A word's pinyin matches typed joined, as in yige, or with the spaces, hyphens
+and apostrophes where the word lesson prints them, as in yī ge or shàng'àn.
+Straight and curly apostrophes are the same. Tone numbers, other accents,
+separators anywhere else and mixed Hanzi and letters are invalid.
+
+Pinyin lists matching characters first, then matching words, each in catalog
+order. A character appears once, with only the readings that match and their
+meanings, in lesson order. So hang lists 行 with háng alone, and its lesson
+still leads with xíng. A word shows its spelling, pinyin and English meaning.
+jie lists the characters read jie and then the word 饥饿 (jī'è).
+
+Tapping a row opens the full character or word lesson titled Search, with the
+bookmark button and no date. A character lesson names no collection, and a word
+lesson keeps its own. Pressing Search on the keyboard opens the lesson only for
+Hanzi. For pinyin it hides the keyboard and keeps the list, even with one
+match. Back keeps the query and results. Otherwise the space below the field
+explains what to do:
+
+| Text                       | Headline                 | Explanation                                              |
+| -------------------------- | ------------------------ | -------------------------------------------------------- |
+| Nothing                    | Find a character or word | Enter simplified Hanzi or pinyin, with or without tones. |
+| One Hanzi without a lesson | No lesson for “龘”       | Try another simplified Hanzi.                            |
+| Nothing matches            | No results for “xyz”     | Try another character, word or pinyin spelling.          |
+| Anything else              | Enter Hanzi or pinyin    | Try 学, 学生 or xuesheng.                                |
 
 Clear empties the field and keeps editing. Switching tabs keeps the query and
 the open lesson. The widget link and a reminder tap reset both. The app stores
@@ -493,7 +505,7 @@ Check VoiceOver reading order, Mandarin character pronunciation, dates,
 current stroke announcements, contrast and large text on small iPhones.
 Check that VoiceOver reads each common word, its pinyin and its meaning
 together before moving to the next word. A Search match reads as one element
-with its character, then each matching reading and its meanings. A word
+with its character or word, then each matching reading and its meanings. A word
 lesson's character buttons announce their position and selection, and its card
 reads the character, pinyin and meaning. Cover
 Settings, every lesson route and both widgets. Keep controls reachable and offer
