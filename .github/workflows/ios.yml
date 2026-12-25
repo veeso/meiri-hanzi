@@ -23,18 +23,48 @@ jobs:
       - run: brew install swiftformat
       - run: swiftformat --lint ./ios
 
-  build-test:
+  simulator:
     runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [strokes-layout, settings-saved, remaining]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Build and test on an available iPhone
+        env:
+          SHARD: ${{ matrix.shard }}
         run: |
           set -eo pipefail
           device=$(xcrun simctl list devices available -j | jq -er '
             [.devices | to_entries[] | select(.key | contains("iOS"))
             | .value[] | select(.name | startswith("iPhone"))] | last.udid')
+          strokes=(StrokeControlsTests LessonLayoutTests)
+          settings=(SettingsTests SavedTests)
+          mode=only
+          case "$SHARD" in
+            strokes-layout) suites=("${strokes[@]}") ;;
+            settings-saved) suites=("${settings[@]}") ;;
+            # Run all unit tests and any new UI suites by default.
+            remaining) mode=skip; suites=("${strokes[@]}" "${settings[@]}") ;;
+            *) exit 1 ;;
+          esac
+          filters=()
+          for suite in "${suites[@]}"; do
+            filters+=("-$mode-testing:MeiriHanziUITests/$suite")
+          done
           xcodebuild test -project "ios/Meiri Hanzi.xcodeproj" \
             -scheme "Meiri Hanzi" -destination "platform=iOS Simulator,id=$device" \
-            CODE_SIGNING_ALLOWED=NO | xcbeautify
+            "${filters[@]}" CODE_SIGNING_ALLOWED=NO | xcbeautify
+
+  build-test:
+    needs: simulator
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all simulator jobs to pass
+        env:
+          RESULT: ${{ needs.simulator.result }}
+        run: test "$RESULT" = success
