@@ -8,8 +8,8 @@ SPDX-License-Identifier: MPL-2.0
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="apple-itunes-app" content="app-id=6850231375">
-  <title>Meiri Hanzi 每日汉字 | Learn one Chinese character a day</title>
-  <meta name="description" content="Learn a simplified Chinese character or word a day on iPhone and iPad. Hear Mandarin readings, follow stroke order and explore each Hanzi in words.">
+  <title>Meiri Hanzi 每日汉字 | Learn a Chinese character or word a day</title>
+  <meta name="description" content="Learn a Chinese character or word a day on iPhone and iPad. Practice writing Hanzi, hear Mandarin and search offline by character or pinyin.">
   <link rel="canonical" href="https://meiri-hanzi.veeso.dev/">
   <link rel="icon" href="assets/favicon.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -19,7 +19,7 @@ SPDX-License-Identifier: MPL-2.0
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Meiri Hanzi">
   <meta property="og:title" content="Meiri Hanzi 每日汉字 | One Hanzi. Every day.">
-  <meta property="og:description" content="Start on your Lock Screen. Tap today’s character to hear it in Mandarin, follow each stroke and read it in a sentence.">
+  <meta property="og:description" content="Start on your Lock Screen. Practice writing Hanzi, hear whole words in Mandarin and see them in sentences.">
   <meta property="og:url" content="https://meiri-hanzi.veeso.dev/">
   <meta property="og:image" content="https://meiri-hanzi.veeso.dev/assets/preview.jpg">
   <meta property="og:image:alt" content="Meiri Hanzi with a sample lesson for 想, xiǎng, meaning think or want to.">
@@ -39,10 +39,14 @@ SPDX-License-Identifier: MPL-2.0
       "applicationCategory": "EducationalApplication",
       "applicationSubCategory": "Language Learning",
       "author": {"@type": "Person", "name": "Christian Visintin", "url": "https://veeso.dev", "email": "info@veeso.dev"},
-      "featureList": ["Home Screen and Lock Screen widgets", "3,000 Everyday Chinese characters", "Word lessons", "HSK levels 1–9", "30 days of review", "Optional daily reminder"],
+      "softwareVersion": "0.3.0",
+      "featureList": ["Home Screen and Lock Screen widgets", "3,000 Everyday Chinese characters", "Guided writing practice", "7,297 word lessons", "Offline Hanzi and pinyin search", "HSK levels 1–9", "30 days of review", "Optional daily reminder"],
       "screenshot": [
         "https://meiri-hanzi.veeso.dev/assets/lesson.webp",
         "https://meiri-hanzi.veeso.dev/assets/strokes.webp",
+        "https://meiri-hanzi.veeso.dev/assets/writing.webp",
+        "https://meiri-hanzi.veeso.dev/assets/word-lesson.webp",
+        "https://meiri-hanzi.veeso.dev/assets/search.webp",
         "https://meiri-hanzi.veeso.dev/assets/history.webp",
         "https://meiri-hanzi.veeso.dev/assets/collections.webp"
       ],
@@ -72,7 +76,7 @@ SPDX-License-Identifier: MPL-2.0
         <div class="intro">
           <p class="eyebrow"><span></span> Daily Chinese for iPhone and iPad</p>
           <h1>One Hanzi.<br><em>Every day.</em></h1>
-          <p class="lead">Learn one Chinese character or word a day, right from your Lock Screen. Hear it in Mandarin and follow the strokes of each Hanzi.</p>
+          <p class="lead">Learn a Chinese character or word each day from your Lock Screen. Practice writing Hanzi and hear whole words in Mandarin.</p>
           <div class="flex items-center gap-6 flex-wrap">
             <button type="button" class="primary" id="try"><svg aria-hidden="true"><use href="#play"/></svg> Try stroke order</button>
             <a class="explore" href="#features">Explore features <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -119,7 +123,6 @@ SPDX-License-Identifier: MPL-2.0
         <div>
           <h2>One character, two readings</h2>
           <p>In <span lang="zh-Hans">旅行</span> (to travel), <span lang="zh-Hans">行</span> sounds like <em>xíng</em>. In <span lang="zh-Hans">银行</span> (bank), it’s <em>háng</em>. Listen to both readings and see the character in a sentence.</p>
-          <p>Tap a common word such as <span lang="zh-Hans">学生</span> (student) to open its own lesson, then step between <span lang="zh-Hans">学</span> and <span lang="zh-Hans">生</span> and open either one.</p>
           <p>Tap the Home Screen or Lock Screen widget to open today’s lesson.</p>
           <div class="widgets">
             <img src="assets/home-widget.webp" width="340" height="340" loading="lazy" alt="Home Screen widget showing 行, xíng, go or okay">
@@ -134,7 +137,21 @@ SPDX-License-Identifier: MPL-2.0
           <figcaption><h2>Stroke by stroke</h2><p>Watch the character take shape. Pause, step back or replay the whole sequence.</p></figcaption>
         </figure>
         <figure>
-          <a href="assets/history.webp"><img src="assets/history.webp" width="660" height="1434" loading="lazy" alt="Enlarge the History calendar with a character for each day"></a>
+          <a href="assets/writing.webp"><img src="assets/writing.webp" width="660" height="1434" loading="lazy" alt="Writing 行 with a guide for the next stroke"></a>
+          <figcaption><h2>Practice writing</h2><p>Trace the next stroke with your finger or hide the guides and write from memory. Get feedback on each stroke, even offline.</p></figcaption>
+        </figure>
+        <figure>
+          <a href="assets/word-lesson.webp"><img src="assets/word-lesson.webp" width="660" height="1434" loading="lazy" alt="Word lesson for 银行 with pinyin, meaning and a translated sentence"></a>
+          <figcaption><h2>Learn whole words</h2><p>Tap <span lang="zh-Hans">银行</span> to hear <em>yínháng</em> and see it in a sentence. Swipe between <span lang="zh-Hans">银</span> and <span lang="zh-Hans">行</span> to study each character.</p></figcaption>
+        </figure>
+      </div>
+      <div class="features">
+        <figure>
+          <a href="assets/search.webp"><img src="assets/search.webp" width="660" height="1434" loading="lazy" alt="Search results for the pinyin xing"></a>
+          <figcaption><h2>Search offline</h2><p>Look up characters and words by Hanzi or pinyin. Try <em>xing</em> for all tones or <em>xíng</em> for just the second tone. Bookmark lessons to revisit in Saved.</p></figcaption>
+        </figure>
+        <figure>
+          <a href="assets/history.webp"><img src="assets/history.webp" width="660" height="1434" loading="lazy" alt="Enlarge the History calendar with characters and words from the last 30 days"></a>
           <figcaption><h2>30 days of review</h2><p>Missed a day? Tap a date in History, then swipe between characters and words.</p></figcaption>
         </figure>
         <figure>

@@ -110,17 +110,14 @@ All dimensions are width by height in pixels.
 | Device                   | Filename prefix         | Width | Height |
 | ------------------------ | ----------------------- | ----- | ------ |
 | iPhone 18 Pro (6.3")     | iPhone18Pro             | 1206  | 2622   |
-| iPhone 18 Pro Max (6.9") | iPhone18ProMax          | 1320  | 2868   |
 | iPhone Duo outer         | iPhoneDuo               | 1398  | 2034   |
 | iPhone Duo inner rotated | iPhoneDuoInnerLandscape | 2853  | 2007   |
 | iPad Pro 13"             | iPadPro13-inch          | 2064  | 2752   |
 
 - Always generate the iPhone 18 Pro set at 1206 × 2622. This is the
   medium Dynamic Island display slot in App Store Connect.
-- The iPhone 18 Pro Max set belongs to the large display slot and must
-  not replace the medium display set.
-- Generate both portrait and landscape screenshots for the unfolded
-  iPhone Duo, using the actual layout for each orientation.
+- Generate only the four sets in the table, including for website images.
+  Never generate iPhone Pro Max or iPhone Duo inner portrait screenshots.
 - Capture each device using its corresponding simulator whenever possible.
 - Never stretch screenshots to fit another aspect ratio.
 - Do not confuse screenshot dimensions with app preview video dimensions.
