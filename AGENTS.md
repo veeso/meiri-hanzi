@@ -28,7 +28,8 @@ Start with [the lesson format][first] for the data work.
 ## Settings
 
 - Settings is a sheet opened from the gear at the top right of Today. Keep
-  two tabs. Add preferences as rows in `ios/App/SettingsView.swift`.
+  two tabs. Add preferences as rows in
+  `ios/App/Features/Settings/SettingsView.swift`.
 - Store values a widget reads in the App Group through
   `Schedule.preferences`. Keep app-only values in standard defaults with
   `@AppStorage`. Define each key as a constant on the type that owns it.

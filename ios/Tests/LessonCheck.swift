@@ -2,6 +2,7 @@
 
 import Foundation
 @testable import Meiri_Hanzi
+@testable import MeiriHanziCore
 
 /// Content checks that keep unfinished lessons out of a release.
 enum LessonCheck {

@@ -21,7 +21,8 @@ and documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/
 Use your own name and replace the icon in
 `ios/App/Assets.xcassets/AppIcon.appiconset/` with your own 1024 × 1024 PNG.
 Change the signing team, bundle identifiers and App Group in `ios/project.yml`
-and the matching group in `ios/Shared/DailyLesson.swift`, then run `just project`.
+and the matching group in `ios/Shared/Preferences/SchedulePreferences.swift`,
+then run `just project`.
 
 Keep license and attribution notices. Give recipients access to the exact
 MPL-covered source you distribute, including your changes, under MPL-2.0.

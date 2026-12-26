@@ -2,6 +2,7 @@
 
 import Foundation
 @testable import Meiri_Hanzi
+@testable import MeiriHanziCore
 import Testing
 
 private let xing = Lesson.Reading(pinyin: "xíng", meanings: ["go", "okay"])

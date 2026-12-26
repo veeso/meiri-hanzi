@@ -2,6 +2,7 @@
 
 import Foundation
 @testable import Meiri_Hanzi
+@testable import MeiriHanziCore
 import Testing
 
 private final class TestBundleMarker: NSObject {}
@@ -10,23 +11,12 @@ private func spoken(_ character: String, _ pinyin: String) -> Lesson {
     Lesson(character: character, readings: [Lesson.Reading(pinyin: pinyin, meanings: ["a"])], words: [], sentence: nil)
 }
 
-private func stub(_ character: String) -> Lesson {
-    spoken(character, "a")
-}
-
 private let checkCatalog = [spoken("山", "shān"), spoken("买", "mǎi"), spoken("卖", "mài"), spoken("明", "míng"), spoken("名", "míng"), spoken("命", " mìng "), spoken("想", "xiǎng")]
 
 private func testResource(_ name: String) throws -> Data {
     let url = try #require(Bundle(for: TestBundleMarker.self).url(forResource: name, withExtension: "json"))
     return try Data(contentsOf: url)
 }
-
-private let first = Schedule.Version(start: "2026-01-01", order: ["山", "水", "火"])
-private let update = Schedule.Version(start: "2026-03-01", order: ["木", "火", "山", "土"])
-private let fixture = Schedule(
-    lessons: ["山", "水", "火", "木", "土"].map(stub),
-    collections: ["everyday": [first, update], "hsk1": [Schedule.Version(start: "2026-06-01", order: ["土", "木"])]]
-)
 
 private let mixLessons = [spoken("山", "shān"), spoken("水", "shuǐ"), spoken("火", "huǒ"), spoken("木", "mù"), spoken("土", "tǔ"), spoken("日", "rì")]
 
@@ -45,7 +35,7 @@ struct ScheduleTests {
         let catalog = try #require(Bundle.main.url(forResource: "lessons", withExtension: "json"))
         let lessons = try LessonCheck.decodeCatalog(Data(contentsOf: catalog))
         #expect(lessons.count == 3269)
-        #expect(schedule.lessons == lessons)
+        #expect(schedule.catalog.lessons == lessons)
         let book = try #require(StrokeBook.shared)
         #expect(Set(book.strokes.keys) == Set(lessons.map(\.character)))
         #expect(Set(book.medians.keys) == Set(lessons.map(\.character)))
@@ -77,9 +67,9 @@ struct ScheduleTests {
 
     @Test func bundledLessonsMatchTheDataCatalogs() throws {
         let data = try LessonCheck.decodeCatalog(testResource("catalog")) + LessonCheck.decodeCatalog(testResource("hsk-catalog"))
-        #expect(Dictionary(uniqueKeysWithValues: schedule.lessons.map { ($0.character, $0) })
+        #expect(Dictionary(uniqueKeysWithValues: schedule.catalog.lessons.map { ($0.character, $0) })
             == Dictionary(uniqueKeysWithValues: data.map { ($0.character, $0) }))
-        #expect(schedule.lessons.prefix(3).map(\.character) == ["想", "山", "写"])
+        #expect(schedule.catalog.lessons.prefix(3).map(\.character) == ["想", "山", "写"])
     }
 
     @Test func everyCollectionShipsItsWholeSet() throws {
@@ -102,16 +92,16 @@ struct ScheduleTests {
         #expect(Set(orders.values.flatMap { $0 }).count == 7297)
         for (id, spellings) in orders {
             for spelling in spellings {
-                let word = try #require(schedule.word(for: spelling))
+                let word = try #require(schedule.catalog.word(for: spelling))
                 #expect(word.collection == id)
                 #expect(word.sentence != nil)
-                #expect(word.characters.allSatisfy { schedule.lesson(for: $0) != nil })
+                #expect(word.characters.allSatisfy { schedule.catalog.lesson(for: $0) != nil })
             }
         }
-        #expect(schedule.word(for: "妈妈")?.characters == ["妈", "妈"])
-        #expect(schedule.word(for: "银行")?.collection == "hsk3")
-        #expect(schedule.word(for: "蜗牛") == nil)
-        #expect(schedule.lesson(for: "学生") == nil)
+        #expect(schedule.catalog.word(for: "妈妈")?.characters == ["妈", "妈"])
+        #expect(schedule.catalog.word(for: "银行")?.collection == "hsk3")
+        #expect(schedule.catalog.word(for: "蜗牛") == nil)
+        #expect(schedule.catalog.lesson(for: "学生") == nil)
     }
 
     @Test func onlyBooleanFalseOptsOut() {
@@ -124,10 +114,10 @@ struct ScheduleTests {
     @Test func mixedWordCycleAndCutover() throws {
         let start = try Date("2026-01-01T12:00:00Z", strategy: .iso8601)
         let words = try ["吭声", "打滚", "学生"].map { name in
-            try #require(schedule.word(for: name))
+            try #require(schedule.catalog.word(for: name))
         }
         let source = mix(["山", "水"], ["水", "日"])
-        let deck = Schedule(lessons: source.lessons, collections: source.collections,
+        let deck = Schedule(lessons: source.catalog.lessons, collections: source.collections,
                             words: words, wordOrders: [
                                 "everyday": [.init(start: "2026-01-01", order: ["吭声", "打滚"]),
                                              .init(start: "2026-01-08", order: ["打滚", "吭声"])],
@@ -158,67 +148,6 @@ struct ScheduleTests {
         #expect(hsk.map(\.spelling) == ["多", "汉字", "学生"])
     }
 
-    @Test func updateStartsOnItsDateAndKeepsEarlierDates() throws {
-        let now = try Date("2026-03-02T12:00:00Z", strategy: .iso8601)
-        let days = fixture.recent(at: now, includeWords: false, zone: utc)
-        #expect(days.count == 30)
-        #expect(days.prefix(4).map(\.spelling) == ["火", "木", "水", "山"])
-        let original = Schedule(lessons: fixture.lessons, collections: ["everyday": [first]])
-        let cutover = try Date("2026-03-01T00:00:00Z", strategy: .iso8601)
-        for day in days where day.date < cutover {
-            #expect(day.content == original.days(from: day.date, offsets: [0], includeWords: false, zone: utc).first?.content)
-        }
-    }
-
-    @Test(arguments: [("2026-02-28T15:59:59Z", "水"), ("2026-02-28T16:00:00Z", "木")])
-    func updateStartsAtLocalMidnight(instant: String, expected: String) throws {
-        let shanghai = try #require(TimeZone(identifier: "Asia/Shanghai"))
-        let now = try Date(instant, strategy: .iso8601)
-        #expect(fixture.recent(at: now, includeWords: false, zone: shanghai).first?.spelling == expected)
-    }
-
-    @Test func datesBeforeTheFirstVersionUseIt() throws {
-        let june = try Date("2026-06-01T12:00:00Z", strategy: .iso8601)
-        let hsk = fixture.recent(at: june, collections: ["hsk1"], includeWords: false, zone: utc)
-        #expect(hsk.count == 30)
-        #expect(hsk.prefix(3).map(\.spelling) == ["土", "木", "土"])
-        let early = try Date("2025-12-30T12:00:00Z", strategy: .iso8601)
-        #expect(fixture.recent(at: early, includeWords: false, zone: utc).first?.spelling == "水")
-    }
-
-    @Test(arguments: [
-        ("America/Santiago", "2026-09-06", "2026-09-09T15:00:00Z"),
-        ("America/Havana", "2026-03-08", "2026-03-11T16:00:00Z"),
-    ])
-    func versionStartingOnSkippedMidnightCountsWholeDays(zone: String, start: String, instant: String) throws {
-        let local = try #require(TimeZone(identifier: zone))
-        let schedule = Schedule(lessons: fixture.lessons, collections: ["everyday": [Schedule.Version(start: start, order: ["山", "水", "火", "木", "土"])]])
-        let days = try schedule.recent(at: Date(instant, strategy: .iso8601), includeWords: false, zone: local)
-        #expect(days.prefix(4).map(\.spelling) == ["木", "火", "水", "山"])
-    }
-
-    @Test(arguments: [
-        ([first, Schedule.Version(start: "2026-02-30", order: ["木"])], stub("山")),
-        ([first, Schedule.Version(start: "2026-03-01", order: [])], stub("山")),
-        ([Schedule.Version(start: "2026-01-01", order: ["龘"])], Lesson.sample),
-    ])
-    func unusableEntriesFallBack(versions: [Schedule.Version], expected: Lesson) throws {
-        let schedule = Schedule(lessons: fixture.lessons, collections: ["everyday": versions])
-        let now = try Date("2026-03-02T12:00:00Z", strategy: .iso8601)
-        #expect(schedule.recent(at: now, includeWords: false, zone: utc).first?.content == .hanzi(expected))
-    }
-
-    @Test func switchingCollectionsRecalculatesAndRestores() throws {
-        let june = try Date("2026-06-01T12:00:00Z", strategy: .iso8601)
-        let everyday = fixture.recent(at: june, includeWords: false, zone: utc)
-        let hsk = fixture.recent(at: june, collections: ["hsk1"], includeWords: false, zone: utc)
-        #expect(hsk.map(\.date) == everyday.map(\.date))
-        #expect(everyday.first?.spelling == "木")
-        #expect(hsk.first?.spelling == "土")
-        #expect(fixture.recent(at: june, collections: ["everyday"], includeWords: false, zone: utc).map(\.content) == everyday.map(\.content))
-        #expect(fixture.recent(at: june, collections: ["hsk7"], includeWords: false, zone: utc).map(\.content) == everyday.map(\.content))
-    }
-
     @Test(arguments: [
         (String?.none, ["everyday"]),
         ("hsk1", ["hsk1"]),
@@ -232,40 +161,10 @@ struct ScheduleTests {
         #expect(schedule.selection(saved: saved) == expected)
     }
 
-    @Test func mixedCollectionsInterleaveInProportion() throws {
-        let start = try Date("2026-01-01T12:00:00Z", strategy: .iso8601)
-        let days = mix(["山", "水", "火", "木"], ["土", "日"]).days(from: start, offsets: Array(0 ..< 7), collections: ["hsk1", "everyday"], includeWords: false, zone: utc)
-        #expect(days.map(\.spelling) == ["山", "土", "水", "火", "日", "木", "山"])
-        #expect(days.map(\.collection) == ["everyday", "hsk1", "everyday", "everyday", "hsk1", "everyday", "everyday"])
-        #expect(days[1].collectionName == "HSK 1")
-        let tied = mix(["山", "水"], ["土", "日"]).days(from: start, offsets: Array(0 ..< 4), collections: ["hsk1", "everyday"], includeWords: false, zone: utc)
-        #expect(tied.map(\.spelling) == ["山", "土", "水", "日"], "Ties follow menu order")
-    }
-
-    @Test func mixingSkipsASoundAlikeNeighbor() throws {
-        let lessons = mixLessons.map { $0.character == "水" ? spoken("水", "tù") : $0 }
-        let start = try Date("2026-01-01T12:00:00Z", strategy: .iso8601)
-        let days = mix(["山", "水", "火", "木"], ["土", "日"], lessons: lessons).days(from: start, offsets: Array(0 ..< 6), collections: ["everyday", "hsk1"], includeWords: false, zone: utc)
-        #expect(days.map(\.spelling) == ["山", "土", "日", "水", "火", "木"])
-    }
-
-    @Test func aSharedCharacterBelongsToTheLaterCollection() throws {
-        let start = try Date("2026-01-01T12:00:00Z", strategy: .iso8601)
-        let days = mix(["山", "水", "火", "木"], ["水", "土"]).days(from: start, offsets: Array(0 ..< 6), collections: ["everyday", "hsk1"], includeWords: false, zone: utc)
-        #expect(days.map(\.spelling) == ["山", "水", "火", "土", "木", "山"])
-        #expect(days[1].collection == "hsk1")
-    }
-
-    @Test func mixesCountFromTheLatestStart() throws {
-        let now = try Date("2026-01-03T12:00:00Z", strategy: .iso8601)
-        let days = mix(["山", "水", "火", "木"], ["土", "日"], hskStart: "2026-01-03").days(from: now, offsets: [-1, 0, 1], collections: ["everyday", "hsk1"], includeWords: false, zone: utc)
-        #expect(days.map(\.spelling) == ["木", "山", "土"])
-    }
-
     @Test func everyShippedMixShowsEachCharacterOnceWithoutSoundAlikeNeighbors() throws {
         let ids = Schedule.collectionNames.map(\.id)
         let epoch = try Date("2026-01-01T12:00:00Z", strategy: .iso8601)
-        let syllables = Dictionary(schedule.lessons.map { ($0.character, $0.syllable) }, uniquingKeysWith: { first, _ in first })
+        let syllables = Dictionary(schedule.catalog.lessons.map { ($0.character, $0.syllable) }, uniquingKeysWith: { first, _ in first })
         let members = try Dictionary(uniqueKeysWithValues: ids.map { try ($0, Set(#require(schedule.collections[$0]?.first?.order))) })
         var problems: [String] = []
         for mask in 1 ..< (1 << ids.count) {
@@ -304,7 +203,7 @@ struct ScheduleTests {
         let widgetBundle = try #require(Bundle(url: plugIns.appending(path: "DailyWidget.appex")))
         let widgetSchedule = Schedule(bundle: widgetBundle)
         try #require(
-            widgetSchedule.lessons == schedule.lessons && widgetSchedule.collections == schedule.collections
+            widgetSchedule.catalog.lessons == schedule.catalog.lessons && widgetSchedule.collections == schedule.collections
                 && widgetSchedule.wordOrders == schedule.wordOrders,
             "Widget must load the same catalog and schedules as the app"
         )
@@ -345,7 +244,7 @@ struct ScheduleTests {
         let bundle = Bundle(for: TestBundleMarker.self)
         try #require(bundle.url(forResource: "lessons", withExtension: "json") == nil)
         let fallback = Schedule(bundle: bundle)
-        #expect(fallback.lessons == [.sample])
+        #expect(fallback.catalog.lessons == [.sample])
         let days = fallback.recent(at: .now, includeWords: false)
         #expect(days.count == 30)
         #expect(days.allSatisfy { $0.content == .hanzi(.sample) })

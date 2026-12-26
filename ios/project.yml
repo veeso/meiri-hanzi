@@ -15,6 +15,9 @@ settings:
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     STRING_CATALOG_GENERATE_SYMBOLS: YES
     SUPPORTS_MACCATALYST: NO
+packages:
+  MeiriHanziCore:
+    path: Packages/MeiriHanziCore
 targets:
   Meiri Hanzi:
     type: application
@@ -60,6 +63,7 @@ targets:
     dependencies:
       - target: DailyWidget
         embed: true
+      - package: MeiriHanziCore
   DailyWidget:
     type: app-extension
     platform: iOS
@@ -82,6 +86,8 @@ targets:
       path: Widget/DailyWidget.entitlements
       properties:
         com.apple.security.application-groups: [group.dev.veeso.meirihanzi]
+    dependencies:
+      - package: MeiriHanziCore
   MeiriHanziTests:
     type: bundle.unit-test
     platform: iOS
@@ -105,6 +111,7 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
     dependencies:
       - target: Meiri Hanzi
+      - package: MeiriHanziCore
   MeiriHanziUITests:
     type: bundle.ui-testing
     platform: iOS

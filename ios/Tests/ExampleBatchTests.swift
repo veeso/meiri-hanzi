@@ -2,6 +2,7 @@
 
 import Foundation
 @testable import Meiri_Hanzi
+@testable import MeiriHanziCore
 import Testing
 
 private final class ExampleBundleMarker: NSObject {}

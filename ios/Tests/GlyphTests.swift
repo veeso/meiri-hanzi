@@ -3,6 +3,7 @@
 import CoreGraphics
 import Foundation
 @testable import Meiri_Hanzi
+@testable import MeiriHanziCore
 import Testing
 
 struct GlyphTests {
@@ -34,7 +35,7 @@ struct GlyphTests {
     @Test func everyBundledLessonHasAWidgetOutline() throws {
         let url = try #require(Bundle(for: GlyphBundleMarker.self).url(forResource: "glyphs", withExtension: "txt"))
         let data = try Data(contentsOf: url, options: .alwaysMapped)
-        let missing = Schedule.shared.lessons.map(\.character).filter { Glyph.outline(of: $0, in: data) == nil }
+        let missing = Schedule.shared.catalog.lessons.map(\.character).filter { Glyph.outline(of: $0, in: data) == nil }
         #expect(missing.isEmpty, "\(missing.prefix(10))")
     }
 }
