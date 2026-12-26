@@ -1,0 +1,2 @@
+# Compiled outputs, whose symbol names read as secrets. Sources are scanned.
+(^|/)build/

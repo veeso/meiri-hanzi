@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <color name="vermilion">#DE2910</color>
+    <color name="window">#FBF7F0</color>    <color name="paper">#FBF7F0</color>    <color name="ink">#1F1B18</color>
+</resources>

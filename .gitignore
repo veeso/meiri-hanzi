@@ -10,3 +10,11 @@ xcuserdata/
 node_modules/
 
 **/*.xcworkspace/contents.xcworkspacedata
+
+# Android
+android/local.properties
+.gradle/
+.kotlin/
+*.jks
+*.keystore
+__pycache__/

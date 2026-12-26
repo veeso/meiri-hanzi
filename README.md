@@ -2,12 +2,15 @@
 
 ![Meiri Hanzi wordmark](site/assets/logotype.png)
 
-[Meiri Hanzi](https://meiri-hanzi.veeso.dev/) is a free app for iPhone and
-iPad. Learn a simplified Chinese character or a word each day, starting on
-the Lock Screen.
+[Meiri Hanzi](https://meiri-hanzi.veeso.dev/) is a free app for iPhone, iPad and
+Android phones and tablets. Learn a simplified Chinese character or a word each
+day, starting from your widgets.
 Starting with 0.3.0, Meiri Hanzi is open source under the [MPL-2.0 license](LICENSE).
 
 [![Download on the App Store](site/assets/app_store.svg)][app-store]
+<a href="https://play.google.com/store/apps/details?id=dev.veeso.meirihanzi">
+<img src="site/assets/google_play.png" alt="Get it on Google Play"
+    height="40"></a>
 
 [app-store]: https://apps.apple.com/app/id6850231375
 
@@ -50,11 +53,11 @@ to keep a character-only schedule.
   not opened the app. The first launch asks to allow notifications, and
   Settings turns the reminder on or off.
 
-The app and widget use the same local calendar date and a curated set of 3,000
+The apps and widgets use the same local calendar date and a curated set of 3,000
 Everyday Chinese characters in a shuffled order. Lessons, diagrams and 7,297
 word lessons ship with the app, including those for the seven HSK collections
-you can choose in Settings. Speech uses an iOS Mandarin voice. No account or
-server is required.
+you can choose in Settings. Speech uses a Mandarin voice on the device. No
+account or server is required.
 
 ![Meiri Hanzi website with an interactive sample lesson](site/assets/preview.jpg)
 
@@ -72,6 +75,36 @@ Settings links to the [app privacy policy](site/privacy.html). The
 
 Follow the [implementation order](docs/spec.md#implementation-order) for
 the six stages and their linked [GitHub issues][issues].
+
+## Android
+
+The Android app has the same lessons, pronunciation, writing practice, search,
+bookmarks, History, settings and reminder. Both apps read one set of files in
+`data/runtime/`, so matching dates and settings give the same lesson.
+
+- Home Screen widgets come in a square and a wide size. Some devices also
+  place them on the lock screen.
+- Speech uses a Mandarin voice installed for the device's text-to-speech
+  engine. Without one, the app explains how to add it.
+- Android may delay the 6 PM reminder to save battery.
+
+### Build the Android app
+
+Install the Android SDK with platform 37 and set `ANDROID_HOME`, or point
+`android/local.properties` at it. Gradle downloads JDK 17 for itself; any JDK
+17 or later can start it.
+
+```sh
+just build_android
+just test_android
+just test_android_ui
+```
+
+`just test_android_ui` runs on a connected emulator or device and clears the
+app's data. `android/core` holds the schedule, search and reminder rules as a
+plain Kotlin library; `android/app` holds the screens, widgets and storage.
+`just assets_android` captures the Google Play images, as
+[Google Play assets](docs/android-assets.md) describes.
 
 ## Run on iPhone Simulator
 
@@ -109,7 +142,10 @@ IOS_DESTINATION='platform=iOS Simulator,name=iPhone 16' just test
 ```
 
 - `just` lists the recipes. `just fmt` applies dprint and SwiftFormat.
-- `just check` checks formatting, audits workflows and runs all tests.
+- `just check` checks formatting, workflows and versions, then runs the
+  Android JVM tests, Android lint and the Apple tests.
+- `just bump 0.4.0` sets the version and build number of both apps.
+  `just version_check` verifies them without changing anything.
 - `just test_core` runs the `MeiriHanziCore` tests on your Mac, without a
   simulator. `just test` runs them before the simulator tests.
 - `just everyday check` validates the Everyday Chinese data. See
@@ -122,10 +158,11 @@ IOS_DESTINATION='platform=iOS Simulator,name=iPhone 16' just test
 - `just build_site` compiles Tailwind CSS. Commit the updated `site/output.css`.
 - `python3 -m http.server --directory site` serves the interactive preview.
 - `just changelog_preview 0.1.0` previews release notes from Conventional Commits.
-  `just changelog 0.1.0` writes both project and iOS changelogs.
+  `just changelog 0.1.0` writes the project, iOS and Android changelogs.
 
-GitHub Actions runs SwiftFormat, the package tests and simulator tests. The
-website workflow checks CSS and publishes the contents of `site/` to GitHub
+GitHub Actions runs SwiftFormat, the Swift package and simulator tests, the
+Android JVM tests, lint, builds and instrumented tests on API 29 and 37, and
+checks that both apps carry the same version. The website workflow checks CSS and publishes the contents of `site/` to GitHub
 Pages from `main`.
 
 ## Character data
@@ -137,7 +174,7 @@ Stroke outlines come from [Make Me a Hanzi][source]. The selected outlines
 remain under the [Arphic Public License][apl]. Use `just strokes` to rebuild
 them and the website samples from the pinned graphics file.
 
-Each entry in `ios/Shared/lessons.json` lists its readings, primary first,
+Each entry in `data/runtime/lessons.json` lists its readings, primary first,
 each with pinyin, one or two English meanings and optional `audioOverride`
 Hanzi text that the voice speaks in place of the character. Every alternative
 reading needs one. The ordered `words` list is required; a missing key fails
@@ -162,8 +199,8 @@ it as its word lessons. `python3 -m tools.words bundle` writes the dated word
 orders and the widget's summaries, and `python3 -m tools.words check`
 validates the catalog and fails when those files are stale.
 
-`just schedule build` generates `ios/Shared/lessons.json` from the two data
-catalogs and writes `ios/Shared/schedules.json` from the seeds recorded in
+`just schedule build` generates `data/runtime/lessons.json` from the two data
+catalogs and writes `data/runtime/schedules.json` from the seeds recorded in
 `data/schedule/seeds.json`. Each collection's dated orders live there. A
 change in membership or order adds a version with a future start date
 instead of editing a past one, and `just test` checks the schedules.
@@ -183,5 +220,5 @@ The name, artwork and HSK classifications are excluded. [Licenses and notices](N
 explains the separate terms for these and other resources.
 
 [source]: https://github.com/skishore/makemeahanzi
-[apl]: ios/App/ARPHICPL.TXT
+[apl]: data/licenses/ARPHICPL.TXT
 [issues]: https://github.com/veeso-dev/meiri-hanzi/issues

@@ -27,7 +27,7 @@
     ".superpowers",
     "**/*.xcassets",
     "ios/**/xcshareddata",
-    "ios/App/strokes.json",
+    "data/runtime/strokes.json",
     "ios/Widget/glyphs.txt",
     "site/assets/samples.json",
     "site/output.css"

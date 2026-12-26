@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 import urllib.request
 
-IOS = Path(__file__).resolve().parents[1] / "ios"
+ROOT = Path(__file__).resolve().parents[1]
 REVISION = "bddc96d41bef78427ed0e034e9f7e31d71fd1b92"
 SOURCE = f"https://raw.githubusercontent.com/skishore/makemeahanzi/{REVISION}/graphics.txt"
 SHA256 = "a28c478b5178e98f67f510b2d52fde08a69dc664654ef43498253b9b764d46ee"
@@ -31,8 +31,10 @@ def main():
     if hashlib.sha256(data).hexdigest() != SHA256:
         raise ValueError("Unexpected graphics.txt digest")
 
+    runtime = ROOT / "data/runtime"
+    license_text = ROOT / "data/licenses/ARPHICPL.TXT"
     lessons = json.loads(
-        (IOS / "Shared/lessons.json").read_text(encoding="utf-8"),
+        (runtime / "lessons.json").read_text(encoding="utf-8"),
         object_pairs_hook=unique_lesson_fields,
     )
     characters = {lesson["character"] for lesson in lessons}
@@ -86,7 +88,7 @@ def main():
         "strokes": strokes,
         "medians": medians,
     }
-    (IOS / "App/strokes.json").write_text(
+    (runtime / "strokes.json").write_text(
         json.dumps(resource, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
@@ -94,22 +96,22 @@ def main():
         f"{lesson['character']}\t" + "\t".join(strokes[lesson["character"]]) + "\n"
         for lesson in lessons
     )
-    widget = IOS / "Widget"
+    widget = ROOT / "ios/Widget"
     (widget / "glyphs.txt").write_text(
         f"# {resource['notice']}\n{glyphs}", encoding="utf-8", newline="\n"
     )
-    (widget / "ARPHICPL.TXT").write_bytes((IOS / "App/ARPHICPL.TXT").read_bytes())
+    (widget / "ARPHICPL.TXT").write_bytes(license_text.read_bytes())
 
     demo = {
         "notice": resource["notice"],
         "source": SOURCE,
         "samples": samples,
     }
-    assets = IOS.parent / "site/assets"
+    assets = ROOT / "site/assets"
     (assets / "samples.json").write_text(
         json.dumps(demo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    (assets / "ARPHICPL.TXT").write_bytes((IOS / "App/ARPHICPL.TXT").read_bytes())
+    (assets / "ARPHICPL.TXT").write_bytes(license_text.read_bytes())
 
 
 if __name__ == "__main__":
