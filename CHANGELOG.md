@@ -2,6 +2,40 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.3.0
+
+Released on 2026-12-26
+
+### Added
+
+- **data:** add word lessons by HSK level (#55)
+
+> Classify whole words using the November 2025 syllabus and account for every Common word with a lesson or a missing-character exclusion.
+
+- practice writing Hanzi one stroke at a time (#56)
+
+> Let learners trace the next stroke or hide the guide and write from memory in the lesson square. Check each stroke offline and give immediate feedback without moving the lesson.
+
+- adopt MPL-2.0 and show release source and licenses in Settings (#57)
+
+> Open the code from 0.3.0 while keeping lesson text, documentation, branding and third-party resources under separate terms. Document contributor sign-off without a CLA.
+
+- include optional word lessons in daily learning (#58)
+
+> Mix words into Today, History, widgets and reminders by default. Keep offline word exploration available on the original Hanzi schedule.
+>
+> Word lessons play the whole word with a Mandarin voice and can be saved alongside characters.
+
+- **search:** find words by Hanzi or pinyin (#59)
+
+> Match whole words offline with or without tones and open the selected word lesson. Keep individual character results.
+
+### Changed
+
+- **ios:** share lesson rules and group screens by feature
+
+> Use one local Swift package for the app and widget. Run domain tests on the host and keep resource and interface checks in Xcode.
+
 ## 0.2.0
 
 Released on 2026-12-23

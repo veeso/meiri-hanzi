@@ -3,12 +3,30 @@
 ![Meiri Hanzi wordmark](site/assets/logotype.png)
 
 [Meiri Hanzi](https://meiri-hanzi.veeso.dev/) is a free app for iPhone and
-iPad. Learn one simplified Chinese character per day, starting on the Lock Screen.
+iPad. Learn a simplified Chinese character or a word each day, starting on
+the Lock Screen.
 Starting with 0.3.0, Meiri Hanzi is open source under the [MPL-2.0 license](LICENSE).
 
 [![Download on the App Store](site/assets/app_store.svg)][app-store]
 
 [app-store]: https://apps.apple.com/app/id6850231375
+
+## New in 0.3.0
+
+Practice writing 行 one stroke at a time. Trace the guide or hide it to
+write from memory. The app checks each stroke offline and lets you retry
+before moving on.
+
+Tap 银行 (yínháng, bank) to hear the whole word, read it in a sentence
+and explore 银 and 行 separately. Search for `yinhang` without tone marks
+to find the lesson again, or bookmark it in Saved. Daily lessons now include
+words by default. Turn off **Include words in daily lessons** in Settings
+to keep a character-only schedule.
+
+<img src="site/assets/writing.webp" alt="Practicing the strokes of 行 with guides" width="220">
+<img src="site/assets/word-lesson.webp" alt="The word lesson for 银行 with a translated example" width="220">
+
+## Daily study
 
 - The rectangular widget shows a Hanzi or a word with its pinyin and meaning.
 - A small Home Screen widget shows the same lesson on rice paper with the
@@ -16,17 +34,10 @@ Starting with 0.3.0, Meiri Hanzi is open source under the [MPL-2.0 license](LICE
 - Settings picks one or more collections (Everyday Chinese and HSK levels in
   any mix), stroke playback and appearance. Lessons mix the selected
   collections and name the one each lesson came from.
-- **Include words in daily lessons**, on by default, mixes whole words with
-  characters in Today, History, both widgets and the reminder. Turn it off for
-  the original character-only schedule.
-- Tap a common word to open its word lesson, with its HSK level, meaning and a
-  translated example, and hear the whole word. Swipe or tap between its
-  characters while the word stays on screen, and open either character's
-  lesson. This works offline with daily words on or off.
+- Open a common word from a character lesson to see its meaning, HSK level
+  and a translated example, even when daily words are off.
 - Tap to open Today, hear the Mandarin readings and follow each stroke.
   See the character in common words and an example sentence.
-- Practice writing traces the character in the same square, one stroke at a
-  time, with or without guides.
 - History keeps the last 30 calendar days available, including today.
 - Bookmark a character or word from its lesson to keep it in Saved, even after
   the date leaves History or you change collections. Saved lists the newest
