@@ -1,5 +1,5 @@
 {
-  "notice": "Seeds and look-alike groups for the daily orders in ios/Shared/schedules.json. A version is never rewritten after its start date. See docs/spec.md#daily-selection.",
+  "notice": "Seeds and look-alike groups for the daily orders in data/runtime/schedules.json. A version is never rewritten after its start date. See docs/spec.md#daily-selection.",
   "radicals": "kRSUnicode from Unihan 17.0.0",
   "lookalikes": [
     "人入八",

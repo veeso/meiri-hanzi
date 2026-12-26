@@ -2,9 +2,10 @@
 
 ## Goal and scope
 
-Give an iPhone user one useful simplified Chinese character each day with
-minimal effort. The first release is free, English-language and iPhone-only
-on iOS 17 or later. Lessons, writing diagrams and installed Mandarin voices
+Give a learner one useful simplified Chinese character each day with
+minimal effort. The app is free and English-language, for iPhone and iPad on
+iOS 17 or later and for phones and tablets on Android 10 or later.
+Lessons, writing diagrams and installed Mandarin voices
 work offline. Keep the widget readable at a glance.
 
 Leave accounts, cloud sync, installation seeds, streaks, remote push notifications,
@@ -35,6 +36,30 @@ widgets. `website-privacy.html` covers the site and interactive demo.
 The sections below describe the approved release. Track progress in the
 [GitHub issues][issues]. A linked issue describes work to verify or complete.
 Check the code and issue status before starting a session.
+
+## Android
+
+The Android app follows this spec unless this section says otherwise. Both
+apps build from the files in `data/runtime/`, `data/words/catalog.json` and
+the license texts. `android/core` implements the schedule, search and reminder
+rules of the Swift core; `android/app` owns screens, storage and widgets.
+
+- Android 10 (API 29) is the minimum; the app targets API 37. Preferences and
+  bookmarks stay out of cloud backup.
+- Settings is one sheet with the same sections. The lesson date reads like
+  "January 1, 2026". The bookmark is labeled **Save lesson** or **Remove
+  bookmark**.
+- Speech uses an installed, offline zh-CN voice of the device's
+  text-to-speech engine, and explains how to add one when there is none.
+- Animations follow Android's **Remove animations** setting, which makes
+  stroke playback discrete.
+- The reminder is inexact: one pending background job aims at 18:00 and
+  Android may run it later. It is checked again at delivery and never shows an
+  earlier day's lesson. Before Android 13 there is no prompt, and the
+  reminder follows the app's notification setting.
+- Two resizable Home Screen widgets, a square and a wide one, redraw on
+  changes, shortly after local midnight and every few hours. Lock screen
+  placement depends on the device.
 
 ## Implementation order
 
@@ -116,7 +141,7 @@ lesson for 想 could pair 想法 (xiǎngfa, idea) with 我想去中国。
 
 Keep a lightweight primary reading and gloss for widgets. Bundle words,
 sentences, stroke diagrams and any audio assets in the app.
-`ios/Shared/lessons.json` stores this format, and the simulator tests run
+`data/runtime/lessons.json` stores this format, and the simulator tests run
 the content checks below. Test migration from the current data. Validate
 unique characters, complete references, readings, gloss counts, stroke
 coverage and sentence fields when a sentence is present. The `words` key
@@ -153,7 +178,7 @@ schedule versions sees the same Hanzi. Include today and the previous 29
 dates from first launch. Store preferences only. History is calculated
 from calendar dates and does not track which lessons the user opened.
 
-`ios/Shared/schedules.json` maps each collection ID to its versions, oldest
+`data/runtime/schedules.json` maps each collection ID to its versions, oldest
 first. Each version has a `start` date written `YYYY-MM-DD` and an `order`
 of characters. Every collection (`everyday`, `hsk1` to `hsk6` and `hsk7-9`) has one version
 starting on January 1, 2026. Everyday Chinese covers all 3,000 characters,
@@ -212,7 +237,7 @@ character once per cycle without neighbors that share a toneless syllable.
 `false` under `includeWordsInDailyLessons`. A missing or invalid value
 includes words. Off gives exactly the Hanzi order above.
 
-`python3 -m tools.words bundle` writes `ios/Shared/word-orders.json`, each
+`python3 -m tools.words bundle` writes `data/runtime/word-orders.json`, each
 collection's dated word order, and `ios/Widget/word-summaries.json`, the
 catalog without sentences for the widget. The first version starts on January
 1, 2026 and sorts words by the SHA-256 of their spelling. The command never
@@ -550,7 +575,7 @@ with PRC stroke order. The [upstream terms][terms] separate two datasets.
 
 1. Edit lessons in `data/everyday/catalog.json` or
    `data/hsk/hsk-catalog.json`, then run `just schedule build`. It rebuilds
-   `ios/Shared/lessons.json` with 想, 山 and 写 first. The importer rejects
+   `data/runtime/lessons.json` with 想, 山 and 写 first. The importer rejects
    duplicate JSON fields and reads those first three entries for the
    website. The samples are independent of any schedule and must keep
    matching fallback text.
@@ -601,10 +626,10 @@ either condition before shipping.
 [cc]: https://creativecommons.org/licenses/by-sa/4.0/
 [source]: https://github.com/skishore/makemeahanzi
 [terms]: https://github.com/skishore/makemeahanzi/blob/master/COPYING
-[apl]: ../ios/App/ARPHICPL.TXT
+[apl]: ../data/licenses/ARPHICPL.TXT
 [license]: ../LICENSE
 [notice]: ../NOTICE.md
-[outlines]: ../ios/App/strokes.json
+[outlines]: ../data/runtime/strokes.json
 [samples]: ../site/assets/samples.json
 [site]: https://meiri-hanzi.veeso.dev/
 [issues]: https://github.com/veeso-dev/meiri-hanzi/issues

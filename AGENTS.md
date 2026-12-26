@@ -12,10 +12,9 @@ Start with [the lesson format][first] for the data work.
   Duo), split screens with a primary visual into two equal columns: the
   visual on the left, its details on the right. Decide from the view's size,
   not size class.
-- In `ios/project.yml`, set `CURRENT_PROJECT_VERSION` for the app and widget
-  by removing the dots from `MARKETING_VERSION`, then dropping leading zeros.
-  Examples: `1.0.0` becomes `100`, `0.0.1` becomes `1`, `0.1.0` becomes `10`
-  and `0.2.0` becomes `20`.
+- `VERSION` holds the version of both apps. Change it only with
+  `just bump <version>` and check it with `just version_check`. The build
+  number is the version without its dots and leading zeros: `0.3.0` is `30`.
 - Run `just project` after version, target or file changes.
 - Run `just strokes` after lesson edits. Review the effect on past dates.
 - Run `just build_site` after site edits and commit the compiled CSS.
@@ -254,6 +253,12 @@ Preserve the existing creative direction:
 
 Reuse approved artwork whenever possible. Do not regenerate it for every
 release unless a visual change is requested.
+
+### Google Play assets
+
+`just assets_android` produces two more sets, `Pixel10Pro` and `PixelTablet`,
+under `assets/Android/`. They do not change the four Apple sets above. Follow
+[Google Play assets](docs/android-assets.md).
 
 ### Export and validation
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Meiri Hanzi</string>
+    <string name="widget_square">Hanzi of the day</string>
+    <string name="widget_square_description">Today\'s character or word on rice paper.</string>
+    <string name="widget_rectangle">Hanzi of the day, wide</string>
+    <string name="widget_rectangle_description">Today\'s character or word with its pinyin and meaning.</string>
+    <!-- The sample lesson in the widget picker. -->
+    <string name="widget_sample_spelling" translatable="false">想</string>
+    <string name="widget_sample_pinyin" translatable="false">xiǎng</string>
+    <string name="widget_sample_gloss" translatable="false">think; want to</string>
+</resources>
