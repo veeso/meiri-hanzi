@@ -1,5 +1,12 @@
 {
   "skills": {
+    "structuring-mobile-apps": {
+      "commit": "a10859b59b531e2abf403fe60b3b97a227037af3",
+      "computedHash": "4f599a85c8b6115c0f39bb5dd7c2c9109bd02e8fb8d2119a9aa5cc5f569d3e06",
+      "skillPath": "structuring-mobile-apps/structuring-mobile-apps/SKILL.md",
+      "source": "veeso/agents-code-conventions",
+      "sourceType": "github"
+    },
     "swiftui-pro": {
       "commit": "f2920b63995263f57b3e198674e89a602efba6d2",
       "computedHash": "5ae476da16f2b0af60385b856cdcb121a4f4675ddc06c27e81259f12e987aeb1",
