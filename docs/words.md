@@ -95,7 +95,7 @@ python3 -m tools.words pending
 ```
 
 `bundle` writes `ios/Widget/word-summaries.json`, the catalog without
-sentences for the widget, and `ios/Shared/word-orders.json`, the dated daily
+sentences for the widget, and `data/runtime/word-orders.json`, the dated daily
 order of each collection. It refuses to change an order that has started. See
 [daily words](spec.md#daily-words). `levels.json` and `exclusions.json` are
 not bundled.

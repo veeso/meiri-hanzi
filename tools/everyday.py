@@ -310,7 +310,7 @@ def run_select(args: argparse.Namespace) -> None:
     tgh = {c: i for c, i in _tgh_index(fields).items() if i <= LEVEL_ONE}
     has_strokes = load_strokes(args.graphics)
     curation = _read_json(DATA / "curation.json")
-    starters = _read_json(ROOT / "ios" / "Shared" / "lessons.json")
+    starters = _read_json(ROOT / "data" / "runtime" / "lessons.json")
     ranked = rank_characters(wordfreq.get_frequency_dict("zh", "large"), tgh)
     chosen = select(
         ranked,

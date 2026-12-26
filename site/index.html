@@ -9,17 +9,17 @@ SPDX-License-Identifier: MPL-2.0
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="apple-itunes-app" content="app-id=6850231375">
   <title>Meiri Hanzi 每日汉字 | Learn a Chinese character or word a day</title>
-  <meta name="description" content="Learn a Chinese character or word a day on iPhone and iPad. Practice writing Hanzi, hear Mandarin and search offline by character or pinyin.">
+  <meta name="description" content="Learn a Chinese character or word a day on iPhone, iPad and Android. Practice writing Hanzi, hear Mandarin and search offline by character or pinyin.">
   <link rel="canonical" href="https://meiri-hanzi.veeso.dev/">
   <link rel="icon" href="assets/favicon.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="output.css?v=4">
+  <link rel="stylesheet" href="output.css?v=5">
   <link rel="preload" as="image" href="assets/mountains.webp">
   <meta name="theme-color" content="#fcf9f2">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Meiri Hanzi">
   <meta property="og:title" content="Meiri Hanzi 每日汉字 | One Hanzi. Every day.">
-  <meta property="og:description" content="Start on your Lock Screen. Practice writing Hanzi, hear whole words in Mandarin and see them in sentences.">
+  <meta property="og:description" content="On iPhone, iPad and Android. Practice writing Hanzi, hear whole words in Mandarin and see them in sentences.">
   <meta property="og:url" content="https://meiri-hanzi.veeso.dev/">
   <meta property="og:image" content="https://meiri-hanzi.veeso.dev/assets/preview.jpg">
   <meta property="og:image:alt" content="Meiri Hanzi with a sample lesson for 想, xiǎng, meaning think or want to.">
@@ -31,11 +31,11 @@ SPDX-License-Identifier: MPL-2.0
       "name": "Meiri Hanzi",
       "alternateName": "每日汉字",
       "url": "https://meiri-hanzi.veeso.dev/",
-      "downloadUrl": "https://apps.apple.com/app/id6850231375",
+      "downloadUrl": ["https://apps.apple.com/app/id6850231375", "https://play.google.com/store/apps/details?id=dev.veeso.meirihanzi"],
       "image": "https://meiri-hanzi.veeso.dev/assets/preview.jpg",
       "logo": "https://meiri-hanzi.veeso.dev/assets/logo.png",
       "description": "Learn a simplified Chinese character or word a day with Mandarin audio, pinyin, English meanings, stroke order, word lessons and example sentences.",
-      "operatingSystem": "iOS 17 or later, iPadOS 17 or later",
+      "operatingSystem": "iOS 17 or later, iPadOS 17 or later, Android 10 or later",
       "applicationCategory": "EducationalApplication",
       "applicationSubCategory": "Language Learning",
       "author": {"@type": "Person", "name": "Christian Visintin", "url": "https://veeso.dev", "email": "info@veeso.dev"},
@@ -81,9 +81,14 @@ SPDX-License-Identifier: MPL-2.0
             <button type="button" class="primary" id="try"><svg aria-hidden="true"><use href="#play"/></svg> Try stroke order</button>
             <a class="explore" href="#features">Explore features <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
-          <a class="inline-block mt-5" href="https://apps.apple.com/app/id6850231375">
-            <img src="assets/app_store.svg" width="144" height="48" alt="Download on the App Store">
-          </a>
+          <div class="stores flex flex-wrap items-center gap-4 mt-5">
+            <a href="https://apps.apple.com/app/id6850231375">
+              <img src="assets/app_store.svg" width="144" height="48" alt="Download on the App Store">
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=dev.veeso.meirihanzi">
+              <img src="assets/google_play.png" width="161" height="48" alt="Get it on Google Play">
+            </a>
+          </div>
         </div>
         <section class="phone" aria-label="Try a sample Hanzi lesson" id="demo">
           <div class="screen">
@@ -178,9 +183,14 @@ SPDX-License-Identifier: MPL-2.0
   </main>
   <footer class="wrap flex flex-wrap items-center justify-between gap-6">
     <a href="./"><img class="logotype" src="assets/logotype.png" width="192" height="48" alt="Meiri Hanzi 每日汉字"></a>
-    <a href="https://apps.apple.com/app/id6850231375">
-      <img src="assets/app_store.svg" width="120" height="40" alt="Download on the App Store">
-    </a>
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="https://apps.apple.com/app/id6850231375">
+        <img src="assets/app_store.svg" width="120" height="40" alt="Download on the App Store">
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=dev.veeso.meirihanzi">
+        <img src="assets/google_play.png" width="134" height="40" alt="Get it on Google Play">
+      </a>
+    </div>
     <div class="flex flex-wrap gap-3 sm:gap-6 w-full xl:w-auto">
       <a href="support.html">Support</a>
       <a href="privacy.html">App privacy</a>

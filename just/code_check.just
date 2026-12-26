@@ -23,11 +23,14 @@ fmt_md_tables file:
 # Scan paths for verified or unknown secrets.
 [group('code-check')]
 scan_secrets *args=".":
-  trufflehog filesystem {{ args }} --results=verified,unknown --fail --fail-on-scan-errors --no-update
+  trufflehog filesystem {{ args }} --exclude-paths .trufflehog-exclude --results=verified,unknown --fail --fail-on-scan-errors --no-update
 
 # Run the complete local quality gate.
 [group('code-check')]
 check:
   just fmt_check
   just zizmor
+  just version_check
+  just test_android
+  android/gradlew -p android -q :app:lintDebug
   just test

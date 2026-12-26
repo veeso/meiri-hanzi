@@ -25,6 +25,18 @@ targets:
     sources:
       - App
       - Shared
+      - path: ../data/runtime/lessons.json
+        buildPhase: resources
+      - path: ../data/runtime/schedules.json
+        buildPhase: resources
+      - path: ../data/runtime/word-orders.json
+        buildPhase: resources
+      - path: ../data/runtime/strokes.json
+        buildPhase: resources
+      - path: ../data/licenses/ARPHICPL.TXT
+        buildPhase: resources
+      - path: ../data/licenses/CC-BY-SA-4.0.txt
+        buildPhase: resources
       - path: ../data/words/catalog.json
         buildPhase: resources
       - path: ../data/everyday/LICENSE-Unicode.txt
@@ -67,7 +79,15 @@ targets:
   DailyWidget:
     type: app-extension
     platform: iOS
-    sources: [Widget, Shared]
+    sources:
+      - Widget
+      - Shared
+      - path: ../data/runtime/lessons.json
+        buildPhase: resources
+      - path: ../data/runtime/schedules.json
+        buildPhase: resources
+      - path: ../data/runtime/word-orders.json
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.veeso.meirihanzi.widget
@@ -117,7 +137,7 @@ targets:
     platform: iOS
     sources:
       - UITests
-      - path: App/strokes.json
+      - path: ../data/runtime/strokes.json
         buildPhase: resources
     settings:
       base:

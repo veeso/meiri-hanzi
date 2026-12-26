@@ -19,7 +19,7 @@ from tools import everyday, examples, hsk, schedule
 
 DATA = everyday.ROOT / "data" / "words"
 SUMMARIES = everyday.ROOT / "ios" / "Widget" / "word-summaries.json"
-ORDERS = everyday.ROOT / "ios" / "Shared" / "word-orders.json"
+ORDERS = everyday.ROOT / "data" / "runtime" / "word-orders.json"
 EPOCH = "2026-01-01"
 LEVELS_URL = "https://github.com/ofou/hsk/releases/download/data-2026-11/vocabulary.csv"
 LEVELS_SHA256 = "e46f4c700a2a2634e669ae39349898767220a460100a8f81d689de7fa0c22e84"
@@ -70,9 +70,9 @@ def read_levels() -> dict[str, str]:
 
 
 def common_words() -> tuple[dict[str, list[dict]], set[str]]:
-    root = everyday.ROOT / "ios"
-    lessons = everyday._read_json(root / "Shared" / "lessons.json")
-    diagrams = everyday._read_json(root / "App" / "strokes.json")
+    runtime = everyday.ROOT / "data" / "runtime"
+    lessons = everyday._read_json(runtime / "lessons.json")
+    diagrams = everyday._read_json(runtime / "strokes.json")
     variants = defaultdict(list)
     supported = set()
     for lesson in lessons:

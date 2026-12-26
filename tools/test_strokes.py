@@ -46,18 +46,20 @@ class StrokeGenerationTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         root = Path(temporary.name)
         ios = root / "ios"
+        runtime = root / "data/runtime"
+        licenses = root / "data/licenses"
         assets = root / "site/assets"
-        for directory in (ios / "App", ios / "Shared", ios / "Widget", assets):
+        for directory in (runtime, licenses, ios / "Widget", assets):
             directory.mkdir(parents=True)
-        self.catalog = ios / "Shared/lessons.json"
+        self.catalog = runtime / "lessons.json"
         self.outputs = (
-            ios / "App/strokes.json",
+            runtime / "strokes.json",
             assets / "samples.json",
             assets / "ARPHICPL.TXT",
             ios / "Widget/glyphs.txt",
             ios / "Widget/ARPHICPL.TXT",
         )
-        (ios / "App/ARPHICPL.TXT").write_bytes(b"source license")
+        (licenses / "ARPHICPL.TXT").write_bytes(b"source license")
         for path in self.outputs:
             path.write_bytes(b"previous output")
         graphics = root / "graphics.txt"
@@ -84,7 +86,7 @@ class StrokeGenerationTests(unittest.TestCase):
         self.lessons[0]["readings"].append({"pinyin": "háng", "meanings": ["row"]})
         graphics.write_bytes(data)
         for patcher in (
-            patch.multiple(strokes, IOS=ios, SHA256=hashlib.sha256(data).hexdigest()),
+            patch.multiple(strokes, ROOT=root, SHA256=hashlib.sha256(data).hexdigest()),
             patch.object(sys, "argv", ["strokes.py", str(graphics)]),
         ):
             patcher.start()

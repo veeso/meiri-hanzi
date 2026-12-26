@@ -1,3 +1,7 @@
 # Distribute the upstream license verbatim, including its original spacing.
 ARPHICPL.TXT -text whitespace=-blank-at-eol
 /LICENSE -text whitespace=-blank-at-eol
+# The Gradle wrapper scripts keep the line endings their shells need.
+/android/gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary

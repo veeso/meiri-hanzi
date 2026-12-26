@@ -15,7 +15,7 @@ from typing import Callable, Iterable
 from tools import everyday
 
 DATA = everyday.ROOT / "data" / "schedule"
-SHARED = everyday.ROOT / "ios" / "Shared"
+RUNTIME = everyday.ROOT / "data" / "runtime"
 HSK_LEVELS = ("1", "2", "3", "4", "5", "6", "7-9")
 FIRST = ("想", "山", "写")
 TONE_MARKS = {"̄", "́", "̌", "̀"}
@@ -202,12 +202,12 @@ def _load(args: argparse.Namespace):
 def run_build(args: argparse.Namespace) -> None:
     seeds, catalog, hsk_catalog, members, conflicts = _load(args)
     today = datetime.date.fromisoformat(args.today) if args.today else datetime.date.today()
-    path = SHARED / "schedules.json"
+    path = RUNTIME / "schedules.json"
     built = build_schedules(
         everyday._read_json(path), seeds["versions"], members, conflicts, today
     )
     everyday._write_json(path, built)
-    everyday._write_json(SHARED / "lessons.json", bundle_lessons(catalog, hsk_catalog))
+    everyday._write_json(RUNTIME / "lessons.json", bundle_lessons(catalog, hsk_catalog))
     for collection, versions in built.items():
         print(f"{collection}: {len(versions)} version(s), {len(versions[-1]['order'])} characters")
 
@@ -215,7 +215,7 @@ def run_build(args: argparse.Namespace) -> None:
 def run_check(args: argparse.Namespace) -> None:
     seeds, _, _, _, conflicts = _load(args)
     problems = neighbor_problems(
-        everyday._read_json(SHARED / "schedules.json"), seeds["versions"], conflicts
+        everyday._read_json(RUNTIME / "schedules.json"), seeds["versions"], conflicts
     )
     for problem in problems:
         print(problem)

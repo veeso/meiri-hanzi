@@ -22,6 +22,7 @@ test_core:
 # Regenerate the checked-in Xcode project after target or file changes.
 [group('build')]
 project:
+  python3 -m tools.version sync
   xcodegen generate --spec ios/project.yml
 
 # Build the static site CSS.
@@ -53,6 +54,26 @@ schedule *args:
 [group('build')]
 examples *args:
   python3 -m tools.examples {{ args }}
+
+# Assemble the Android debug app.
+[group('build')]
+build_android:
+  android/gradlew -p android :app:assembleDebug
+
+# Run the Android JVM tests.
+[group('build')]
+test_android:
+  android/gradlew -p android :core:test :app:testDebugUnitTest
+
+# Run the instrumented tests on the connected emulator or device.
+[group('build')]
+test_android_ui:
+  android/gradlew -p android :app:connectedDebugAndroidTest
+
+# Capture and compose the Google Play assets on the two Pixel emulators.
+[group('build')]
+assets_android:
+  python3 -m tools.android_assets
 
 [group('build')]
 build: build_ios

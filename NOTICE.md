@@ -3,8 +3,8 @@
 Copyright 2026 veeso.dev di Christian Visintin and contributors.
 Starting with 0.3.0, these terms apply to our work:
 
-- The Swift sources, project files, tools, workflows and website code
-  are subject to the [Mozilla Public License 2.0](LICENSE) (MPL-2.0).
+- The Swift and Kotlin sources, project and build files, tools, workflows and
+  website code are subject to the [Mozilla Public License 2.0](LICENSE) (MPL-2.0).
 - Original project documentation, including the README and `docs/`, is
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Original educational text, including readings, meanings, words, sentences
@@ -127,7 +127,8 @@ appear in the same file. Earlier releases retain the terms in their tags.
 - Files: the logo, logotype, app icon, favicon, touch icon, social preview,
   screenshots and widget images in `assets/`, `site/assets/` and the app's
   asset catalog.
-- Source: the project owner supplied the branding. The social preview
+- Source: the project owner supplied the branding, which the Android app
+  icon also uses. The social preview
   shows the website. App screenshots and widget renders show the bundled
   content under its respective licenses above.
 - Terms: Copyright 2026 veeso.dev di Christian Visintin. All rights
@@ -137,6 +138,10 @@ appear in the same file. Earlier releases retain the terms in their tags.
   not limit rights under applicable law or the licenses of embedded content.
 - Apple's App Store badge (`site/assets/app_store.svg`) belongs to Apple.
   Follow [Apple's marketing guidelines](https://developer.apple.com/app-store/marketing/guidelines/).
+- The Google Play badge (`site/assets/google_play.png`) is Google's, with its
+  transparent margin trimmed. Google Play and the Google Play logo are
+  trademarks of Google LLC. Follow the
+  [badge guidelines](https://partnermarketinghub.withgoogle.com/brands/google-play/).
 
 ### Hero landscape
 
@@ -147,8 +152,8 @@ appear in the same file. Earlier releases retain the terms in their tags.
 
 ### Speech
 
-The app uses the iOS speech synthesizer and the website uses the browser's
-speech service. Neither bundles voices or recordings.
+The apps use the speech synthesizer of the device and the website uses the
+browser's speech service. None bundles voices or recordings.
 
 ## Development and website dependencies
 
@@ -157,6 +162,11 @@ speech service. Neither bundles voices or recordings.
   [MIT license](licenses/SwiftUI-Agent-Skill.txt).
 - `site/output.css` includes Tailwind CSS 3.4.17 by Tailwind Labs, Inc.,
   under the [MIT license](site/assets/LICENSE-Tailwind.txt).
+- The Gradle wrapper in `android/` is Gradle's, under the Apache License 2.0.
+- The Android app includes AndroidX, Jetpack Compose, Glance, WorkManager and
+  DataStore by Google, and Kotlin with its coroutines and serialization
+  libraries by JetBrains, all under the
+  [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
 ## Stroke data downloads
 
@@ -205,7 +215,7 @@ before bundling it. This covers HSK lists, dictionaries, new example
 sources, recordings and graphics. The Make Me a Hanzi `dictionary.txt` is
 LGPL-3.0-or-later and needs its own review before any import.
 
-[apl]: ios/App/ARPHICPL.TXT
+[apl]: data/licenses/ARPHICPL.TXT
 [batches]: data/examples/batches.json
 [candidates]: data/everyday/candidates.json
 [catalog]: data/everyday/catalog.json
@@ -215,10 +225,10 @@ LGPL-3.0-or-later and needs its own review before any import.
 [hsk]: docs/hsk.md
 [hsk-candidates]: data/hsk/candidates.json
 [hsk-catalog]: data/hsk/hsk-catalog.json
-[lessons]: ios/Shared/lessons.json
+[lessons]: data/runtime/lessons.json
 [levels]: data/hsk/levels.json
 [mmah]: https://github.com/skishore/makemeahanzi
-[outlines]: ios/App/strokes.json
+[outlines]: data/runtime/strokes.json
 [widget-outlines]: ios/Widget/glyphs.txt
 [widget-apl]: ios/Widget/ARPHICPL.TXT
 [revision]: https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92
