@@ -14,6 +14,11 @@ build_ios args="":
 test_ios args="":
   xcodebuild test -project {{ quote(ios_project) }} -scheme {{ quote(ios_scheme) }} -destination {{ quote(ios_destination) }} {{ args }}
 
+# Run the MeiriHanziCore tests on this Mac.
+[group('build')]
+test_core:
+  swift test --package-path ios/Packages/MeiriHanziCore
+
 # Regenerate the checked-in Xcode project after target or file changes.
 [group('build')]
 project:
@@ -53,4 +58,4 @@ examples *args:
 build: build_ios
 
 [group('build')]
-test: test_ios
+test: test_core test_ios

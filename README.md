@@ -73,6 +73,10 @@ automatic signing registers.
 The checked-in project builds without XcodeGen. Regenerate it with
 `just project` after changing target membership or `ios/project.yml`.
 
+Lesson models, schedules and search live in the local Swift package
+`ios/Packages/MeiriHanziCore`, which the app and the widget share. The
+[iOS guide](ios/AGENTS.md) describes where code belongs.
+
 ## Development
 
 Install Node.js, Python 3 and the development tools. If your active developer
@@ -94,7 +98,9 @@ IOS_DESTINATION='platform=iOS Simulator,name=iPhone 16' just test
 ```
 
 - `just` lists the recipes. `just fmt` applies dprint and SwiftFormat.
-- `just check` checks formatting, audits workflows and runs simulator tests.
+- `just check` checks formatting, audits workflows and runs all tests.
+- `just test_core` runs the `MeiriHanziCore` tests on your Mac, without a
+  simulator. `just test` runs them before the simulator tests.
 - `just everyday check` validates the Everyday Chinese data. See
   [docs/everyday-chinese.md](docs/everyday-chinese.md).
 - `just hsk check` validates the HSK 3.0 data. See [docs/hsk.md](docs/hsk.md).
@@ -107,7 +113,7 @@ IOS_DESTINATION='platform=iOS Simulator,name=iPhone 16' just test
 - `just changelog_preview 0.1.0` previews release notes from Conventional Commits.
   `just changelog 0.1.0` writes both project and iOS changelogs.
 
-GitHub Actions runs SwiftFormat and simulator tests for iOS changes. The
+GitHub Actions runs SwiftFormat, the package tests and simulator tests. The
 website workflow checks CSS and publishes the contents of `site/` to GitHub
 Pages from `main`.
 

@@ -2,6 +2,7 @@
 
 import AVFoundation
 @testable import Meiri_Hanzi
+@testable import MeiriHanziCore
 import Testing
 
 private final class FakeSynthesizer: SpeechSynthesizing {

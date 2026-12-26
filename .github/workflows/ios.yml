@@ -33,6 +33,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Test the core package
+        if: matrix.shard == 'remaining'
+        run: swift test --package-path ios/Packages/MeiriHanziCore
       - name: Build and test on an available iPhone
         env:
           SHARD: ${{ matrix.shard }}

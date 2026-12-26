@@ -2,6 +2,7 @@
 
 import Foundation
 @testable import Meiri_Hanzi
+@testable import MeiriHanziCore
 import Testing
 
 struct SavedCharactersTests {
@@ -11,8 +12,8 @@ struct SavedCharactersTests {
         #expect(SavedCharacters.selection(saved: "", schedule: schedule).isEmpty)
         let raw = "山,unknown,行,,山,学,行"
         #expect(SavedCharacters.selection(saved: raw, schedule: schedule) == ["山", "行", "学"])
-        #expect(schedule.lesson(for: "unknown") == nil)
-        #expect(schedule.lesson(for: "行")?.gloss == "go; okay")
+        #expect(schedule.catalog.lesson(for: "unknown") == nil)
+        #expect(schedule.catalog.lesson(for: "行")?.gloss == "go; okay")
     }
 
     @Test func restoresSavedWordsAmongTheCharacters() {

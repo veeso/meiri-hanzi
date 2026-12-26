@@ -234,10 +234,10 @@ and the app.
 
 ## Today and lesson design
 
-`ios/App/MeiriHanziApp.swift` owns the Today, Saved, History and Search tabs,
-in that order. Refresh on activation and significant time changes. Drop a
+`ios/App/Application/HomeView.swift` owns the Today, Saved, History and Search
+tabs, in that order. Refresh on activation and significant time changes. Drop a
 selected date when it leaves the window. All tabs use
-`ios/App/LessonView.swift`.
+`ios/App/Features/Lesson/LessonView.swift`.
 
 Lead with the date, complete character on a practice grid, the name of the
 collection that supplied the character, primary pinyin, speech and meanings.
@@ -487,7 +487,9 @@ launches.
   `ios/Widget/glyphs.txt`, Kaiti outlines without medians written by
   `just strokes`, and falls back to text when an outline is missing. A word is
   set in text and shrinks to fit beside the seal. Tinted
-  and clear Home Screens drop the paper and tint the seal. Both families use the shared selection and calendar logic in `ios/Shared`.
+  and clear Home Screens drop the paper and tint the seal. Both families use the
+  saved selection in `ios/Shared` and the calendar logic in
+  `ios/Packages/MeiriHanziCore`.
 - Both widgets follow the daily words switch.
 - Supply today and seven future local midnights. Request a new timeline at
   the end. WidgetKit controls the actual refresh time.
