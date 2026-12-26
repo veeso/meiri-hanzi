@@ -18,3 +18,7 @@ android/local.properties
 *.jks
 *.keystore
 __pycache__/
+.idea/
+
+android/app/release/
+
