@@ -13,7 +13,7 @@ command refuses any other name, screen size or density.
 
 | Variable        | Virtual device | Android       | Screen      | Density |
 | --------------- | -------------- | ------------- | ----------- | ------- |
-| `PIXEL_SERIAL`  | `Pixel_10_Pro` | 17 (API 37.2) | 1280 × 2856 | 480 dpi |
+| `PIXEL_SERIAL`  | `Pixel_10`     | 17 (API 37.2) | 1080 × 2424 | 420 dpi |
 | `TABLET_SERIAL` | `Pixel_Tablet` | 16 (API 36)   | 2560 × 1600 | 320 dpi |
 
 ## Capture
@@ -22,7 +22,7 @@ It needs Google Chrome and ImageMagick (`magick`). Start both emulators, set
 to English, then run:
 
 ```sh
-emulator -avd Pixel_10_Pro -port 5556 -no-snapshot-save &
+emulator -avd Pixel_10 -port 5556 -no-snapshot-save &
 emulator -avd Pixel_Tablet -port 5558 -no-snapshot-save &
 PIXEL_SERIAL=emulator-5556 TABLET_SERIAL=emulator-5558 just assets_android
 ```
@@ -30,7 +30,7 @@ PIXEL_SERIAL=emulator-5556 TABLET_SERIAL=emulator-5558 just assets_android
 The run reinstalls the app, sets the clock to 09:41 on March 14, 2027 in
 Europe/Rome and shows a clean status bar, so every screen uses the lesson for
 行. It restores the clock and uninstalls the app when it finishes. It replaces
-`assets/Android/`, which Git ignores; commit nothing from it without approval.
+`assets/Android/`. Commit generated images only when explicitly requested.
 
 A debug-only activity, `PinWidgetActivity`, places the two widgets. Release
 builds do not contain it.

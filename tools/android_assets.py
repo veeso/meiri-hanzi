@@ -50,7 +50,7 @@ class Device:
 
 
 DEVICES = (
-    Device("Pixel10Pro", "Pixel_10_Pro", "PIXEL_SERIAL", (1280, 2856), 480, (1440, 2560)),
+    Device("Pixel10", "Pixel_10", "PIXEL_SERIAL", (1080, 2424), 420, (1440, 2560)),
     Device("PixelTablet", "Pixel_Tablet", "TABLET_SERIAL", (2560, 1600), 320, (2560, 1440)),
 )
 
@@ -219,6 +219,11 @@ def capture(emulator: Emulator) -> list[Path]:
     if emulator.find("March 14, 2027") is None:
         raise SystemExit(f"{emulator.serial}: the app does not show the controlled date")
     emulator.tap("Save lesson")
+    width, height = emulator.screen
+    if width > height:
+        # Scroll the tablet's left column until the practice controls clear the bottom bar.
+        x = str(width // 4)
+        emulator.shell("input", "swipe", x, str(height // 2), x, str(height // 3), "500")
     shots.append(emulator.capture("Lesson"))
 
     # Reading the screen takes longer than a stroke, so the same button is tapped again by position.

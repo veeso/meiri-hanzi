@@ -17,5 +17,4 @@ android/local.properties
 .kotlin/
 *.jks
 *.keystore
-assets/Android/
 __pycache__/

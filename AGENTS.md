@@ -81,13 +81,13 @@ changes" there.
 [first]: https://github.com/veeso-dev/meiri-hanzi/issues/7
 [pr-template]: PULL_REQUEST_TEMPLATE.md
 
-## App Store assets
+## Release assets
 
-Generate release assets under `assets/`. Keep them separate from the website
-assets in `site/assets/`. Do not commit generated release assets unless
-explicitly requested.
+By default, generate both App Store and Google Play assets under `assets/`.
+For a platform-specific request, regenerate only that platform. Keep website
+assets in `site/assets/`. Commit release assets only when explicitly requested.
 
-Before generating assets, check Apple's latest
+Before generating Apple assets, check Apple's latest
 [screenshot specifications][apple-screenshots] and
 [creative asset specifications][apple-creative-assets].
 
@@ -102,7 +102,7 @@ Before generating assets, check Apple's latest
 Keep raw screenshots separate from promotional screenshots so that the
 marketing layout can be changed without capturing the application again.
 
-### Screenshot dimensions
+### App Store screenshot dimensions
 
 All dimensions are width by height in pixels.
 
@@ -115,7 +115,7 @@ All dimensions are width by height in pixels.
 
 - Always generate the iPhone 18 Pro set at 1206 × 2622. This is the
   medium Dynamic Island display slot in App Store Connect.
-- Generate only the four sets in the table, including for website images.
+- For Apple devices, generate only these four sets, including for the website.
   Never generate iPhone Pro Max or iPhone Duo inner portrait screenshots.
 - Capture each device using its corresponding simulator whenever possible.
 - Never stretch screenshots to fit another aspect ratio.
@@ -256,16 +256,19 @@ release unless a visual change is requested.
 
 ### Google Play assets
 
-`just assets_android` produces two more sets, `Pixel10Pro` and `PixelTablet`,
-under `assets/Android/`. They do not change the four Apple sets above. Follow
-[Google Play assets](docs/android-assets.md).
+- Run `just assets_android` with the standard Pixel 10 (`Pixel10`) in
+  portrait and Pixel Tablet (`PixelTablet`) in landscape. Use the emulator
+  profiles and upload order in [Google Play assets](docs/android-assets.md).
+- Keep native captures, widget crops, eight store images per device and
+  shared artwork under `assets/Android/`. Review both contact sheets in
+  `android/build/assets/` and keep them out of the release archive.
 
 ### Export and validation
 
 Before delivering assets:
 
 - Export App Store images as 8-bit RGB PNG files in sRGB.
-- Remove alpha channels and transparency from upload-ready images.
+- Remove alpha from store screenshots. Keep the Play icon in 32-bit RGBA.
 - Verify the actual pixel dimensions of every exported file.
 - Check the display slot against App Store Connect's accepted dimensions.
 - Open every image and inspect the text, character, device frame and layout.
@@ -276,7 +279,7 @@ Before delivering assets:
 - Provide separate ZIP archives per device when requested.
 - Keep contact sheets, temporary scripts and simulator build products
   outside the release archive.
-- Do not upload assets to App Store Connect without explicit approval.
+- Get explicit approval before uploading to App Store Connect or Google Play.
 
 [apple-screenshots]: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/
 [apple-creative-assets]: https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/
