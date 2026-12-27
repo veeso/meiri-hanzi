@@ -2,4 +2,5 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
     <color name="window">#161311</color>    <color name="paper">#26211D</color>    <color name="ink">#F4EDE3</color>
+    <color name="ink_soft">#BBB0A4</color>
 </resources>

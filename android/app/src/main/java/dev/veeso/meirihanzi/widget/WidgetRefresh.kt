@@ -5,7 +5,9 @@ package dev.veeso.meirihanzi.widget
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
+import android.provider.Settings
 import androidx.glance.appwidget.updateAll
+import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
@@ -20,12 +22,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 
 /**
- * Keeps every placed widget current: at once on a change in the app, shortly after local midnight, and with a
- * periodic recovery in case Android delayed that. Each run reads the actual date.
+ * Keeps every placed widget current: at once on a change in the app, shortly after local midnight or a new font
+ * size, and with a periodic recovery in case Android delayed that. Each run reads the actual date.
  */
 object WidgetRefresh {
     private const val MIDNIGHT = "widget-midnight"
     private const val RECOVERY = "widget-recovery"
+    private const val FONT_SIZE = "widget-font-size"
 
     /** A widget that is still composing reloads when this changes. */
     internal val changes = MutableStateFlow(0)
@@ -41,6 +44,7 @@ object WidgetRefresh {
         if (!placed(context)) {
             work.cancelUniqueWork(MIDNIGHT)
             work.cancelUniqueWork(RECOVERY)
+            work.cancelUniqueWork(FONT_SIZE)
             return
         }
         changes.update { it + 1 }
@@ -64,6 +68,18 @@ object WidgetRefresh {
             ExistingPeriodicWorkPolicy.KEEP,
             PeriodicWorkRequestBuilder<RecoveryWorker>(6, TimeUnit.HOURS).build(),
         )
+        followFontSize(context, ExistingWorkPolicy.KEEP)
+    }
+
+    /** Waits for the next change of the font size setting, which the widgets fit their text to. */
+    internal fun followFontSize(context: Context, policy: ExistingWorkPolicy) {
+        val change = Constraints.Builder()
+            .addContentUriTrigger(Settings.System.getUriFor(Settings.System.FONT_SCALE), false)
+            .setTriggerContentUpdateDelay(Duration.ofSeconds(1))
+            .setTriggerContentMaxDelay(Duration.ofSeconds(5))
+            .build()
+        WorkManager.getInstance(context)
+            .enqueueUniqueWork(FONT_SIZE, policy, OneTimeWorkRequestBuilder<FontSizeWorker>().setConstraints(change).build())
     }
 }
 
@@ -86,6 +102,18 @@ class MidnightWorker(context: Context, parameters: WorkerParameters) : Coroutine
 class RecoveryWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     override suspend fun doWork(): Result {
         redraw(applicationContext, ExistingWorkPolicy.REPLACE)
+        return Result.success()
+    }
+}
+
+/** Fits the text to a new font size and waits for the next one. */
+class FontSizeWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
+    override suspend fun doWork(): Result {
+        redraw(applicationContext, ExistingWorkPolicy.REPLACE)
+        // Appended, because this run still counts as the one that waits.
+        if (WidgetRefresh.placed(applicationContext)) {
+            WidgetRefresh.followFontSize(applicationContext, ExistingWorkPolicy.APPEND_OR_REPLACE)
+        }
         return Result.success()
     }
 }

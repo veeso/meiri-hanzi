@@ -51,13 +51,14 @@ import dev.veeso.meirihanzi.catalog.Lesson
 import dev.veeso.meirihanzi.catalog.Reading
 import dev.veeso.meirihanzi.data.Settings
 import dev.veeso.meirihanzi.scheduling.Schedule
+import dev.veeso.meirihanzi.theme.hanzi
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
  * The lesson for a character or a word. Every route shows this view. [date] and [collection] are set only
- * for a lesson opened from the daily schedule.
+ * for a lesson opened from the daily schedule. Strokes play only while the lesson is [active].
  */
 @Composable
 fun Lesson(
@@ -70,13 +71,14 @@ fun Lesson(
     onOpen: (String) -> Unit,
     onSpeak: (String) -> Unit,
     modifier: Modifier = Modifier,
+    active: Boolean = true,
 ) {
     val word = if (catalog.lesson(spelling) == null) catalog.word(spelling) else null
     if (word != null) {
         WordLesson(word, date, catalog, onOpen, onSpeak, modifier)
     } else {
         val lesson = catalog.lesson(spelling) ?: Lesson.SAMPLE
-        HanziLesson(lesson, date, collection, catalog, settings, session, onOpen, onSpeak, modifier)
+        HanziLesson(lesson, date, collection, catalog, settings, session, onOpen, onSpeak, modifier, active)
     }
 }
 
@@ -91,6 +93,7 @@ private fun HanziLesson(
     onOpen: (String) -> Unit,
     onSpeak: (String) -> Unit,
     modifier: Modifier,
+    active: Boolean,
 ) {
     StudyColumns(
         modifier = modifier,
@@ -98,7 +101,7 @@ private fun HanziLesson(
             date?.let { LessonDate(it) }
             // In a short landscape window the date and the whole grid stay on screen.
             val width = height?.let { (it - 100.dp).coerceIn(150.dp, 360.dp) } ?: 290.dp
-            StrokePlayer(lesson.character, width, settings.speed, settings.autoPlay, session)
+            StrokePlayer(lesson.character, width, settings.speed, settings.autoPlay, session, active)
         },
         details = { alignment ->
             collection?.let { CollectionLabel(Schedule.collectionName(it)) }
@@ -177,7 +180,7 @@ internal fun StudyColumns(
 @Composable
 internal fun CharacterText(character: String, width: Dp) {
     val size = with(LocalDensity.current) { (width * 0.62f).toSp() }
-    Text(character, fontSize = size, modifier = Modifier.testTag("character"))
+    Text(hanzi(character), fontSize = size, modifier = Modifier.testTag("character"))
 }
 
 /** The square with the dashed guides of Chinese writing paper. */
@@ -273,7 +276,7 @@ internal fun ExampleSentence(sentence: Example) {
     Section("Example sentence") {
         // TalkBack reads the sentence, its pinyin and translation together.
         Column(Modifier.semantics(mergeDescendants = true) {}.testTag("exampleSentence")) {
-            Text(sentence.chinese, style = MaterialTheme.typography.titleLarge)
+            Text(hanzi(sentence.chinese), style = MaterialTheme.typography.titleLarge)
             Text(sentence.pinyin, style = serif(MaterialTheme.typography.bodyLarge))
             Secondary(sentence.english)
         }
@@ -290,7 +293,7 @@ private fun CommonWord(word: Example, onClick: (() -> Unit)?) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(word.chinese, style = MaterialTheme.typography.headlineSmall)
+            Text(hanzi(word.chinese), style = MaterialTheme.typography.headlineSmall)
             Text(word.pinyin, style = serif(MaterialTheme.typography.bodyLarge))
             Secondary(word.english)
         }

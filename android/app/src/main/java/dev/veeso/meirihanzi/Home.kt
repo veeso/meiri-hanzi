@@ -15,8 +15,12 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
@@ -43,6 +47,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -57,6 +62,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.TextFieldValue
@@ -98,11 +104,12 @@ private enum class Tab(val title: String) {
 
 /** Wires routes, the lifecycle and the clock. Each screen receives its data and reports actions. */
 @Composable
-fun Home(opens: Int, model: HomeViewModel = viewModel()) {
-    val settings by model.settings.collectAsStateWithLifecycle()
+fun Home(opens: Int, model: HomeViewModel) {
+    val saved by model.settings.collectAsStateWithLifecycle()
+    val settings = saved?.getOrNull()
     val state by model.state.collectAsStateWithLifecycle()
     FollowClock(model::refresh, model::activate)
-    AskAboutReminders(settings) { on -> model.edit { setReminder(on) } }
+    AskAboutReminders(settings) { on -> model.edit(daily = true) { setReminder(on) } }
     MeiriTheme(settings?.appearance ?: Appearance.SYSTEM) {
         when (val current = state) {
             is HomeState.Ready -> Study(model, current, opens)
@@ -111,6 +118,9 @@ fun Home(opens: Int, model: HomeViewModel = viewModel()) {
                 Text("Could not load the lessons.")
                 Button(model::load) { Text("Retry") }
             }
+        }
+        if (model.saveFailed) {
+            SaveFailedAlert { model.saveFailed = false }
         }
     }
 }
@@ -191,7 +201,11 @@ private fun rememberStack(): SnapshotStateList<String> = rememberSaveable(
     saver = listSaver(save = { it.toList() }, restore = { it.toMutableStateList() }),
 ) { emptyList<String>().toMutableStateList() }
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** Where a screen's position is kept. The History pager keeps one entry whatever date it shows. */
+private fun screen(tab: Tab, stack: List<String>, depth: Int): String =
+    "$tab/$depth/${if (tab == Tab.HISTORY && depth == 1) "date" else stack.getOrNull(depth - 1)}"
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun Study(model: HomeViewModel, state: HomeState.Ready, opens: Int) {
     var tab by rememberSaveable { mutableStateOf(Tab.TODAY) }
@@ -221,6 +235,14 @@ private fun Study(model: HomeViewModel, state: HomeState.Ready, opens: Int) {
     val open = stacks.flatMap { (entry, routes) -> routes.mapIndexed { depth, spelling -> "$entry/$depth/$spelling" } }
         .toSet() + "today/${today.spelling}" + "history/$historyDate/${historyDay?.spelling}"
     LaunchedEffect(open) { lessons.retain(open) }
+    // So do their positions: a lesson opened again starts at the top.
+    val kept = stacks.flatMap { (entry, routes) -> (1..routes.size).map { screen(entry, routes, it) } }.toSet()
+    val previous = remember { mutableSetOf<String>() }
+    LaunchedEffect(kept) {
+        (previous - kept).forEach(screens::removeState)
+        previous.clear()
+        previous += kept
+    }
     BackHandler(stack.isNotEmpty() || tab != Tab.TODAY) {
         if (stack.isEmpty()) tab = Tab.TODAY else stack.removeAt(stack.lastIndex)
     }
@@ -244,10 +266,13 @@ private fun Study(model: HomeViewModel, state: HomeState.Ready, opens: Int) {
     }
     val speak: (String) -> Unit = { text -> scope.launch { if (!mandarin.speak(text)) noVoice = true } }
 
+    // On a phone in landscape the keyboard leaves room for the lookup only without the title.
+    val short = LocalWindowInfo.current.containerDpSize.run { height < 480.dp && width > height }
+    val typing = tab == Tab.SEARCH && stack.isEmpty() && WindowInsets.isImeVisible
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
-            CenterAlignedTopAppBar(
+            if (!short || !typing) CenterAlignedTopAppBar(
                 title = { Text(title(tab, stack, state)) },
                 navigationIcon = {
                     if (stack.isNotEmpty()) {
@@ -294,23 +319,24 @@ private fun Study(model: HomeViewModel, state: HomeState.Ready, opens: Int) {
             }
         },
     ) { insets ->
-        // The History pager keeps one entry whatever date it shows.
-        val screen = if (tab == Tab.HISTORY && stack.size == 1) "date" else route
-        screens.SaveableStateProvider("$tab/${stack.size}/$screen") {
+        screens.SaveableStateProvider(screen(tab, stack, stack.size)) {
             val content = Modifier.padding(insets)
             val push: (String) -> Unit = { stack.add(it) }
 
             @Composable
-            fun Open(spelling: String, date: LocalDate?, collection: String?, key: String, modifier: Modifier) {
-                val session = lessons.session(key)
-                Lesson(spelling, date, collection, catalog, state.settings, session, push, speak, modifier)
+            fun Open(spelling: String, date: LocalDate?, collection: String?, route: String, modifier: Modifier, active: Boolean = true) {
+                val session = lessons.session(route)
+                // Another day or collection puts another lesson in the same place, which starts at the top.
+                key(date, spelling) {
+                    Lesson(spelling, date, collection, catalog, state.settings, session, push, speak, modifier, active)
+                }
             }
             when {
                 tab == Tab.HISTORY && stack.size == 1 -> historyDate?.let { date ->
-                    HistoryPager(state.days, date, { stack[0] = it.toString() }, content) { day ->
+                    HistoryPager(state.days, date, { stack[0] = it.toString() }, content) { day, active ->
                         // The spelling too: another collection puts another character on the same date.
                         val key = "history/${day.date}/${day.spelling}"
-                        Open(day.spelling, day.date, day.collection, key, Modifier)
+                        Open(day.spelling, day.date, day.collection, key, Modifier, active)
                     }
                 }
                 route != null -> Open(route, null, null, "$tab/${stack.lastIndex}/$route", content)
@@ -318,20 +344,24 @@ private fun Study(model: HomeViewModel, state: HomeState.Ready, opens: Int) {
                     Open(today.spelling, today.date, today.collection, "today/${today.spelling}", content)
                 tab == Tab.SAVED -> Saved(state.settings.bookmarks, catalog, push, content)
                 tab == Tab.HISTORY -> HistoryGrid(state.days, { stack.add(it.toString()) }, content)
-                else -> Search(model.query, { model.query = it }, catalog, push, content)
+                else -> {
+                    // The bar's height is already in the insets, and the keyboard covers the bar.
+                    val above = content.consumeWindowInsets(insets).imePadding()
+                    Search(model.query, { model.query = it }, catalog, push, short, above)
+                }
             }
         }
     }
 
     if (showingSettings) {
-        val actions = remember(model) {
+        val actions = remember(model, state.schedule) {
             SettingsActions(
-                setCollections = { model.edit { setCollections(it) } },
-                setIncludeWords = { model.edit { setIncludeWords(it) } },
+                toggleCollection = { model.edit(daily = true) { toggleCollection(it, state.schedule) } },
+                setIncludeWords = { model.edit(daily = true) { setIncludeWords(it) } },
                 setSpeed = { model.edit { setSpeed(it) } },
                 setAutoPlay = { model.edit { setAutoPlay(it) } },
                 setAppearance = { model.edit { setAppearance(it) } },
-                setReminder = { model.edit { setReminder(it) } },
+                setReminder = { model.edit(daily = true) { setReminder(it) } },
             )
         }
         SettingsSheet(state.settings, state.selection, actions) { showingSettings = false }
@@ -376,6 +406,17 @@ private fun BookmarkButton(saved: Boolean, onToggle: () -> Unit) {
             tint = MaterialTheme.colorScheme.primary,
         )
     }
+}
+
+/** The screen still shows the choice as it was. */
+@Composable
+private fun SaveFailedAlert(onClose: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text("Change not saved") },
+        text = { Text("Your device could not store it. Check that it has free space, then try again.") },
+        confirmButton = { TextButton(onClose) { Text("OK") } },
+    )
 }
 
 /** Explains how to get a voice when speech found none. */

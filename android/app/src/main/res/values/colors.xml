@@ -3,4 +3,5 @@
 <resources>
     <color name="vermilion">#DE2910</color>
     <color name="window">#FBF7F0</color>    <color name="paper">#FBF7F0</color>    <color name="ink">#1F1B18</color>
+    <color name="ink_soft">#655D54</color>
 </resources>

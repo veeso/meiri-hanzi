@@ -17,20 +17,25 @@ import dev.veeso.meirihanzi.reminder.ReminderScheduler
 import dev.veeso.meirihanzi.scheduling.Day
 import dev.veeso.meirihanzi.scheduling.Schedule
 import dev.veeso.meirihanzi.widget.WidgetRefresh
+import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 sealed interface HomeState {
     data object Loading : HomeState
 
-    /** The bundled lessons did not load. No other lesson stands in for them. */
+    /** The bundled lessons or the saved choices could not be read. Nothing stands in for them. */
     data object Failed : HomeState
 
     data class Ready(
@@ -49,21 +54,38 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     /** The Search field. It lives in memory only: nothing typed there is stored. */
     var query by mutableStateOf(TextFieldValue())
 
+    /** Set when a choice could not be saved, until the learner has read about it. */
+    var saveFailed by mutableStateOf(false)
+
     private val today = MutableStateFlow(AppClock.today())
     private val loaded = MutableStateFlow<Result<Schedule>?>(null)
+    private val saved = MutableStateFlow<Result<Settings>?>(null)
+    private var reading: Job? = null
 
-    /** `null` until the saved choices are read, so that a forced appearance never flashes the other one. */
-    val settings: StateFlow<Settings?> = preferences.state.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    /** `null` until the saved choices are read. A failure stays until [load] reads them again. */
+    val settings: StateFlow<Result<Settings>?> = saved
 
-    val state: StateFlow<HomeState> = combine(loaded, preferences.state, today) { result, settings, date ->
+    /** Mixing many collections is slow, so only what picks the lessons rebuilds the days. */
+    private val days: Flow<List<Day>?> = combine(
+        loaded,
+        saved.map { it?.getOrNull()?.run { collections to includeWords } }.distinctUntilChanged(),
+        today,
+    ) { result, choice, date ->
         val schedule = result?.getOrNull()
+        if (schedule == null || choice == null) return@combine null
+        val (collections, words) = choice
+        schedule.recent(date, schedule.selection(collections), words)
+    }
+
+    val state: StateFlow<HomeState> = combine(loaded, saved, days) { result, choices, days ->
+        val schedule = result?.getOrNull()
+        val settings = choices?.getOrNull()
         when {
-            result == null -> HomeState.Loading
-            schedule == null -> HomeState.Failed
-            else -> {
-                val selection = schedule.selection(settings.collections)
-                HomeState.Ready(schedule, settings, selection, schedule.recent(date, selection, settings.includeWords))
-            }
+            result?.isFailure == true || choices?.isFailure == true -> HomeState.Failed
+            schedule == null || settings == null -> HomeState.Loading
+            // The lessons have loaded and their days follow.
+            days == null -> HomeState.Loading
+            else -> HomeState.Ready(schedule, settings, schedule.selection(settings.collections), days)
         }
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.Eagerly, HomeState.Loading)
 
@@ -82,6 +104,16 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 Result.failure(error)
             }
         }
+        // Still running unless the last read failed.
+        if (reading?.isActive == true) return
+        saved.value = null
+        reading = viewModelScope.launch {
+            try {
+                preferences.state.collect { saved.value = Result.success(it) }
+            } catch (error: IOException) {
+                saved.value = Result.failure(error)
+            }
+        }
     }
 
     /** Call when the date may have changed: midnight, a return to the app or a new clock or time zone. */
@@ -95,16 +127,25 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
      */
     fun activate() {
         viewModelScope.launch {
-            ReminderScheduler.activate(getApplication())
+            try {
+                ReminderScheduler.activate(getApplication())
+            } catch (_: IOException) {
+                // The dates stay as saved, and the next visit tries again.
+            }
             WidgetRefresh.refresh(getApplication())
         }
     }
 
-    /** Saves a choice. Reminders and widgets follow it at once. */
-    fun edit(change: suspend Preferences.() -> Unit) {
+    /** Saves a choice. Reminders and widgets follow at once when it is a [daily] one, which they depend on. */
+    fun edit(daily: Boolean = false, change: suspend Preferences.() -> Unit) {
         viewModelScope.launch {
-            preferences.change()
-            activate()
+            try {
+                preferences.change()
+            } catch (_: IOException) {
+                saveFailed = true
+                return@launch
+            }
+            if (daily) activate()
         }
     }
 }

@@ -13,6 +13,9 @@ class LessonSession {
     /** `null` until loaded, empty when the character has no usable diagram. */
     internal var strokes by mutableStateOf<List<Stroke>?>(null)
     internal var playback by mutableStateOf<Playback?>(null)
+
+    /** Whether automatic playback has yet to start, because the lesson has not been the one on screen. */
+    internal var waiting = false
     internal var practice by mutableStateOf<Practice?>(null)
     internal var showGuides by mutableStateOf(true)
     internal var restarts by mutableIntStateOf(0)

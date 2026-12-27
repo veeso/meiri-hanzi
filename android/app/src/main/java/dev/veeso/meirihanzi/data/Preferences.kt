@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import dev.veeso.meirihanzi.scheduling.Schedule
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -68,8 +69,13 @@ class Preferences(context: Context) {
         )
     }
 
-    suspend fun setCollections(ids: List<String>) {
-        store.edit { it[COLLECTIONS] = ids.joinToString(",") }
+    /** Adds or removes one collection in one atomic edit, so that quick taps all count. The last one stays. */
+    suspend fun toggleCollection(id: String, schedule: Schedule) {
+        store.edit {
+            val selected = schedule.selection(it[COLLECTIONS])
+            val changed = if (id in selected) selected - id else selected + id
+            if (changed.isNotEmpty()) it[COLLECTIONS] = changed.joinToString(",")
+        }
     }
 
     suspend fun setIncludeWords(include: Boolean) {

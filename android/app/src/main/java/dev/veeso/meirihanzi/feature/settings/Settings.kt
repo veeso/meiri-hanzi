@@ -66,6 +66,7 @@ import dev.veeso.meirihanzi.data.StrokeData
 import dev.veeso.meirihanzi.data.StrokeSpeed
 import dev.veeso.meirihanzi.reminder.ReminderScheduler
 import dev.veeso.meirihanzi.scheduling.Schedule
+import dev.veeso.meirihanzi.theme.hanzi
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import kotlinx.coroutines.Dispatchers
@@ -74,7 +75,7 @@ import kotlinx.coroutines.withContext
 
 /** What the learner can change from the sheet. */
 class SettingsActions(
-    val setCollections: (List<String>) -> Unit,
+    val toggleCollection: (String) -> Unit,
     val setIncludeWords: (Boolean) -> Unit,
     val setSpeed: (StrokeSpeed) -> Unit,
     val setAutoPlay: (Boolean) -> Unit,
@@ -143,7 +144,7 @@ private fun LazyListScope.preferences(
                         // At least one collection stays selected.
                         enabled = !selected || selection.size > 1,
                         role = Role.Checkbox,
-                    ) { on -> actions.setCollections(if (on) selection + choice.id else selection - choice.id) }
+                    ) { actions.toggleCollection(choice.id) }
                     .row(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -284,7 +285,7 @@ private const val WEBSITE = "https://meiri-hanzi.veeso.dev/"
 private const val REPOSITORY = "https://github.com/veeso/meiri-hanzi"
 
 private fun LazyListScope.paragraph(text: String) {
-    item { Text(text, Modifier.padding(horizontal = 24.dp, vertical = 8.dp)) }
+    item { Text(hanzi(text), Modifier.padding(horizontal = 24.dp, vertical = 8.dp)) }
 }
 
 private fun LazyListScope.link(title: String, url: String) {

@@ -17,8 +17,8 @@ class CharacterStrokes(
 )
 
 /**
- * Reads `strokes.json` for one character at a time, so that the large file is never held in memory and
- * only a lesson that is opened pays for it.
+ * Reads the strokes of one character at a time. The build also cuts `strokes.json` into small files of the same
+ * format, so that a lesson never waits for the whole of it.
  */
 object StrokeData {
     private val cache = LruCache<String, CharacterStrokes>(16)
@@ -32,7 +32,7 @@ object StrokeData {
     /** The dated Arphic notice that travels with the outlines. */
     suspend fun notice(context: Context): String? = withContext(Dispatchers.IO) {
         runCatching {
-            open(context).use { reader ->
+            open(context, "strokes.json").use { reader ->
                 reader.beginObject()
                 while (reader.hasNext()) {
                     if (reader.nextName() == "notice") return@use reader.nextString()
@@ -75,10 +75,13 @@ object StrokeData {
         return path.takeUnless { it.isEmpty }
     }
 
-    private fun open(context: Context) =
-        JsonReader(context.applicationContext.assets.open("strokes.json").bufferedReader())
+    private fun open(context: Context, asset: String) =
+        JsonReader(context.applicationContext.assets.open(asset).bufferedReader())
 
-    private fun read(context: Context, character: String): CharacterStrokes? = open(context).use { reader ->
+    /** The file that `SplitStrokes` in `build.gradle.kts` puts [character] in. */
+    private fun block(character: String) = "strokes/${(character.codePointAt(0) shr 6).toString(16)}.json"
+
+    private fun read(context: Context, character: String): CharacterStrokes? = open(context, block(character)).use { reader ->
         var outlines: List<String>? = null
         var medians: List<FloatArray>? = null
         reader.beginObject()

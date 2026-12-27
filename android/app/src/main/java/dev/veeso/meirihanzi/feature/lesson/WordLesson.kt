@@ -41,6 +41,7 @@ import dev.veeso.meirihanzi.catalog.Catalog
 import dev.veeso.meirihanzi.catalog.Lesson
 import dev.veeso.meirihanzi.catalog.WordLesson
 import dev.veeso.meirihanzi.scheduling.Schedule
+import dev.veeso.meirihanzi.theme.hanzi
 import java.time.LocalDate
 import kotlinx.coroutines.launch
 
@@ -63,7 +64,7 @@ internal fun WordLesson(
         primary = {
             date?.let { LessonDate(it) }
             Text(
-                word.chinese,
+                hanzi(word.chinese),
                 fontSize = 56.sp,
                 lineHeight = 64.sp,
                 textAlign = TextAlign.Center,
@@ -82,7 +83,7 @@ internal fun WordLesson(
                             .testTag("component-$index")
                             .semantics { contentDescription = "${lesson.character}, character ${index + 1} of ${characters.size}" },
                     ) {
-                        Text(lesson.character, fontSize = 22.sp, modifier = Modifier.wrapContentSize().padding(8.dp))
+                        Text(hanzi(lesson.character), fontSize = 22.sp, modifier = Modifier.wrapContentSize().padding(8.dp))
                     }
                 }
             }
@@ -124,7 +125,7 @@ private fun CharacterCard(lesson: Lesson, modifier: Modifier, onOpen: (String) -
             verticalArrangement = Arrangement.spacedBy(4.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(lesson.character, fontSize = 72.sp, lineHeight = 80.sp)
+            Text(hanzi(lesson.character), fontSize = 72.sp, lineHeight = 80.sp)
             Text(lesson.pinyin, style = serif(MaterialTheme.typography.titleLarge))
             Text(lesson.gloss, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
             Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {

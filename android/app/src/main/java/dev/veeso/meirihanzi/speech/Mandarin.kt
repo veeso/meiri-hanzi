@@ -8,18 +8,28 @@ import android.speech.tts.Voice
 import kotlinx.coroutines.CompletableDeferred
 
 /** Speaks one reading or word at a time with a Mandarin voice installed on the device. */
-class Mandarin(context: Context) {
-    private val started = CompletableDeferred<Boolean>()
-    private val engine = TextToSpeech(context.applicationContext) {
-        started.complete(it == TextToSpeech.SUCCESS)
-    }
+class Mandarin(
+    private val context: Context,
+    private val create: (Context, TextToSpeech.OnInitListener) -> TextToSpeech = ::TextToSpeech,
+) {
+    private var started = CompletableDeferred<Boolean>()
+    private var engine = start(started)
 
     /** Counts [stop] calls, so that a request made before the engine was ready does not speak afterwards. */
     private var stops = 0
 
+    private fun start(result: CompletableDeferred<Boolean>): TextToSpeech =
+        create(context.applicationContext) { result.complete(it == TextToSpeech.SUCCESS) }
+
     /** Cuts off the previous utterance. Returns false, saying nothing, without an offline zh-CN voice. */
     suspend fun speak(text: String): Boolean {
         val requested = stops
+        // An engine that failed to start never recovers, but the learner may have fixed the settings since.
+        if (started.isCompleted && !started.await()) {
+            engine.shutdown()
+            started = CompletableDeferred()
+            engine = start(started)
+        }
         if (!started.await()) return false
         val voice = offlineVoice() ?: return false
         if (requested != stops) return true

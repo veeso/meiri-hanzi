@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import dev.veeso.meirihanzi.reminder.ReminderScheduler
 import dev.veeso.meirihanzi.widget.WidgetRefresh
+import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -18,7 +19,11 @@ class ClockReceiver : BroadcastReceiver() {
         val pending = goAsync()
         CoroutineScope(Dispatchers.Default).launch {
             try {
-                ReminderScheduler.reconcile(context.applicationContext)
+                try {
+                    ReminderScheduler.reconcile(context.applicationContext)
+                } catch (_: IOException) {
+                    // The settings cannot be read. The queued reminder stays and checks the day when it runs.
+                }
                 WidgetRefresh.refresh(context.applicationContext)
             } finally {
                 pending.finish()

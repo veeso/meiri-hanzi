@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- The Chinese locale keeps Hanzi in their simplified shapes whatever the device's languages. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_text"
+    android:ellipsize="end"
+    android:layout_height="wrap_content"
+    android:layout_width="wrap_content"
+    android:maxLines="1"
+    android:textColor="@color/ink"
+    android:textLocale="zh-Hans-CN"
+    android:textStyle="bold" />

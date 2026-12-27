@@ -6,6 +6,7 @@
     <string name="widget_square_description">Today\'s character or word on rice paper.</string>
     <string name="widget_rectangle">Hanzi of the day, wide</string>
     <string name="widget_rectangle_description">Today\'s character or word with its pinyin and meaning.</string>
+    <string name="widget_seal" translatable="false">每日\n汉字</string>
     <!-- The sample lesson in the widget picker. -->
     <string name="widget_sample_spelling" translatable="false">想</string>
     <string name="widget_sample_pinyin" translatable="false">xiǎng</string>
