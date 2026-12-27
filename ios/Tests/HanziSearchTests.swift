@@ -10,9 +10,9 @@ struct HanziSearchTests {
         let cases: [(String, HanziSearch)] = [
             ("", .empty), (" \n\t", .empty), ("龘", .unknown("龘")),
             ("学 生", .invalid), ("。", .invalid), ("👩‍💻", .invalid),
-            ("x", .noResults("x")), (" xyz ", .noResults("xyz")), ("xv", .noResults("xv")),
+            (" xyz ", .noResults("xyz")), ("xv", .noResults("xv")),
             ("ma ma", .invalid), ("ma3", .invalid), ("fēi1", .invalid), ("fêi", .invalid), ("māā", .noResults("māā")),
-            ("学ma", .invalid), ("ma!", .invalid), ("zhuangx", .noResults("zhuangx")), (" 龘学 ", .noResults("龘学")),
+            ("学ma", .invalid), ("ma!", .invalid), ("zhuangq", .noResults("zhuangq")), (" 龘学 ", .noResults("龘学")),
             ("xuéshèng", .noResults("xuéshèng")), ("xuésheng", .noResults("xuésheng")),
             ("xue--sheng", .invalid),
         ]
@@ -31,7 +31,9 @@ struct HanziSearchTests {
             let characters = hits.map(\.character)
             #expect(characters.contains("飞") && characters.contains("非"))
             #expect(!characters.contains("肥")) // féi
-            #expect(hits.allSatisfy { $0.readings.map(\.pinyin) == ["fēi"] })
+            #expect(hits.allSatisfy { hit in
+                hit.readings.allSatisfy { $0.pinyin.lowercased().hasPrefix("fēi") }
+            })
         }
         for (query, found, missing) in [("nǚ", "女", "努"), ("nǔ", "努", "女"), ("háng", "行", "夯")] {
             guard case let .pinyin(hits) = HanziSearch(query, catalog: Schedule.shared.catalog) else {
@@ -77,7 +79,7 @@ struct HanziSearchTests {
         let student = HanziSearch.Hit(character: "学生", readings: [
             .init(pinyin: "xuéshēng", meanings: ["student"]),
         ])
-        #expect(HanziSearch(" 学生 ", catalog: Schedule.shared.catalog) == .match(student))
+        #expect(HanziSearch(" 学生 ", catalog: Schedule.shared.catalog) == .hanzi([student]))
         for input in ["xuesheng", "xuéshēng"] {
             #expect(HanziSearch(input, catalog: Schedule.shared.catalog) == .pinyin([student]))
         }
@@ -87,7 +89,7 @@ struct HanziSearchTests {
         for (query, spellings) in [
             ("lvxing", ["履行", "旅行"]), ("lǚxíng", ["履行", "旅行"]),
             ("yī ge", ["一个"]), ("yige", ["一个"]),
-            ("shàng’àn", ["上岸"]), ("shangan", ["上岸"]),
+            ("shàng’àn", ["上岸"]), ("shangan", ["上岸", "山冈"]),
             ("yīfān-fēngshùn", ["一帆风顺"]), ("yifanfengshun", ["一帆风顺"]),
         ] {
             guard case let .pinyin(rows) = HanziSearch(query, catalog: Schedule.shared.catalog) else {
@@ -97,5 +99,28 @@ struct HanziSearchTests {
             #expect(rows.map(\.character) == spellings)
         }
         #expect(HanziSearch("luxing", catalog: Schedule.shared.catalog) == .noResults("luxing"))
+    }
+
+    @Test func matchesOnlyPrefixesAndRanksExactWordsFirst() throws {
+        let index = HanziSearch.Index(catalog: Schedule.shared.catalog)
+        func rows(_ text: String) -> [String] {
+            let result = index.search(text)
+            guard case let .pinyin(hits) = result else {
+                Issue.record("Expected pinyin for \(text)")
+                return []
+            }
+            return hits.map(\.character)
+        }
+        #expect(rows("pingg") == ["苹果", "苹果汁", "苹果派", "评估"])
+        #expect(rows("pínggu") == ["苹果", "苹果汁", "苹果派"])
+        #expect(!rows("guo").contains("苹果"))
+        #expect(!rows("hang").contains("上")) // shàng
+        #expect(rows("shàng’").contains("上岸"))
+        #expect(rows("zhōngg").contains("中国")) // Zhōngguó
+        #expect(rows("tai'e").contains("胎儿")) // tāi’ér
+        let jie = rows("jie")
+        let exact = try #require(jie.firstIndex(of: "饥饿"))
+        let partial = try #require(jie.firstIndex(of: "介意"))
+        #expect(exact < partial)
     }
 }

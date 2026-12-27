@@ -41,7 +41,7 @@ final class SearchTests: XCTestCase {
             let field = app.textFields["hanziQuery"]
             field.tap()
             field.typeText("学")
-            app.buttons["searchLesson"].tap()
+            app.buttons.matching(identifier: "searchLesson").firstMatch.tap()
             let student = app.buttons.matching(identifier: "commonWord")
                 .matching(NSPredicate(format: "label BEGINSWITH %@", "学生")).firstMatch
             for _ in 0 ..< 4 where !student.isHittable {
@@ -120,7 +120,7 @@ final class SearchTests: XCTestCase {
         let field = app.textFields["hanziQuery"]
         field.tap()
         field.typeText("学")
-        let row = app.buttons["searchLesson"]
+        let row = app.buttons.matching(identifier: "searchLesson").firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         XCTAssertEqual(row.label, "学, xué, learn; study")
         row.tap()
@@ -193,7 +193,7 @@ final class SearchTests: XCTestCase {
         clear.tap()
         XCTAssertTrue(app.staticTexts["Find a character or word"].waitForExistence(timeout: 5))
         field.typeText("ri\n")
-        let row = app.buttons["searchLesson"]
+        let row = app.buttons.matching(identifier: "searchLesson").firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         XCTAssertEqual(row.label, "日, rì, sun; day")
         XCTAssertFalse(app.buttons["lessonBookmark"].exists)
@@ -280,5 +280,27 @@ final class SearchTests: XCTestCase {
         let first = rows.matching(NSPredicate(format: "label CONTAINS %@", "jīn")).firstMatch
         XCTAssertTrue(first.waitForExistence(timeout: 5))
         XCTAssertEqual(rows.element(boundBy: 0).frame.minY, top, accuracy: 1)
+    }
+
+    @MainActor
+    func testPrefixSubmitRequiresExactSpelling() {
+        let app = launch()
+        app.tabBars.buttons["Search"].tap()
+        let field = app.textFields["hanziQuery"]
+        let rows = app.buttons.matching(identifier: "searchLesson")
+        field.tap()
+        field.typeText("一丝\n")
+        XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(rows.firstMatch.label.hasPrefix("一丝不苟,"))
+        app.buttons["clearHanzi"].tap()
+        field.tap()
+        field.typeText("苹")
+        XCTAssertTrue(rows.element(boundBy: 1).waitForExistence(timeout: 5))
+        XCTAssertTrue(rows.firstMatch.label.hasPrefix("苹,"))
+        XCTAssertTrue(rows.element(boundBy: 1).label.hasPrefix("苹果,"))
+        field.typeText("果\n")
+        let title = app.staticTexts["wordSpelling"]
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertEqual(title.label, "苹果")
     }
 }

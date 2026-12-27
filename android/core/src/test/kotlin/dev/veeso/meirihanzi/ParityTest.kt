@@ -9,6 +9,7 @@ import dev.veeso.meirihanzi.catalog.Version
 import dev.veeso.meirihanzi.catalog.WordLesson
 import dev.veeso.meirihanzi.scheduling.Schedule
 import dev.veeso.meirihanzi.search.Kind
+import dev.veeso.meirihanzi.search.Results
 import dev.veeso.meirihanzi.search.search
 import java.io.File
 import java.time.LocalDate
@@ -86,5 +87,57 @@ class ParityTest {
         assertEquals(Kind.UNKNOWN, find("龘").kind)
         assertEquals(Kind.EMPTY, find(" ").kind)
         assertEquals(Kind.NO_RESULTS, find("xyz").kind)
+    }
+
+    @Test fun prefixSearch() {
+        fun rows(q: String) = catalog.search(q).spellings
+        assertEquals(listOf("苹果", "苹果汁", "苹果派", "评估"), rows("pingg"))
+        assertEquals(listOf("苹果", "苹果汁", "苹果派"), rows("pínggu"))
+        assertFalse("苹果" in rows("guo"))
+        assertFalse("苹果" in rows("果"))
+        // shàng
+        assertFalse("上" in rows("hang"))
+        assertTrue("上岸" in rows("shàng’"))
+        // Zhōngguó
+        assertTrue("中国" in rows("zhōngg"))
+        // tāi’ér
+        assertTrue("胎儿" in rows("tai'e"))
+        // The longest syllable still lists characters.
+        assertTrue("装" in rows("zhuang"))
+        assertEquals(Kind.INVALID, catalog.search("xue--sheng").kind)
+        assertEquals(listOf("苹", "苹果", "苹果汁", "苹果派"), rows("苹"))
+        // 行 is also read háng.
+        assertEquals(listOf("xíng"), catalog.search("行").hits.first().pinyin)
+        assertEquals(Kind.NO_RESULTS, catalog.search("龘学").kind)
+        val jie = rows("jie")
+        assertTrue(jie.indexOf("饥饿") in 0 until jie.indexOf("介意"))
+        val ba = catalog.search("ba").hits
+        assertEquals(listOf("ba", "bā"), ba.single { it.spelling == "吧" }.pinyin)
+        // 办 comes before 扒 in the catalog.
+        assertTrue(ba.indexOfFirst { it.spelling == "扒" } in
+            0 until ba.indexOfFirst { it.spelling == "办" })
+    }
+
+    /** Orders the bundled catalog has no entry for. */
+    @Test fun exactAbovePartial() {
+        val small = Catalog(
+            listOf(
+                Lesson("白", listOf(Reading("bái", listOf("white"))), emptyList()),
+                Lesson("伯", listOf(Reading("bǎi", listOf("hundred")), Reading("bā", listOf("eight"))), emptyList()),
+                Lesson("香", listOf(Reading("xiāng", listOf("fragrant"))), emptyList()),
+            ),
+            words = listOf(WordLesson("爸爸", "bàba", "dad"), WordLesson("西安", "xī'ān", "Xi'an")),
+        )
+        // One exact reading lifts the character, which keeps its longer reading in lesson order.
+        val ba = small.search("ba").hits
+        // Partial characters come before partial words.
+        assertEquals(listOf("伯", "白", "爸爸"), ba.map { it.spelling })
+        assertEquals(listOf("bǎi", "bā"), ba.first().pinyin)
+        assertEquals(listOf("西安", "香"), small.search("xian").spellings)
+        // A separator may be typed where the word prints it, here without tones, or left out, here with tones.
+        assertEquals(listOf("西安"), small.search("xi'").spellings)
+        assertEquals(listOf("西安"), small.search("xīā").spellings)
+        // 西 has no lesson and starts a word.
+        assertEquals(Results(Kind.PREFIX, "西", small.search("西安").hits), small.search("西"))
     }
 }

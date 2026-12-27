@@ -5,20 +5,26 @@ package dev.veeso.meirihanzi.search
 import dev.veeso.meirihanzi.catalog.Catalog
 import dev.veeso.meirihanzi.catalog.Reading
 import dev.veeso.meirihanzi.catalog.WordLesson
+import dev.veeso.meirihanzi.catalog.composed
+import dev.veeso.meirihanzi.catalog.folded
+import dev.veeso.meirihanzi.catalog.separators
 import dev.veeso.meirihanzi.catalog.toneless
-import java.text.Normalizer
-import java.util.Locale
 
 /** What the committed text in the Search field resolves to. */
 enum class Kind {
     EMPTY,
     /** Anything other than Hanzi or pinyin. */
     INVALID,
-    /** A single Hanzi without a lesson. */
+    /** A single Hanzi without a lesson that starts no word. */
     UNKNOWN,
-    /** A Hanzi or a whole word, spelled exactly. */
+    /** The Hanzi or word spelled exactly, then the words whose spelling starts with it. */
     MATCH,
-    /** The characters and then the words read as the typed pinyin, each in catalog order. */
+    /** Words whose spelling starts with the typed Hanzi, none spelled exactly so. */
+    PREFIX,
+    /**
+     * What is read exactly as the typed pinyin, then what starts with it. Each group lists characters and
+     * then words, in catalog order.
+     */
     PINYIN,
     /** Hanzi or pinyin that no lesson matches. */
     NO_RESULTS,
@@ -33,9 +39,6 @@ data class Hit(val spelling: String, val readings: List<Reading>) {
 data class Results(val kind: Kind, val text: String, val hits: List<Hit> = emptyList()) {
     val spellings: List<String> get() = hits.map { it.spelling }
 }
-
-/** What can stand between the syllables of a word's pinyin. */
-private val separators = setOf(' ', '-', '\'')
 
 /** Looks up Hanzi or pinyin in the whole catalog, whatever the date or selected collections. */
 fun Catalog.search(text: String): Results {
@@ -54,12 +57,19 @@ fun Catalog.search(text: String): Results {
 }
 
 private fun Catalog.hanzi(input: String): Results {
-    if (input.codePointCount(0, input.length) == 1) {
-        val lesson = lesson(input) ?: return Results(Kind.UNKNOWN, input)
-        return Results(Kind.MATCH, input, listOf(Hit(lesson.character, lesson.readings.take(1))))
+    val isCharacter = input.codePointCount(0, input.length) == 1
+    val exact = if (isCharacter) {
+        lesson(input)?.let { Hit(it.character, it.readings.take(1)) }
+    } else {
+        word(input)?.hit()
     }
-    val word = word(input) ?: return Results(Kind.NO_RESULTS, input)
-    return Results(Kind.MATCH, input, listOf(word.hit()))
+    val longer = words.filter { it.chinese != input && it.chinese.startsWith(input) }.map { it.hit() }
+    return when {
+        exact != null -> Results(Kind.MATCH, input, listOf(exact) + longer)
+        longer.isNotEmpty() -> Results(Kind.PREFIX, input, longer)
+        isCharacter -> Results(Kind.UNKNOWN, input)
+        else -> Results(Kind.NO_RESULTS, input)
+    }
 }
 
 private fun Catalog.pinyin(input: String, query: String, toneless: String, letters: String): Results {
@@ -67,30 +77,29 @@ private fun Catalog.pinyin(input: String, query: String, toneless: String, lette
     val isMarked = query != toneless
     // Separators must stand where the catalog puts them. Without any, the query matches joined syllables.
     val isSeparated = toneless != letters
+    val exact = mutableListOf<Hit>()
+    val partial = mutableListOf<Hit>()
     // zhuang is the longest syllable.
-    val characters = if (letters.length > 6) {
-        emptyList()
-    } else {
-        lessons.mapNotNull { lesson ->
-            val readings = lesson.readings.filter {
-                if (isMarked) {
-                    composed(it.pinyin.lowercase(Locale.ROOT)) == query
-                } else {
-                    composed(toneless(it.pinyin)) == query
-                }
+    if (letters.length <= 6) {
+        for ((index, lesson) in lessons.withIndex()) {
+            var isExact = false
+            val readings = lesson.readings.filterIndexed { position, _ ->
+                val spelled = characterKeys[index][position].spelled(isMarked, isSeparated)
+                if (spelled == query) isExact = true
+                spelled.startsWith(query)
             }
-            if (readings.isEmpty()) null else Hit(lesson.character, readings)
+            if (readings.isNotEmpty()) (if (isExact) exact else partial).add(Hit(lesson.character, readings))
         }
     }
-    val matching = words.filter { word ->
-        // Most words fail on length, which spares folding the whole catalog on every keystroke.
-        if (word.pinyin.count { it.isLetter() } != letters.length) return@filter false
-        var reading = folded(word.pinyin)
-        if (!isMarked) reading = toneless(reading)
-        if (!isSeparated) reading = reading.filterNot { it in separators }
-        composed(reading) == query
+    for ((index, word) in words.withIndex()) {
+        val spelled = wordKeys[index].spelled(isMarked, isSeparated)
+        if (spelled == query) {
+            exact.add(word.hit())
+        } else if (spelled.startsWith(query)) {
+            partial.add(word.hit())
+        }
     }
-    val hits = characters + matching.map { it.hit() }
+    val hits = exact + partial
     return when {
         hits.isNotEmpty() -> Results(Kind.PINYIN, input, hits)
         isSeparated -> Results(Kind.INVALID, input)
@@ -99,8 +108,3 @@ private fun Catalog.pinyin(input: String, query: String, toneless: String, lette
 }
 
 private fun WordLesson.hit() = Hit(chinese, listOf(Reading(pinyin, listOf(english))))
-
-private fun composed(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFC)
-
-/** Lowercase with straight apostrophes, as a keyboard may type a curly one. */
-private fun folded(pinyin: String): String = pinyin.lowercase(Locale.ROOT).replace('’', '\'')

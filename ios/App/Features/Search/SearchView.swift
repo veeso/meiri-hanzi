@@ -10,6 +10,8 @@ struct SearchView: View {
     @Binding var path: [String]
     @State private var isComposing = false
     @State private var isEditing = false
+    /// Prepared when Search first appears, so that launch never pays for it.
+    @State private var index: HanziSearch.Index?
 
     var body: some View {
         VStack(spacing: 12) {
@@ -26,6 +28,9 @@ struct SearchView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(uiColor: .systemGroupedBackground))
+        .onAppear {
+            if index == nil { index = HanziSearch.Index(catalog: schedule.catalog) }
+        }
         .navigationTitle("Search")
         .navigationBarTitleDisplayMode(.large)
         .navigationDestination(for: String.self) { spelling in
@@ -84,23 +89,25 @@ struct SearchView: View {
     }
 
     @ViewBuilder private var result: some View {
-        switch HanziSearch(query, catalog: schedule.catalog) {
-        case .empty:
-            CenteredMessage(systemImage: "magnifyingglass", title: "Find a character or word",
-                            detail: "Enter simplified Hanzi or pinyin, with or without tones.")
-        case let .unknown(character):
-            CenteredMessage(systemImage: "magnifyingglass", title: "No lesson for “\(character)”",
-                            detail: "Try another simplified Hanzi.")
-        case let .noResults(text):
-            CenteredMessage(systemImage: "magnifyingglass", title: "No results for “\(text)”",
-                            detail: "Try another character, word or pinyin spelling.")
-        case .invalid:
-            CenteredMessage(systemImage: "magnifyingglass", title: "Enter Hanzi or pinyin",
-                            detail: "Try 学, 学生 or xuesheng.")
-        case let .match(hit):
-            list([hit])
-        case let .pinyin(hits):
-            list(hits)
+        if let search = index?.search(query) {
+            switch search {
+            case .empty:
+                CenteredMessage(systemImage: "magnifyingglass", title: "Find a character or word",
+                                detail: "Enter simplified Hanzi or pinyin, with or without tones.")
+            case let .unknown(character):
+                CenteredMessage(systemImage: "magnifyingglass", title: "No lesson for “\(character)”",
+                                detail: "Try another simplified Hanzi.")
+            case let .noResults(text):
+                CenteredMessage(systemImage: "magnifyingglass", title: "No results for “\(text)”",
+                                detail: "Try another character, word or pinyin spelling.")
+            case .invalid:
+                CenteredMessage(systemImage: "magnifyingglass", title: "Enter Hanzi or pinyin",
+                                detail: "Try 学, 学生 or xuesheng.")
+            case let .hanzi(hits), let .pinyin(hits):
+                list(hits)
+            }
+        } else {
+            Spacer()
         }
     }
 
@@ -136,7 +143,10 @@ struct SearchView: View {
 
     private func submit() {
         endEditing()
-        if case let .match(hit) = HanziSearch(query, catalog: schedule.catalog) {
+        // Only the exact spelling opens a lesson. A suggestion never stands in for it.
+        if case let .hanzi(hits)? = index?.search(query), let hit = hits.first,
+           hit.character == query.trimmingCharacters(in: .whitespacesAndNewlines)
+        {
             path = [hit.character]
         }
     }
