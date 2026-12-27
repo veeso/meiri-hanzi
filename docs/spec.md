@@ -58,8 +58,18 @@ rules of the Swift core; `android/app` owns screens, storage and widgets.
   earlier day's lesson. Before Android 13 there is no prompt, and the
   reminder follows the app's notification setting.
 - Two resizable Home Screen widgets, a square and a wide one, redraw on
-  changes, shortly after local midnight and every few hours. Lock screen
-  placement depends on the device.
+  changes, shortly after local midnight or a new font size and every few
+  hours. Their text follows the font size setting as far as it fits. Lock
+  screen placement depends on the device.
+- Hanzi always use their simplified Chinese shapes, whatever the device's
+  languages.
+- The build cuts `strokes.json` into small files for the lesson lookup, each
+  with the Arphic notice. The whole file ships too, for the export.
+- A choice that cannot be saved keeps its old value, and the app says so.
+  When the saved choices cannot be read, the app offers a retry instead of
+  falling back to the defaults.
+- R8 shrinks release builds. Check the lessons, both widgets and the reminder
+  on a release build after changing dependencies or `proguard-rules.pro`.
 
 ## Implementation order
 

@@ -17,7 +17,7 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
@@ -46,6 +46,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.veeso.meirihanzi.scheduling.Day
+import dev.veeso.meirihanzi.theme.hanzi
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -116,7 +117,7 @@ private fun Cell(day: Day, isToday: Boolean, onClick: () -> Unit) {
             )
             // A word of four characters shrinks to fit the cell.
             BasicText(
-                day.spelling,
+                hanzi(day.spelling),
                 style = MaterialTheme.typography.headlineMedium.copy(color = colors.onSurface, textAlign = TextAlign.Center),
                 autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 28.sp),
                 maxLines = 1,
@@ -134,7 +135,8 @@ private fun Cell(day: Day, isToday: Boolean, onClick: () -> Unit) {
 
 /**
  * Lessons of the window in a pager, newest on the left as in the grid. [date] is the source of truth: a swipe
- * reports the new one, and a change from outside, such as an arrow, turns the page.
+ * reports the new one, and a change from outside, such as an arrow, turns the page. [page] also receives whether
+ * the pager has settled on it, because its neighbors are composed too.
  */
 @Composable
 fun HistoryPager(
@@ -142,11 +144,12 @@ fun HistoryPager(
     date: LocalDate,
     onDate: (LocalDate) -> Unit,
     modifier: Modifier = Modifier,
-    page: @Composable (Day) -> Unit,
+    page: @Composable (Day, Boolean) -> Unit,
 ) {
     val index = days.indexOfFirst { it.date == date }.coerceAtLeast(0)
-    val pager = rememberPagerState(index) { days.size }
     val current by rememberUpdatedState(days)
+    // Not saved: a restored page would show another day before turning to the date.
+    val pager = remember { PagerState(index) { current.size } }
     val report by rememberUpdatedState(onDate)
     // While a turn asked from outside runs, the pages it passes are not the learner's choice.
     var turning by remember { mutableStateOf(false) }
@@ -168,9 +171,9 @@ fun HistoryPager(
                 if (!turning && !scrolling) current.getOrNull(settled)?.let { report(it.date) }
             }
     }
-    HorizontalPager(pager, modifier, key = { days[it].date.toString() }) { index ->
+    HorizontalPager(pager, modifier, key = { days[it].date.toString() }) { at ->
         // A neighbor that stays composed must not be read out as part of this lesson.
-        val hidden = if (index == pager.currentPage) Modifier else Modifier.clearAndSetSemantics {}
-        Box(hidden) { page(days[index]) }
+        val hidden = if (at == pager.currentPage) Modifier else Modifier.clearAndSetSemantics {}
+        Box(hidden) { page(days[at], at == index && at == pager.settledPage) }
     }
 }

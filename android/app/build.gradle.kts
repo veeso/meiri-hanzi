@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -35,6 +37,13 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Every test starts from a first launch.
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
     }
     testOptions {
         execution = "ANDROIDX_TEST_ORCHESTRATOR"
@@ -88,6 +97,40 @@ val syncAssets = tasks.register<SyncAssets>("syncAssets") {
     output = layout.buildDirectory.dir("generated/shared-assets")
 }
 
+// Cuts strokes.json into small files of the same format, one per 64 code points, for StrokeData to look up.
+// Each keeps the notice. The whole file still ships for the export in Settings.
+abstract class SplitStrokes : DefaultTask() {
+    @get:InputFile
+    abstract val source: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun split() {
+        val all = JsonSlurper().parse(source.get().asFile, "UTF-8") as Map<*, *>
+        val sections = listOf("strokes", "medians")
+        val folder = output.get().dir("strokes").asFile
+        folder.deleteRecursively()
+        folder.mkdirs()
+        val blocks = sections.map { section ->
+            (all[section] as Map<*, *>).entries.groupBy { (it.key as String).codePointAt(0) shr 6 }
+        }
+        blocks.flatMap { it.keys }.toSet().forEach { block ->
+            val content = mapOf("notice" to all["notice"], "source" to all["source"]) +
+                sections.zip(blocks) { section, entries ->
+                    section to entries[block].orEmpty().associate { it.key to it.value }
+                }
+            folder.resolve("${block.toString(16)}.json").writeText(JsonOutput.toJson(content))
+        }
+    }
+}
+
+val splitStrokes = tasks.register<SplitStrokes>("splitStrokes") {
+    source = repository.file("data/runtime/strokes.json")
+    output = layout.buildDirectory.dir("generated/stroke-assets")
+}
+
 // Compares what each variant ships with what `just version_check` read from VERSION.
 val checkVersion = tasks.register("checkVersion")
 
@@ -96,6 +139,7 @@ androidComponents {
         variant.sources.assets?.run {
             addStaticSourceDirectory(repository.dir("data/runtime").asFile.path)
             addGeneratedSourceDirectory(syncAssets, SyncAssets::output)
+            addGeneratedSourceDirectory(splitStrokes, SplitStrokes::output)
         }
         val names = variant.outputs.map { it.versionName }
         val codes = variant.outputs.map { it.versionCode }
@@ -134,5 +178,6 @@ dependencies {
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.androidx.work.testing)
     androidTestUtil(libs.androidx.test.orchestrator)
 }

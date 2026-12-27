@@ -14,9 +14,11 @@ import dev.veeso.meirihanzi.data.AppClock
 import dev.veeso.meirihanzi.data.BundledCatalog
 import dev.veeso.meirihanzi.data.Preferences
 import dev.veeso.meirihanzi.data.todayIntent
+import dev.veeso.meirihanzi.scheduling.Schedule
 import dev.veeso.meirihanzi.scheduling.due
 import dev.veeso.meirihanzi.scheduling.reminderText
 import dev.veeso.meirihanzi.scheduling.remaining
+import java.io.IOException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.withLock
 
@@ -25,6 +27,16 @@ class ReminderWorker(context: Context, parameters: WorkerParameters) : Coroutine
     override suspend fun doWork(): Result {
         // Loaded before the lock, so that opening the app is not held up by it.
         val schedule = BundledCatalog.schedule(applicationContext)
+        return try {
+            deliver(schedule)
+            Result.success()
+        } catch (_: IOException) {
+            // The settings could not be read or saved: nothing showed and the dates stay, so try again later.
+            Result.retry()
+        }
+    }
+
+    private suspend fun deliver(schedule: Schedule) {
         ReminderScheduler.lock.withLock {
             val preferences = Preferences(applicationContext)
             val settings = preferences.state.first()
@@ -42,7 +54,6 @@ class ReminderWorker(context: Context, parameters: WorkerParameters) : Coroutine
             // Appended, because replacing would cancel this very run.
             ReminderScheduler.schedule(applicationContext, pending, ExistingWorkPolicy.APPEND_OR_REPLACE)
         }
-        return Result.success()
     }
 
     // The permission is part of `allowed`, checked just above.

@@ -10,6 +10,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -37,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -47,6 +49,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -66,6 +69,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
@@ -90,17 +94,21 @@ internal fun StrokePlayer(
     speed: StrokeSpeed,
     autoPlay: Boolean,
     session: LessonSession,
+    active: Boolean,
 ) {
     val context = LocalContext.current
     val reduceMotion = rememberReducedMotion()
-    LaunchedEffect(session, character) {
-        if (session.strokes != null) return@LaunchedEffect
+    val automatic = autoPlay && !reduceMotion
+    LaunchedEffect(session, character, automatic) {
+        // A page that has yet to start follows the latest choice.
+        if (session.strokes != null && !session.waiting) return@LaunchedEffect
         val data = StrokeData.strokes(context, character)
         val strokes = withContext(Dispatchers.Default) { data?.let(Stroke::parse).orEmpty() }
         session.playback = Playback(strokes.size).apply {
             discrete = reduceMotion
-            if (autoPlay && !reduceMotion) play()
+            if (automatic) play()
         }
+        session.waiting = automatic
         session.strokes = strokes
     }
     val strokes = session.strokes
@@ -108,12 +116,19 @@ internal fun StrokePlayer(
     val practice = session.practice
     if (strokes.isNullOrEmpty() || playback == null) {
         PracticeSquare(Modifier.widthIn(max = width)) { CharacterText(character, width) }
-        if (strokes != null) Text("Stroke order unavailable")
+        if (strokes == null) ControlsSpace(width) else Text("Stroke order unavailable")
         return
     }
     SideEffect {
         playback.secondsPerStroke = speed.secondsPerStroke
         playback.discrete = reduceMotion
+        // A History page waits at its first stroke until the learner settles on it, and stops once they leave.
+        if (!active) {
+            playback.pause()
+        } else if (session.waiting) {
+            session.waiting = false
+            playback.play()
+        }
     }
     PauseWhenHidden(playback)
     LaunchedEffect(playback, playback.playing) {
@@ -300,24 +315,40 @@ private fun WritingSurface(practice: Practice, total: Int, reduceMotion: Boolean
 
 private fun noun(total: Int) = if (total == 1) "stroke" else "strokes"
 
+/** The room the playback controls will take, so that the lesson below stays put once the strokes load. */
+@Composable
+private fun ControlsSpace(width: Dp) {
+    Column(
+        Modifier.alpha(0f).clearAndSetSemantics {},
+        verticalArrangement = Arrangement.spacedBy(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        PlaybackControls(remember { Playback(0) }, 0, width) {}
+    }
+}
+
 @Composable
 private fun PlaybackControls(playback: Playback, total: Int, width: Dp, onPractice: () -> Unit) {
-    Text("Stroke ${playback.current} of $total", style = MaterialTheme.typography.titleSmall)
+    // The position changes on every frame, these only from stroke to stroke.
+    val current by remember(playback) { derivedStateOf { playback.current } }
+    val canStepBackward by remember(playback) { derivedStateOf { playback.canStepBackward } }
+    val complete by remember(playback) { derivedStateOf { playback.complete } }
+    Text("Stroke $current of $total", style = MaterialTheme.typography.titleSmall)
     Row(
         horizontalArrangement = Arrangement.spacedBy(24.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButton(playback::previous, Modifier.size(48.dp), enabled = playback.canStepBackward) {
+        IconButton(playback::previous, Modifier.size(48.dp), enabled = canStepBackward) {
             Icon(painterResource(R.drawable.ic_previous), "Previous stroke")
         }
         FilledIconButton({ if (playback.playing) playback.pause() else playback.play() }, Modifier.size(56.dp)) {
             when {
                 playback.playing -> Icon(painterResource(R.drawable.ic_pause), "Pause")
-                playback.complete -> Icon(Icons.Filled.Refresh, "Replay stroke order")
+                complete -> Icon(Icons.Filled.Refresh, "Replay stroke order")
                 else -> Icon(Icons.Filled.PlayArrow, "Play stroke order")
             }
         }
-        IconButton(playback::next, Modifier.size(48.dp), enabled = !playback.complete) {
+        IconButton(playback::next, Modifier.size(48.dp), enabled = !complete) {
             Icon(painterResource(R.drawable.ic_next), "Next stroke")
         }
     }

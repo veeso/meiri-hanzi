@@ -39,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.veeso.meirihanzi.catalog.Reading
+import dev.veeso.meirihanzi.theme.hanzi
 
 /** One character or word with the readings and meanings to show. */
 data class Row(val spelling: String, val readings: List<Reading>)
@@ -80,7 +81,7 @@ private fun LessonRow(row: Row, modifier: Modifier) {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(row.spelling, style = MaterialTheme.typography.headlineLarge, modifier = Modifier.defaultMinSize(minWidth = 40.dp))
+            Text(hanzi(row.spelling), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.defaultMinSize(minWidth = 40.dp))
             Column {
                 row.readings.forEach {
                     Text(it.pinyin, style = MaterialTheme.typography.titleLarge.copy(fontFamily = FontFamily.Serif))
@@ -102,8 +103,8 @@ fun CenteredMessage(icon: Painter, title: String, detail: String, modifier: Modi
     Box(modifier.fillMaxSize().verticalScroll(rememberScrollState()), Alignment.Center) {
         Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(icon, null, Modifier.padding(bottom = 8.dp).size(40.dp), MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
-            Text(detail, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+            Text(hanzi(title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+            Text(hanzi(detail), color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         }
     }
 }
