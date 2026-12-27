@@ -79,6 +79,13 @@ class Catalog(
     private val lessonsByCharacter = lessons.asReversed().associateBy { it.character }
     private val wordsBySpelling = words.asReversed().associateBy { it.chinese }
 
+    /**
+     * Pinyin of each reading and word ready to compare, prepared on the first pinyin search so that other
+     * uses never pay for it.
+     */
+    internal val characterKeys by lazy { lessons.map { lesson -> lesson.readings.map { Keys(it.pinyin) } } }
+    internal val wordKeys by lazy { words.map { Keys(it.pinyin) } }
+
     fun lesson(character: String): Lesson? = lessonsByCharacter[character]
 
     fun word(spelling: String): WordLesson? = wordsBySpelling[spelling]
@@ -108,3 +115,30 @@ fun toneless(pinyin: String): String =
 
 /** The primary reading without tone marks, so sound-alike characters compare equal. */
 val Lesson.syllable: String get() = toneless(pinyin)
+
+/** What can stand between the syllables of a word's pinyin. */
+internal val separators = setOf(' ', '-', '\'')
+
+/**
+ * One reading as the queries it can start: with or without tone marks, and with the catalog's separators or
+ * joined.
+ */
+internal class Keys(pinyin: String) {
+    private val marked = composed(folded(pinyin))
+    private val toneless = composed(toneless(marked))
+    private val joinedMarked = joined(marked)
+    private val joinedToneless = joined(toneless)
+
+    fun spelled(isMarked: Boolean, isSeparated: Boolean): String = when {
+        isMarked -> if (isSeparated) marked else joinedMarked
+        else -> if (isSeparated) toneless else joinedToneless
+    }
+}
+
+private fun joined(key: String): String =
+    if (key.any { it in separators }) key.filterNot { it in separators } else key
+
+internal fun composed(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFC)
+
+/** Lowercase with straight apostrophes, as a keyboard may type a curly one. */
+internal fun folded(pinyin: String): String = pinyin.lowercase(Locale.ROOT).replace('’', '\'')

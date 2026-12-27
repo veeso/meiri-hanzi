@@ -45,9 +45,10 @@ to keep a character-only schedule.
 - Bookmark a character or word from its lesson to keep it in Saved, even after
   the date leaves History or you change collections. Saved lists the newest
   bookmark first, and removing one leaves History as it was.
-- Search finds a simplified Hanzi or a whole word, or every character and word
-  read as the pinyin you type, in the whole bundled catalog. Tone marks narrow
-  the list to those tones. It works offline, even outside your collections and
+- Search lists the characters and words whose Hanzi or pinyin starts with what
+  you type, exact matches first, so `pingg` already finds 苹果. Tone marks narrow
+  pinyin to those tones, and the Search key opens only the exact Hanzi. It
+  covers the whole bundled catalog offline, even outside your collections and
   the last 30 days, and opens the full lesson to study or bookmark.
 - An optional reminder at 6 PM shows the day's Hanzi or word on days you have
   not opened the app. The first launch asks to allow notifications, and

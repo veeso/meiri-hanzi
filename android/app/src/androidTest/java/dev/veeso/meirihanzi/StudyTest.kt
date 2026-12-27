@@ -329,14 +329,28 @@ class StudyTest {
         ui.onNodeWithTag("character").assertIsDisplayed()
     }
 
+    @Test fun prefixSubmitRequiresExactSpelling() {
+        ui.onNodeWithTag("tab-search").performClick()
+        val field = ui.onNodeWithTag("query")
+        field.performTextInput("一丝")
+        field.performImeAction()
+        ui.onNodeWithTag("result-一丝不苟").assertIsDisplayed()
+        field.performTextReplacement("苹果")
+        ui.onNodeWithTag("result-苹果汁").assertIsDisplayed()
+        field.performImeAction()
+        ui.onNodeWithTag("wordSpelling").assertTextEquals("苹果")
+        ui.onNodeWithContentDescription("Back").performClick()
+        ui.onNodeWithTag("result-苹果").assertIsDisplayed()
+    }
+
     @Test fun keyboardLeavesTheLastResultInReach() = withKeyboard {
         ui.onNodeWithTag("tab-search").performClick()
         ui.onNodeWithTag("query").performClick()
         // A trailing space commits the word on Android 10's keyboard without closing it.
         ui.onNodeWithTag("query").performTextInput("xue ")
         ui.waitUntil(20_000) { keyboardHeight() > 0 }
-        ui.onNode(hasScrollToNodeAction()).performScrollToNode(hasTestTag("result-靴"))
-        val result = ui.onNodeWithTag("result-靴").assertIsDisplayed().fetchSemanticsNode()
+        ui.onNode(hasScrollToNodeAction()).performScrollToNode(hasTestTag("result-靴子"))
+        val result = ui.onNodeWithTag("result-靴子").assertIsDisplayed().fetchSemanticsNode()
         val bottom = result.positionInWindow.y + result.size.height
         val window = ui.activity.window.decorView.height
         val keyboard = keyboardHeight()
@@ -348,7 +362,8 @@ class StudyTest {
         assertChineseForms("吭声")
         ui.onNodeWithTag("tab-search").performClick()
         assertChineseForms()
-        ui.onNodeWithTag("query").performTextInput("zhi")
+        // Android 10's keyboard keeps composing a bare word, which shows no result. A trailing space commits it.
+        ui.onNodeWithTag("query").performTextInput("zhi ")
         assertChineseForms("之")
         ui.onNodeWithTag("query").performTextReplacement("行")
         assertChineseForms("行")

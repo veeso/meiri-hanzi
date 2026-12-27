@@ -59,10 +59,11 @@ fun Search(
     val focus = LocalFocusManager.current
     // Text the keyboard is still composing is not a query yet: no result and no error.
     val composing = query.composition != null
-    val results = remember(query.text, catalog) { catalog.search(query.text) }
+    val results = remember(query.text, catalog, composing) { if (composing) null else catalog.search(query.text) }
     fun submit() {
         focus.clearFocus()
-        if (results.kind == Kind.MATCH) onOpen(results.hits.single().spelling)
+        // Only the exact spelling, listed first, opens a lesson. A suggestion never stands in for it.
+        if (results?.kind == Kind.MATCH) onOpen(results.hits.first().spelling)
     }
 
     @Composable
@@ -97,7 +98,7 @@ fun Search(
 
     @Composable
     fun Found(modifier: Modifier) = Box(modifier.fillMaxSize()) {
-        if (!composing) Result(results, onOpen)
+        if (results != null) Result(results, onOpen)
     }
 
     if (short) {
@@ -121,7 +122,7 @@ private fun Result(results: Results, onOpen: (String) -> Unit) {
         Kind.UNKNOWN -> CenteredMessage(icon, "No lesson for “${results.text}”", "Try another simplified Hanzi.")
         Kind.NO_RESULTS -> CenteredMessage(icon, "No results for “${results.text}”", "Try another character, word or pinyin spelling.")
         Kind.INVALID -> CenteredMessage(icon, "Enter Hanzi or pinyin", "Try 学, 学生 or xuesheng.")
-        Kind.MATCH, Kind.PINYIN -> {
+        Kind.MATCH, Kind.PREFIX, Kind.PINYIN -> {
             // Returning keeps the position; new results start at the top.
             val list = rememberSaveable(results.text, saver = LazyListState.Saver) { LazyListState() }
             LessonList(results.hits.map { LessonRow(it.spelling, it.readings) }, "result", list, onOpen)
