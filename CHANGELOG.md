@@ -2,6 +2,31 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.3.1
+
+Released on 2026-12-29
+
+### Added
+
+- bring Meiri Hanzi to Android phones and tablets (#64)
+
+> - feat: bring Meiri Hanzi to Android phones and tablets
+>
+> Share lessons and versions, match offline study and widgets, and prepare both store listings.
+
+### Fixed
+
+- **site:** update header to mention it's for iOS and Android
+- show prefix matches after exact search results
+
+> Find Hanzi and pinyin prefixes while keeping exact Hanzi submission. Refs #65.
+
+### Performance
+
+- **android:** improve lesson and widget responsiveness (#66)
+
+> Reduce stroke lookup and widget refresh work, and shrink release builds. Keep settings, history playback, search, and reminders correct through the Android lifecycle.
+
 ## 0.3.0
 
 Released on 2026-12-26
@@ -38,7 +63,7 @@ Released on 2026-12-26
 
 ## 0.2.0
 
-Released on 2026-12-23
+Released on 2026-12-24
 
 ### Added
 
