@@ -484,9 +484,29 @@ cancels that day's. The app keeps one dated reminder for each of the next 30
 days, starting tomorrow, and replaces them on every activation, collection
 change, daily words change and significant time change.
 
-The app stores no visit record. Reminders follow the device's time zone
-and stop after 30 days without opening the app. Tapping a reminder opens
-Today as the widget link does.
+Reminders store no visit record. They follow the device's time zone and stop
+after 30 days without opening the app. Tapping a reminder opens Today as the
+widget link does.
+
+## Review prompts
+
+On iPhone and iPad, invite a review with the system StoreKit prompt once
+Today is on screen. Apple decides whether it appears and does not say whether
+it did or whether the learner reviewed the app. Add no dialog of our own and
+no link to the store.
+
+- A launch counts once per local date. Returning from the background, a widget
+  or reminder link into a running app, and rotation are not launches. A cold
+  launch from a widget or reminder is.
+- The first request is due on the fifth counted date, which need not be
+  consecutive. Learners who upgrade start from zero.
+- A later request needs both another marketing version and 120 calendar days
+  since the last one, shown or not.
+- Wait for the first-run notification prompt. Leaving Today cancels a request.
+
+Keep only a count up to five with its latest date, then the date and version
+of the last request, in the app's own preferences. The widgets and reminders
+do not read them.
 
 ## Settings
 

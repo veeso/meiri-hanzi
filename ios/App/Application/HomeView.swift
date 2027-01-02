@@ -1,11 +1,16 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import MeiriHanziCore
+import StoreKit
 import SwiftUI
 import WidgetKit
 
 struct HomeView: View {
     @Environment(\.scenePhase) private var phase
+    @Environment(\.requestReview) private var requestReview
+    @AppStorage(ReviewPrompt.key) private var reviewState: Data?
+    /// The review waits for this, so the two system prompts never compete.
+    @State private var askedAboutReminders = false
     @AppStorage(Schedule.collectionKey, store: Schedule.preferences) private var collection = Schedule.defaultCollection
     @State private var includeWords = Schedule.savedIncludeWords
     @State private var days = Self.schedule.recent(at: Self.lessonTime, collections: Self.schedule.savedSelection,
@@ -85,6 +90,11 @@ struct HomeView: View {
                     DailyLessonView(day: today)
                         // A new collection can show another lesson on the same date.
                         .id("\(today.date.timeIntervalSince1970)-\(today.spelling)")
+                        // On the lesson itself, so leaving Today cancels it.
+                        .task(id: phase == .active && askedAboutReminders) {
+                            guard phase == .active, askedAboutReminders else { return }
+                            await countLaunchForReview()
+                        }
                         .navigationTitle("Meiri Hanzi")
                         .navigationBarTitleDisplayMode(.inline)
                         .toolbar {
@@ -181,11 +191,32 @@ struct HomeView: View {
     /// Replacing the pending reminders cancels today's, so any activation counts as a visit.
     private func rescheduleReminders(askFirst: Bool = false) {
         Task {
-            if askFirst { await Reminders.askOnFirstLaunch() }
+            if askFirst {
+                await Reminders.askOnFirstLaunch()
+                askedAboutReminders = true
+            }
             // Read the choices after the permission prompt, which can stay up while they change.
             await Reminders.reschedule(at: Self.lessonTime, collections: Self.schedule.selection(saved: collection),
                                        includeWords: Self.scheduled(includeWords), schedule: Self.schedule)
         }
+    }
+
+    /// Counts this launch toward the store review, and asks when it is due.
+    private func countLaunchForReview() async {
+        #if DEBUG
+            // UI tests would meet the store prompt once their launches add up.
+            if ProcessInfo.processInfo.environment.keys.contains(where: { $0.hasPrefix("UITEST_") }) { return }
+        #endif
+        // Let Today draw first.
+        await Task.yield()
+        guard !Task.isCancelled, tab == .today, !showingSettings, ReviewPrompt.claimLaunch(),
+              let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+        else { return }
+        let (state, request) = ReviewState.saved(reviewState)
+            .launch(day: ReviewState.dayIndex(.now, zone: .current), version: version)
+        guard let saved = try? JSONEncoder().encode(state) else { return }
+        reviewState = saved
+        if request { requestReview() }
     }
 
     private func applyAppearance() {
