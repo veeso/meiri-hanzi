@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.3.2
+
+Released on 2027-01-02
+
+### Added
+
+- **android:** request Google Play reviews on eligible launches
+
+> Apply the five-day rule and 120-day version gate without blocking Today.
+
 ## 0.3.1
 
 Released on 2026-12-29
