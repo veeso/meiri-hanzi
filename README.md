@@ -53,6 +53,9 @@ to keep a character-only schedule.
 - An optional reminder at 6 PM shows the day's Hanzi or word on days you have
   not opened the app. The first launch asks to allow notifications, and
   Settings turns the reminder on or off.
+- On iPhone and iPad, opening the app on a fifth day asks Apple to show its
+  review prompt. Later requests need a new version and 120 days. Apple decides
+  whether the prompt appears.
 
 The apps and widgets use the same local calendar date and a curated set of 3,000
 Everyday Chinese characters in a shuffled order. Lessons, diagrams and 7,297
