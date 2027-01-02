@@ -167,6 +167,12 @@ browser's speech service. None bundles voices or recordings.
   DataStore by Google, and Kotlin with its coroutines and serialization
   libraries by JetBrains, all under the
   [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+- The Android app asks for reviews with Google's Play In-App Review and Play
+  Core Common libraries, under the
+  [Play Core Software Development Kit Terms of Service][play-core], and the
+  Google Play services libraries they need, under the
+  [Android Software Development Kit License][android-sdk]. None of these is
+  open source.
 
 ## Stroke data downloads
 
@@ -236,3 +242,5 @@ LGPL-3.0-or-later and needs its own review before any import.
 [selection]: data/everyday/selection.json
 [site-apl]: https://meiri-hanzi.veeso.dev/assets/ARPHICPL.TXT
 [site-samples]: https://meiri-hanzi.veeso.dev/assets/samples.json
+[android-sdk]: https://developer.android.com/studio/terms.html
+[play-core]: https://developer.android.com/guide/playcore/license

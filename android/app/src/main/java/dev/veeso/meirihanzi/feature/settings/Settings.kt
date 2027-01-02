@@ -295,7 +295,7 @@ private fun LazyListScope.link(title: String, url: String) {
     }
 }
 
-private fun Context.versionName(): String = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
+internal fun Context.versionName(): String = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
 
 @Composable
 private fun About() {
