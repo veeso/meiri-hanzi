@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.3.2
+
+Released on 2027-01-02
+
+### Added
+
+- **ios:** request a StoreKit review after five launch days
+
+> Limit repeat attempts to a new version after 120 days. Refs #69.
+
 ## 0.3.1
 
 Released on 2026-12-29
