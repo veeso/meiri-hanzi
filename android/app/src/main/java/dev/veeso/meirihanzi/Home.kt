@@ -10,6 +10,7 @@ import android.content.IntentFilter
 import android.os.Build
 import android.provider.Settings.ACTION_SETTINGS
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -76,6 +77,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.veeso.meirihanzi.data.AppClock
 import dev.veeso.meirihanzi.data.Appearance
+import dev.veeso.meirihanzi.data.Preferences
 import dev.veeso.meirihanzi.data.Settings
 import dev.veeso.meirihanzi.feature.history.HistoryGrid
 import dev.veeso.meirihanzi.feature.history.HistoryPager
@@ -85,11 +87,16 @@ import dev.veeso.meirihanzi.feature.saved.Saved
 import dev.veeso.meirihanzi.feature.search.Search
 import dev.veeso.meirihanzi.feature.settings.SettingsActions
 import dev.veeso.meirihanzi.feature.settings.SettingsSheet
+import dev.veeso.meirihanzi.feature.settings.versionName
 import dev.veeso.meirihanzi.reminder.ReminderScheduler
+import dev.veeso.meirihanzi.review.claimLaunch
+import dev.veeso.meirihanzi.review.requestReview
 import dev.veeso.meirihanzi.speech.Mandarin
 import dev.veeso.meirihanzi.theme.MeiriTheme
+import java.io.IOException
 import java.time.Duration
 import java.time.LocalDate
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -195,6 +202,29 @@ private fun AskAboutReminders(settings: Settings?, decide: (Boolean) -> Unit) {
     }
 }
 
+/**
+ * Counts this launch toward the store review and asks when it is due. Until the first-run reminder
+ * decision is made it only counts, so the two system prompts never compete.
+ */
+@Composable
+private fun ReviewOnLaunch(preferences: Preferences, reminderDecided: Boolean, scope: CoroutineScope) {
+    val activity = LocalActivity.current ?: return
+    LifecycleResumeEffect(activity) {
+        var visible = true
+        if (claimLaunch()) {
+            scope.launch {
+                val due = try {
+                    preferences.claimReview(AppClock.today().toEpochDay(), activity.versionName())
+                } catch (_: IOException) {
+                    false
+                }
+                if (due && reminderDecided && visible) requestReview(activity) { visible }
+            }
+        }
+        onPauseOrDispose { visible = false }
+    }
+}
+
 /** A tab's pushed routes: spellings, and in History a date below them. */
 @Composable
 private fun rememberStack(): SnapshotStateList<String> = rememberSaveable(
@@ -265,6 +295,10 @@ private fun Study(model: HomeViewModel, state: HomeState.Ready, opens: Int) {
         tab = Tab.TODAY
     }
     val speak: (String) -> Unit = { text -> scope.launch { if (!mandarin.speak(text)) noVoice = true } }
+    // Only on Today with nothing over it, so leaving cancels the request.
+    if (tab == Tab.TODAY && stack.isEmpty() && !showingSettings && !noVoice && !model.saveFailed) {
+        ReviewOnLaunch(model.preferences, state.settings.reminderAsked, scope)
+    }
 
     // On a phone in landscape the keyboard leaves room for the lookup only without the title.
     val short = LocalWindowInfo.current.containerDpSize.run { height < 480.dp && width > height }

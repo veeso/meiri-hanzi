@@ -490,10 +490,10 @@ widget link does.
 
 ## Review prompts
 
-On iPhone and iPad, invite a review with the system StoreKit prompt once
-Today is on screen. Apple decides whether it appears and does not say whether
-it did or whether the learner reviewed the app. Add no dialog of our own and
-no link to the store.
+Invite a review with the store's own prompt once Today is on screen: StoreKit
+on iPhone and iPad, Google Play In-App Review on Android. The store decides
+whether it appears and does not say whether it did or whether the learner
+reviewed the app. Add no dialog of our own and no link to the store.
 
 - A launch counts once per local date. Returning from the background, a widget
   or reminder link into a running app, and rotation are not launches. A cold
@@ -502,7 +502,8 @@ no link to the store.
   consecutive. Learners who upgrade start from zero.
 - A later request needs both another marketing version and 120 calendar days
   since the last one, shown or not.
-- Wait for the first-run notification prompt. Leaving Today cancels a request.
+- Never show it over the first-run notification prompt. Leaving Today cancels
+  a request.
 
 Keep only a count up to five with its latest date, then the date and version
 of the last request, in the app's own preferences. The widgets and reminders

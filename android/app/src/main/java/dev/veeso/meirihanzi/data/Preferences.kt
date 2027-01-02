@@ -7,9 +7,12 @@ import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import dev.veeso.meirihanzi.review.ReviewState
 import dev.veeso.meirihanzi.scheduling.Schedule
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
@@ -40,7 +43,7 @@ data class Settings(
     val reminder: Boolean = false,
     /** Whether the first launch already decided the reminder. */
     val reminderAsked: Boolean = false,
-    /** Dates still to be reminded of. Nothing records which days the app was opened. */
+    /** Dates still to be reminded of. Reminders record no day the app was opened. */
     val pendingReminders: Set<LocalDate> = emptySet(),
 )
 
@@ -114,6 +117,21 @@ class Preferences(context: Context) {
         }
     }
 
+    /** Counts a launch toward the store review, saves the outcome and returns whether to ask now. */
+    internal suspend fun claimReview(day: Long, version: String): Boolean {
+        var request = false
+        store.edit {
+            val saved = ReviewState.saved(it[REVIEW_COUNT], it[REVIEW_DAY], it[REVIEW_VERSION])
+            val (next, due) = saved.launch(day, version)
+            request = due
+            if (next == saved) return@edit
+            it[REVIEW_COUNT] = next.count
+            next.day?.let { counted -> it[REVIEW_DAY] = counted }
+            next.version?.let { asked -> it[REVIEW_VERSION] = asked } ?: it.remove(REVIEW_VERSION)
+        }
+        return request
+    }
+
     private fun spellings(saved: String?) = saved.orEmpty().split(',').filter { it.isNotEmpty() }.distinct()
 
     private companion object {
@@ -126,5 +144,8 @@ class Preferences(context: Context) {
         val REMINDER = booleanPreferencesKey("dailyReminder")
         val REMINDER_ASKED = booleanPreferencesKey("reminderAsked")
         val PENDING = stringSetPreferencesKey("pendingReminders")
+        val REVIEW_COUNT = intPreferencesKey("reviewCount")
+        val REVIEW_DAY = longPreferencesKey("reviewDay")
+        val REVIEW_VERSION = stringPreferencesKey("reviewVersion")
     }
 }
